@@ -28,8 +28,7 @@ class _ChooseTopicsPageState extends State<ChooseTopicsPage> {
   @override
   void initState() {
     super.initState();
-    filteredTopics = List.from(topics); // Initialize with all topics
-  }
+    filteredTopics = List.from(topics); 
 
   void selectTopic(String topic) {
     setState(() {
@@ -72,7 +71,7 @@ class _ChooseTopicsPageState extends State<ChooseTopicsPage> {
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onChanged: updateSearchQuery, // Call this method on text change
+              onChanged: updateSearchQuery, 
             ),
           ),
           Expanded(
