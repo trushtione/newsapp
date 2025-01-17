@@ -35,7 +35,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
   }
 
   void _startCountdown() {
-    _timer = 60; // Reset the timer
+    _timer = 60; 
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_timer > 0) {
         setState(() {
@@ -85,7 +85,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(context); // Navigate back to the previous screen
+            Navigator.pop(context); 
           },
         ),
         backgroundColor: Colors.white,
