@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/verification.dart';
+import 'package:news_app/views/verification_screen.dart';
 
 
-class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key});
+class forgotpassword_screen extends StatefulWidget {
+  const forgotpassword_screen({super.key});
 
   @override
   _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
 }
 
-class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+class _ForgotPasswordScreenState extends State<forgotpassword_screen> {
   final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -98,7 +98,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => OtpVerificationPage(),
+                          builder: (context) => verification_screen(),
                         ),
                       );
                     }

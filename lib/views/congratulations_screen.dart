@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/loginpage.dart';
+import 'package:news_app/views/login_screen.dart';
 
-class Congratulations extends StatelessWidget {
-  const Congratulations({Key? key}) : super(key: key);
+class congratulations_screen extends StatelessWidget {
+  const congratulations_screen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class Congratulations extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const LoginScreen(),
+                      builder: (context) => const Login_Screen(),
                     ),
                   );
                 },

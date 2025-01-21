@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/onboarding.dart';
+import 'package:news_app/views/onboarding_screen.dart';
 
-class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+class Splash_Screen extends StatefulWidget {
+  const Splash_Screen({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  State<Splash_Screen> createState() => _SplashScreenState();
 }
 
-class _SplashPageState extends State<SplashPage> {
+class _SplashScreenState extends State<Splash_Screen> {
   @override
   void initState() {
     Future.delayed(
@@ -16,7 +16,7 @@ class _SplashPageState extends State<SplashPage> {
         () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) =>  OnboardingScreen())));
+                builder: (context) =>  Onboarding_Screen())));
     super.initState();
   }
 

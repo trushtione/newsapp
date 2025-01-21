@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/forgotpassword.dart';
-import 'package:news_app/signuppage.dart';
+import 'package:news_app/views/forgotpassword_screen.dart';
+import 'package:news_app/views/signup_screen.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class Login_Screen extends StatefulWidget {
+  const Login_Screen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<Login_Screen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<Login_Screen> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -152,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => ForgotPasswordScreen(),
+                              builder: (context) => forgotpassword_screen(),
                             ),
                           );
                         },
@@ -272,7 +272,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const SignUpPage(),
+                                builder: (context) => const signup_screen(),
                               ),
                             );
                           },

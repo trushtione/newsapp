@@ -21,6 +21,12 @@ version: 1.0.0+1
 environment:
   sdk: ^3.5.2
 
+
+
+flutter_native_splash:
+  color: "#FFC0CB" 
+  android: true
+  ios: true
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
 # consider running `flutter pub upgrade --major-versions`. Alternatively,
@@ -32,13 +38,18 @@ dependencies:
     sdk: flutter
 
 
+
+
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   smooth_page_indicator: ^1.2.0+3
   http: ^1.2.2
   image_picker: ^1.1.2
-
+  firebase_core: ^3.10.0
+  firebase_auth: ^5.4.0
+  very_good_analysis: ^7.0.0
+  flutter_native_splash: ^2.4.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

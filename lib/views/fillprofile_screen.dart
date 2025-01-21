@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/views/home_page.dart'; 
 import 'package:image_picker/image_picker.dart'; 
 import 'package:image_picker/image_picker.dart' show ImageSource; 
 import 'dart:io'; 
 
-
-class FillProfileScreen extends StatefulWidget {
-  const FillProfileScreen({Key? key}) : super(key: key);
+class fillprofile_screen extends StatefulWidget {
+  const fillprofile_screen({Key? key}) : super(key: key);
 
   @override
   _FillProfileScreenState createState() => _FillProfileScreenState();
 }
 
-class _FillProfileScreenState extends State<FillProfileScreen> {
+class _FillProfileScreenState extends State<fillprofile_screen> {
   final _formKey = GlobalKey<FormState>();
   File? _profileImage; 
 
@@ -99,7 +99,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                             height: 30,
                             width: 30,
                             decoration: const BoxDecoration(
-                              color: Colors.blue,
+                              color: Color(0xFF1877F2),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -193,8 +193,9 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           child: ElevatedButton(
             onPressed: () {
               if (_formKey.currentState!.validate()) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Validation Successful!')),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Home_page()), 
                 );
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -203,7 +204,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
+              backgroundColor: Color(0xFF1877F2),
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),

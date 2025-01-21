@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/congratulations.dart';
+import 'package:news_app/views/congratulations_screen.dart';
 
-class ResetPasswordPage extends StatefulWidget {
+class reset_password_screen extends StatefulWidget {
   @override
   _ResetPasswordPageState createState() => _ResetPasswordPageState();
 }
 
-class _ResetPasswordPageState extends State<ResetPasswordPage> {
+class _ResetPasswordPageState extends State<reset_password_screen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
@@ -125,14 +125,14 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Congratulations(),
+                        builder: (context) => congratulations_screen(),
                       ),
                     );
                   }
                 },
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Color(0xFF1877F2),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/signuppage.dart';
+import 'package:news_app/views/signup_screen.dart';
 
 
-class OnboardingScreen extends StatefulWidget {
+class Onboarding_Screen extends StatefulWidget {
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends State<Onboarding_Screen> {
   int currentIndex = 0;
   bool isBackSelected = false;
 
@@ -29,7 +29,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       } else {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => SignUpPage()),
+          MaterialPageRoute(builder: (context) => signup_screen()),
         );
         print("Get Started clicked");
       }
@@ -114,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             onPressed: currentIndex > 0 ? _previousPage : null,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: isBackSelected
-                                  ? Colors.blue
+                                  ? Color(0xFF1877F2)
                                   : Colors.white, 
                               side: BorderSide(color: Colors.grey),
                               shape: RoundedRectangleBorder(
@@ -137,7 +137,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: isBackSelected
                                   ? Colors.white
-                                  : Colors.blue, 
+                                  : Color(0xFF1877F2), 
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(6),
                               ),

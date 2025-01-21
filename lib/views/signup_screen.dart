@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/loginpage.dart';
-import 'package:news_app/selectcountry.dart';
+import 'package:news_app/views/login_screen.dart';
+import 'package:news_app/views/select_country_screen.dart';
 
 
 
-class SignUpPage extends StatefulWidget {
-  const SignUpPage({super.key});
+class signup_screen extends StatefulWidget {
+  const signup_screen({super.key});
 
   @override
-  _SignUpPageState createState() => _SignUpPageState();
+  _SignUpScreenState createState() => _SignUpScreenState();
 }
 
-class _SignUpPageState extends State<SignUpPage> {
+class _SignUpScreenState extends State<signup_screen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
@@ -167,7 +167,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: ElevatedButton(
                   onPressed: () {
                     _validateForm();
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountryPage(),),);
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => select_country_screen(),),);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Color(0xFF1877F2),
@@ -262,7 +262,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   const Text("Already have an account? "),
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginScreen()));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => const Login_Screen()));
                     },
                     child: const Text(
                       "Login",

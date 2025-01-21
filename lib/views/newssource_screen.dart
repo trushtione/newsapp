@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/profile.dart';
+import 'package:news_app/views/fillprofile_screen.dart';
 
-class NewsSourcePage extends StatefulWidget {
+class news_source_screen extends StatefulWidget {
   @override
-  _NewsSourcePageState createState() => _NewsSourcePageState();
+  _NewsSourceScreenState createState() => _NewsSourceScreenState();
 }
 
-class _NewsSourcePageState extends State<NewsSourcePage> {
+class _NewsSourceScreenState extends State<news_source_screen> {
   final TextEditingController _searchController = TextEditingController();
   final List<Map<String, dynamic>> _newsSources = [
     {'name': 'CNBC', 'icon': 'assets/cnbc.png', 'isFollowing': false},
@@ -133,13 +133,13 @@ class _NewsSourcePageState extends State<NewsSourcePage> {
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: source['isFollowing'] ? Colors.blue : Colors.grey[300],
-                        foregroundColor: source['isFollowing'] ? Colors.white : Colors.blue,
+                        backgroundColor: source['isFollowing'] ? Color(0xFF1877F2) : Colors.grey[300],
+                        foregroundColor: source['isFollowing'] ? Colors.white : Color(0xFF1877F2),
                         minimumSize: Size(80, 30),
                         shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6), 
                         side: BorderSide(
-                        color: source['isFollowing'] ? Colors.blue : Colors.blue, 
+                        color: source['isFollowing'] ? Color(0xFF1877F2): Color(0xFF1877F2), 
                         width: 1.0, 
                       ),
                          ),
@@ -165,7 +165,7 @@ class _NewsSourcePageState extends State<NewsSourcePage> {
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Color(0xFF1877F2),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -174,7 +174,7 @@ class _NewsSourcePageState extends State<NewsSourcePage> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => FillProfileScreen()),
+                      MaterialPageRoute(builder: (context) => fillprofile_screen()),
                     );
                   },
                   child: const Text(

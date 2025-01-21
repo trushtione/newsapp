@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:news_app/topics.dart';
+import 'package:news_app/views/choosetopics_screen.dart';
 import 'package:http/http.dart' as http;
 
 class Country {
@@ -32,12 +32,12 @@ Future<List<Country>> fetchCountries() async {
   }
 }
 
-class SelectCountryPage extends StatefulWidget {
+class select_country_screen extends StatefulWidget {
   @override
-  _SelectCountryPageState createState() => _SelectCountryPageState();
+  _SelectCountryScreenState createState() => _SelectCountryScreenState();
 }
 
-class _SelectCountryPageState extends State<SelectCountryPage> {
+class _SelectCountryScreenState extends State<select_country_screen> {
   late Future<List<Country>> futureCountries;
   List<Country> displayedCountries = [];
   final TextEditingController searchController = TextEditingController();
@@ -141,7 +141,7 @@ class _SelectCountryPageState extends State<SelectCountryPage> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => ChooseTopicsPage(),
+                            builder: (context) => choosetopics_screen(),
                           ),
                         );
                       }
@@ -149,7 +149,7 @@ class _SelectCountryPageState extends State<SelectCountryPage> {
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16), 
                   backgroundColor: searchController.text.isNotEmpty
-                      ? Colors.blue
+                      ? Color(0xFF1877F2)
                       : Colors.grey, 
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),

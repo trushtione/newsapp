@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 
-import 'package:news_app/resetpassword.dart';
+import 'package:news_app/views/reset_password_screen.dart';
 
 
-class OtpVerificationPage extends StatefulWidget {
+class verification_screen extends StatefulWidget {
   @override
-  _OtpVerificationPageState createState() => _OtpVerificationPageState();
+  _VerificationScreenState createState() => _VerificationScreenState();
 }
 
-class _OtpVerificationPageState extends State<OtpVerificationPage> {
+class _VerificationScreenState extends State<verification_screen> {
   final List<TextEditingController> _controllers = List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
   int _timer = 60;
@@ -35,7 +35,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
   }
 
   void _startCountdown() {
-    _timer = 60; // Reset the timer
+    _timer = 60; 
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_timer > 0) {
         setState(() {
@@ -85,7 +85,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(context); // Navigate back to the previous screen
+            Navigator.pop(context); 
           },
         ),
         backgroundColor: Colors.white,
@@ -142,7 +142,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                 "Resend code in $_timer s",
                 style: TextStyle(
                   fontSize: 16,
-                  color: _timer == 0 ? Colors.blue : Colors.red,
+                  color: _timer == 0 ? Color(0xFF1877F2) : Colors.red,
                   decoration: _timer == 0 ? TextDecoration.underline : null,
                 ),
               ),
@@ -153,7 +153,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                 onPressed: _validateOtp,
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Color(0xFF1877F2),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -163,7 +163,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ResetPasswordPage(),
+                        builder: (context) => reset_password_screen(),
                       ),
                     );
                   },
