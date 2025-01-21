@@ -28,7 +28,7 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
   @override
   void initState() {
     super.initState();
-    filteredTopics = List.from(topics); 
+    filteredTopics = List.from(topics); // Initialize with all topics
   }
 
   void selectTopic(String topic) {
