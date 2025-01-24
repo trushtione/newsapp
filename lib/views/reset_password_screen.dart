@@ -20,6 +20,7 @@ class _ResetPasswordPageState extends State<reset_password_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(""),
         leading: IconButton(

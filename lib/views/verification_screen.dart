@@ -1,10 +1,17 @@
+import 'dart:math';
+import 'dart:developer' as developer;
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:news_app/views/login_screen.dart';
 import 'dart:async';
 
 import 'package:news_app/views/reset_password_screen.dart';
 
 
 class verification_screen extends StatefulWidget {
+  String verificationId;
+  verification_screen({required this.verificationId});
   @override
   _VerificationScreenState createState() => _VerificationScreenState();
 }
@@ -63,24 +70,25 @@ class _VerificationScreenState extends State<verification_screen> {
     });
   }
 
-  void _validateOtp() {
-    String otp = _controllers.map((controller) => controller.text).join();
-    if (otp == "0000") {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text("OTP Verified Successfully"),
-        backgroundColor: Colors.green,
-      ));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text("Invalid OTP"),
-        backgroundColor: Colors.red,
-      ));
-    }
-  }
+  // void _validateOtp() {
+  //   String otp = _controllers.map((controller) => controller.text).join();
+  //   if (otp == "0000") {
+  //     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+  //       content: Text("OTP Verified Successfully"),
+  //       backgroundColor: Colors.green,
+  //     ));
+  //   } else {
+  //     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+  //       content: Text("Invalid OTP"),
+  //       backgroundColor: Colors.red,
+  //     ));
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
@@ -150,7 +158,24 @@ class _VerificationScreenState extends State<verification_screen> {
             const Spacer(),
             if (_isVerifyButtonVisible)
               ElevatedButton(
-                onPressed: _validateOtp,
+                onPressed: ()async { 
+                try {
+                  PhoneAuthCredential credential = await PhoneAuthProvider.credential(verificationId: widget.verificationId, smsCode: _controllers.map((controller) => controller.text).join());
+                  await FirebaseAuth.instance.signInWithCredential(credential);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Login_Screen(),
+                    ),
+                  );
+                } catch (ex) {
+                  developer.log(ex.toString());
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                    content: Text("Verification failed. Please try again."),
+                    backgroundColor: Colors.red,
+                  ));
+                }
+                },
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),
                   backgroundColor: Color(0xFF1877F2),

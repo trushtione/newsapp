@@ -29,6 +29,7 @@ class _FillProfileScreenState extends State<fillprofile_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,

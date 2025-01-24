@@ -75,6 +75,7 @@ class _SelectCountryScreenState extends State<select_country_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text('Select your Country'),
         leading: IconButton(

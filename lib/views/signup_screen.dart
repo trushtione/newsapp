@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:news_app/auth.dart';
 import 'package:news_app/views/login_screen.dart';
 import 'package:news_app/views/select_country_screen.dart';
 
@@ -12,6 +14,8 @@ class signup_screen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<signup_screen> {
+
+  final Auth _auth = Auth();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
@@ -32,6 +36,7 @@ class _SignUpScreenState extends State<signup_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -166,6 +171,7 @@ class _SignUpScreenState extends State<signup_screen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
+                    signup_screen();
                     _validateForm();
                     Navigator.push(context, MaterialPageRoute(builder: (context) => select_country_screen(),),);
                   },
@@ -279,5 +285,22 @@ class _SignUpScreenState extends State<signup_screen> {
         ),
       ),
     );
+  }
+  void signup_screen() async {
+    String username = _usernameController.text;
+    String password = _passwordController.text;
+    String confirmPassword = _confirmPasswordController.text;
+
+    UserCredential userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      email: username,
+      password: password,
+    );
+    User? user = userCredential.user;
+    if (user != null) {
+      print('User created successfully');
+      Navigator.pushNamed( context, "/select_country_screen");
+    } else {
+      print('User creation failed');
+    }
   }
 }

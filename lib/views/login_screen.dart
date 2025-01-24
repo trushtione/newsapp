@@ -1,5 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:news_app/auth.dart';
 import 'package:news_app/views/forgotpassword_screen.dart';
+import 'package:news_app/views/home_page.dart';
 import 'package:news_app/views/signup_screen.dart';
 
 class Login_Screen extends StatefulWidget {
@@ -10,15 +13,24 @@ class Login_Screen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<Login_Screen> {
+  final Auth _auth = Auth();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool isPasswordVisible = false;
   bool isRememberMeChecked = false;
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: LayoutBuilder(
         builder: (context, constraints) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -168,7 +180,10 @@ class _LoginScreenState extends State<Login_Screen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        if (_formKey.currentState!.validate()) {}
+                        // if (_formKey.currentState!.validate()) {
+                          login_screen();
+                        //   Navigator.push(context, MaterialPageRoute(builder: (context) => Home_page(),),);
+                        // }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Color(0xFF1877F2),
@@ -295,5 +310,21 @@ class _LoginScreenState extends State<Login_Screen> {
         ),
       ),
     );
+  }
+  void login_screen() async {
+    String username = _usernameController.text;
+    String password = _passwordController.text;
+
+    UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: username,
+      password: password,
+    );
+    User? user = userCredential.user;
+    if (user != null) {
+      print('User creation successful : ${userCredential.toString()}');
+       Navigator.pushNamed(context, "/Home_page");
+    } else {
+      print('User creation failed');
+    }
   }
 }

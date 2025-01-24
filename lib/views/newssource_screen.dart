@@ -48,6 +48,7 @@ class _NewsSourceScreenState extends State<news_source_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Row(
           children: [

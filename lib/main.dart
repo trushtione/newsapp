@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/firebase_options.dart';
+import 'package:news_app/views/home_page.dart';
 import 'package:very_good_analysis/very_good_analysis.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:news_app/auth.dart';
+import 'package:news_app/widget_tree.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:news_app/views/splash_screen.dart';
 import 'package:news_app/views/login_screen.dart';
@@ -15,11 +19,13 @@ import 'package:news_app/views/choosetopics_screen.dart';
 import 'package:news_app/views/fillprofile_screen.dart';
 import 'package:news_app/views/newssource_screen.dart';
 import 'package:news_app/views/onboarding_screen.dart';
-
+import 'package:news_app/views/bookmark_page.dart';
+import 'package:news_app/views/explore_page.dart';
 void main() async {
   
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  options : DefaultFirebaseOptions.currentPlatform;
   runApp(const MyApp());}
 
 class MyApp extends StatelessWidget {
@@ -27,8 +33,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
       debugShowCheckedModeBanner: false,
-      home:Splash_Screen(),
-    );
-  }
+      home: Bookmark_Page(),
+    );  }
 }

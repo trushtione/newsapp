@@ -28,7 +28,7 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
   @override
   void initState() {
     super.initState();
-    filteredTopics = List.from(topics); // Initialize with all topics
+    filteredTopics = List.from(topics); 
   }
 
   void selectTopic(String topic) {
@@ -52,7 +52,9 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
 
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text('Choose your Topics'),
         leading: IconButton(

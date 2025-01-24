@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
 class Explore_Page extends StatefulWidget {
   @override
@@ -9,15 +11,48 @@ class _explorepagestate extends State<Explore_Page> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-    _pageController.jumpToPage(index); 
+
+  List<dynamic> _topic = [];
+  List<dynamic> _populartopic = [];
+  bool _isLoading = true;
+
+
+  @override
+  void initState() {
+  super.initState();
+  fetchNews();
+  }
+
+  Future<void> fetchNews() async {
+    final apiKey = 'da2a7aea0ad0402a858f161a02d95372';
+    final topicUrl = 'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372=$apiKey';
+    final populartopicUrl = 'https://newsapi.org/v2/everything?q=apple&from=2025-01-23&to=2025-01-23&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372=$apiKey';
+
+    try {
+      final topicResponse = await http.get(Uri.parse(topicUrl));
+      final populartopicResponse = await http.get(Uri.parse(populartopicUrl));
+
+      if (topicResponse.statusCode == 200 && populartopicResponse.statusCode == 200) {
+        setState(() {
+          _topic = json.decode(topicResponse.body)['articles'];
+          _populartopic = json.decode(populartopicResponse.body)['articles'];
+          _isLoading = true;
+        });
+      } else {
+        throw Exception('Failed to load news');
+      }
+    } catch (e) {
+      print('Error: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         centerTitle: false,
@@ -31,59 +66,74 @@ class _explorepagestate extends State<Explore_Page> {
         ),
         
       ),
-      body: Column(
+      body: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        _buildSectionHeader('Topics', () {}),
+                        _buildNewsList(_topic, false),
+                        _buildSectionHeader('Popular Topics', () {}),
+                        _buildNewsList(_populartopic, false),
+                      ],
+                    ),
+                  ),
+          );
+  }
+}
+
+
+  Widget _buildSectionHeader(String title, VoidCallback onSeeAllPressed) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
-            child: PageView(
-              controller: _pageController,
-              onPageChanged: (index) {
-                setState(() {
-                  _selectedIndex = index;
-                });
-              },
-              children: [
-                Center(child: Text('H', style: TextStyle(fontSize: 20))),
-                Center(child: Text('E', style: TextStyle(fontSize: 20))),
-                Center(child: Text('B', style: TextStyle(fontSize: 20))),
-                Center(child: Text('P', style: TextStyle(fontSize: 20))),
-              ],
-            ),
+          Text(
+            title,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          TextButton(
+            onPressed: onSeeAllPressed,
+            child: Text('See all', style: TextStyle(color: Color(0xFF1877F2))),
           ),
         ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/home.png', 0),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/explore.png', 1),
-            label: 'Explore',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/bookmark.png', 2),
-            label: 'Bookmark',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/profile1.png', 3),
-            label: 'Profile',
-          ),
-        ],
-        selectedItemColor: Color(0xFF1877F2), 
-        unselectedItemColor: Colors.grey, 
       ),
     );
   }
 
-  Widget _buildColoredIcon(String assetPath, int index) {
-    return Image.asset(
-      assetPath,
-      height: 24,
-      color: _selectedIndex == index ? Color(0xFF1877F2) : Colors.grey, 
+  Widget _buildNewsList(List<dynamic> newsList, bool isTrending) {
+    return SizedBox(
+      height: isTrending ? 200 : 400,
+      child: ListView.builder(
+        scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
+        itemCount: newsList.length,
+        itemBuilder: (context, index) {
+          final news = newsList[index];
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.network(
+                  news['urlToImage'] ?? 'https://via.placeholder.com/150',
+                  height: 120,
+                  width: 200,
+                  fit: BoxFit.cover,
+                ),
+                SizedBox(height: 8),
+                Text(
+                  news['title'] ?? '',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  news['source']['name'] ?? '',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
-}

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:news_app/views/bookmark_page.dart';
+import 'dart:convert';
 
-
+import 'package:news_app/views/explore_page.dart';
 
 class Home_page extends StatefulWidget {
   @override
@@ -11,87 +14,95 @@ class _HomePageState extends State<Home_page> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  List<dynamic> _trendingNews = [];
+  List<dynamic> _latestNews = [];
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    fetchNews();
+  }
+
+  Future<void> fetchNews() async {
+    final apiKey = 'da2a7aea0ad0402a858f161a02d95372';
+    final trendingUrl = 'https://newsapi.org/v2/top-headlines?country=us&apiKey=$apiKey';
+    final latestUrl = 'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=$apiKey';
+
+    try {
+      final trendingResponse = await http.get(Uri.parse(trendingUrl));
+      final latestResponse = await http.get(Uri.parse(latestUrl));
+
+      if (trendingResponse.statusCode == 200 && latestResponse.statusCode == 200) {
+        setState(() {
+          _trendingNews = json.decode(trendingResponse.body)['articles'];
+          _latestNews = json.decode(latestResponse.body)['articles'];
+          _isLoading = false;
+        });
+      } else {
+        throw Exception('Failed to load news');
+      }
+    } catch (e) {
+      print('Error: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
-    _pageController.jumpToPage(index); 
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: Row(
-          children: [
-            Image.asset(
-              'assets/kabar.png', 
-              height: 30,
-            ),
-            Spacer(),
-            IconButton(
-              onPressed: () {
-              },
-              icon: Image.asset(
-                'assets/notification_icon.png', 
-                height: 60,
-              ),
-            ),
-          ],
-        ),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Colors.grey.shade200, 
-                      hintText: "Search",
-                      prefixIcon: Icon(Icons.search, color: Colors.black), 
-                      suffixIcon: IconButton(
-                      onPressed: () {
-                      },
-                      icon: Image.asset(
-                        'assets/searchbar_icon.png', 
-                        height: 24,
-                      ),
-                    ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12), 
-                        borderSide: BorderSide(color: Colors.grey), 
-                      ),
+      backgroundColor: Colors.white,
+      appBar: _selectedIndex != 0
+          ? null
+          : AppBar(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              title: Row(
+                children: [
+                  Image.asset(
+                    'assets/kabar.png',
+                    height: 30,
+                  ),
+                  Spacer(),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Image.asset(
+                      'assets/notification_icon.png',
+                      height: 50,
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: PageView(
-              controller: _pageController,
-              onPageChanged: (index) {
-                setState(() {
-                  _selectedIndex = index;
-                });
-              },
-              children: [
-                Center(child: Text('H', style: TextStyle(fontSize: 20))),
-                Center(child: Text('E', style: TextStyle(fontSize: 20))),
-                Center(child: Text('B', style: TextStyle(fontSize: 20))),
-                Center(child: Text('P', style: TextStyle(fontSize: 20))),
-              ],
-            ),
-          ),
+      body: PageView(
+        controller: _pageController,
+        onPageChanged: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        children: [
+          _buildHomePage(),
+          Explore_Page(),
+          Bookmark_Page(),
+          Center(child: Text('Profile Page', style: TextStyle(fontSize: 20))),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
@@ -113,8 +124,113 @@ class _HomePageState extends State<Home_page> {
             label: 'Profile',
           ),
         ],
-        selectedItemColor: Color(0xFF1877F2), 
-        unselectedItemColor: Colors.grey, 
+        selectedItemColor: Color(0xFF1877F2),
+        unselectedItemColor: Colors.grey,
+      ),
+    );
+  }
+
+  Widget _buildHomePage() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.grey.shade200,
+                    hintText: "Search",
+                    prefixIcon: Icon(Icons.search, color: Colors.black),
+                    suffixIcon: IconButton(
+                      onPressed: () {},
+                      icon: Image.asset(
+                        'assets/searchbar_icon.png',
+                        height: 24,
+                      ),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(color: Colors.grey),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildSectionHeader('Trending', () {}),
+                _buildNewsList(_trendingNews, true),
+                _buildSectionHeader('Latest', () {}),
+                _buildNewsList(_latestNews, false),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSectionHeader(String title, VoidCallback onSeeAllPressed) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          TextButton(
+            onPressed: onSeeAllPressed,
+            child: Text('See all', style: TextStyle(color: Color(0xFF1877F2))),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNewsList(List<dynamic> newsList, bool isTrending) {
+    return SizedBox(
+      height: isTrending ? 200 : 400,
+      child: ListView.builder(
+        scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
+        itemCount: newsList.length,
+        itemBuilder: (context, index) {
+          final news = newsList[index];
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.network(
+                  news['urlToImage'] ?? 'https://via.placeholder.com/150',
+                  height: 120,
+                  width: 200,
+                  fit: BoxFit.cover,
+                ),
+                SizedBox(height: 8),
+                Text(
+                  news['title'] ?? '',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  news['source']['name'] ?? '',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -123,7 +239,7 @@ class _HomePageState extends State<Home_page> {
     return Image.asset(
       assetPath,
       height: 24,
-      color: _selectedIndex == index ? Color(0xFF1877F2) : Colors.grey, 
+      color: _selectedIndex == index ? Color(0xFF1877F2) : Colors.grey,
     );
   }
 }
