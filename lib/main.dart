@@ -21,6 +21,18 @@ import 'package:news_app/views/newssource_screen.dart';
 import 'package:news_app/views/onboarding_screen.dart';
 import 'package:news_app/views/bookmark_page.dart';
 import 'package:news_app/views/explore_page.dart';
+import 'package:news_app/views/search_by_topics_page.dart';
+import 'package:news_app/views/authprofile_page.dart';
+import 'package:news_app/views/editprofile_page.dart';
+import 'package:news_app/views/create_news_page.dart';
+import 'package:news_app/views/settings_page.dart';
+import 'package:news_app/views/authorprofile1_page.dart';
+import 'package:news_app/views/comment_page.dart';
+import 'package:news_app/views/detailsnews_page.dart';
+import 'package:news_app/views/search_by_author_page.dart';
+import 'package:news_app/views/search_by_topics_page.dart';
+import 'package:news_app/views/search_by_news_page.dart';
+import 'package:news_app/views/notification_page.dart';
 void main() async {
   
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +49,8 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
       ),
       debugShowCheckedModeBanner: false,
-      home: Bookmark_Page(),
+      darkTheme: ThemeData.dark(),
+      themeMode: ThemeMode.system,
+      home: SearchByTopicsScreen(),
     );  }
 }

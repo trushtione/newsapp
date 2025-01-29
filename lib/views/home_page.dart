@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:news_app/views/bookmark_page.dart';
 import 'dart:convert';
+import 'package:news_app/views/authorprofile1_page.dart';
 
 import 'package:news_app/views/explore_page.dart';
+import 'package:news_app/views/notification_page.dart';
 
 class Home_page extends StatefulWidget {
   @override
@@ -78,7 +80,14 @@ class _HomePageState extends State<Home_page> {
                   ),
                   Spacer(),
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => NotificationPage(),
+                        ),
+                      );
+                    },
                     icon: Image.asset(
                       'assets/notification_icon.png',
                       height: 50,
@@ -98,7 +107,7 @@ class _HomePageState extends State<Home_page> {
           _buildHomePage(),
           Explore_Page(),
           Bookmark_Page(),
-          Center(child: Text('Profile Page', style: TextStyle(fontSize: 20))),
+          author_profile_page(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

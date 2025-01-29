@@ -48,6 +48,7 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       body: Column(
         children: [
           Expanded(

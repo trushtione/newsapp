@@ -9,7 +9,9 @@ class Bookmark_Page extends StatefulWidget {
 
 class _BookmarkPageState extends State<Bookmark_Page> {
   List<dynamic> _bookmarkedNews = [];
+  List<dynamic> _filteredBookmarkedNews = [];
   bool _isLoading = true;
+  String _searchQuery = "";
 
   @override
   void initState() {
@@ -19,7 +21,8 @@ class _BookmarkPageState extends State<Bookmark_Page> {
 
   Future<void> fetchBookmarkedNews() async {
     final apiKey = 'da2a7aea0ad0402a858f161a02d95372';
-    final bookmarkUrl = 'https://newsapi.org/v2/everything?q=apple&from=2025-01-23&to=2025-01-23&sortBy=popularity&apiKey=$apiKey';
+    final bookmarkUrl =
+        'https://newsapi.org/v2/everything?q=apple&from=2025-01-27&to=2025-01-27&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372';
 
     try {
       final response = await http.get(Uri.parse(bookmarkUrl));
@@ -27,6 +30,7 @@ class _BookmarkPageState extends State<Bookmark_Page> {
       if (response.statusCode == 200) {
         setState(() {
           _bookmarkedNews = json.decode(response.body)['articles'];
+          _filteredBookmarkedNews = _bookmarkedNews;
           _isLoading = false;
         });
       } else {
@@ -38,6 +42,22 @@ class _BookmarkPageState extends State<Bookmark_Page> {
         _isLoading = false;
       });
     }
+  }
+
+  void _filterNews(String query) {
+    setState(() {
+      _searchQuery = query;
+      if (query.isEmpty) {
+        _filteredBookmarkedNews = _bookmarkedNews;
+      } else {
+        _filteredBookmarkedNews = _bookmarkedNews
+            .where((news) => news['title']
+                .toString()
+                .toLowerCase()
+                .contains(query.toLowerCase()))
+            .toList();
+      }
+    });
   }
 
   @override
@@ -56,22 +76,57 @@ class _BookmarkPageState extends State<Bookmark_Page> {
           ),
         ),
       ),
-      body: _isLoading
-          ? Center(child: CircularProgressIndicator())
-          : _bookmarkedNews.isEmpty
-              ? Center(
-                  child: Text(
-                    'No bookmarks available',
-                    style: TextStyle(fontSize: 18, color: Colors.grey),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    onChanged: _filterNews,
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Colors.grey.shade200,
+                      hintText: "Search",
+                      prefixIcon: const Icon(Icons.search, color: Colors.black),
+                      suffixIcon: IconButton(
+                        onPressed: () {},
+                        icon: Image.asset(
+                          'assets/searchbar_icon.png',
+                          height: 24,
+                        ),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Colors.grey),
+                      ),
+                    ),
                   ),
-                )
-              : ListView.builder(
-                  itemCount: _bookmarkedNews.length,
-                  itemBuilder: (context, index) {
-                    final news = _bookmarkedNews[index];
-                    return _buildBookmarkCard(news);
-                  },
                 ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : _filteredBookmarkedNews.isEmpty
+                    ? const Center(
+                        child: Text(
+                          'No bookmarks available',
+                          style: TextStyle(fontSize: 18, color: Colors.grey),
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: _filteredBookmarkedNews.length,
+                        itemBuilder: (context, index) {
+                          final news = _filteredBookmarkedNews[index];
+                          return _buildBookmarkCard(news);
+                        },
+                      ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -108,14 +163,14 @@ class _BookmarkPageState extends State<Bookmark_Page> {
                       children: [
                         Text(
                           news['source']['name'] ?? 'Unknown Source',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             color: Colors.grey,
                           ),
                         ),
-                        Spacer(),
-                        Text(
-                          '14m ago', 
+                        const Spacer(),
+                        const Text(
+                          '14m ago',
                           style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ],
@@ -123,7 +178,7 @@ class _BookmarkPageState extends State<Bookmark_Page> {
                     const SizedBox(height: 8),
                     Text(
                       news['title'] ?? 'No Title Available',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -134,7 +189,7 @@ class _BookmarkPageState extends State<Bookmark_Page> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
-                        icon: Icon(Icons.more_vert),
+                        icon: const Icon(Icons.more_vert),
                         onPressed: () {
                           print('More options clicked');
                         },

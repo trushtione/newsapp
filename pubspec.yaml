@@ -51,6 +51,8 @@ dependencies:
   firebase_database: ^11.1.0
   very_good_analysis: ^7.0.0
   flutter_native_splash: ^2.4.4
+  font_awesome_flutter: ^10.1.0
+  shared_preferences: ^2.0.13
 
   flutter_bloc: ^9.0.0
   bloc: ^9.0.0
