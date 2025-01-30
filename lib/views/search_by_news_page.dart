@@ -88,7 +88,7 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
                 children: [
                   _buildTab('News', () => fetchNews()),
                   SizedBox(width: 20),
-                  _buildTab('Topics', () => Navigator.push(context, MaterialPageRoute(builder: (context) => SearchByTopicsScreen()))),
+                  _buildTab('Topics', () => Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_topics_page()))),
                   SizedBox(width: 20),
                   _buildTab('Author', () => Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_author_page()))),
                 ],
@@ -129,14 +129,14 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: selectedTab == label ? FontWeight.bold : FontWeight.normal,
-              color: selectedTab == label ? Colors.blue : Colors.black,
+              color: selectedTab == label ?  Color(0xFF1877F2) : Colors.black,
             ),
           ),
           if (selectedTab == label)
             Container(
               width: 30,
               height: 2,
-              color: Colors.blue,
+              color: Color(0xFF1877F2),
             ),
         ],
       ),

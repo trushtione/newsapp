@@ -68,14 +68,14 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => NewsPage()));  
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_news_page()));  
                   },
                   child: Text("News", style: TextStyle(fontSize: 16, color: Colors.black)),
                 ),
                 SizedBox(width: 20),
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => SearchByTopicsScreen()));  
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_topics_page()));  
                   },
                   child: Text("Topics", style: TextStyle(fontSize: 16, color: Colors.black)),
                 ),
@@ -106,8 +106,8 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: source['following'] ? Colors.blue : Colors.white,
-                      side: BorderSide(color: Colors.blue),
+                      backgroundColor: source['following'] ? Color(0xFF1877F2): Colors.white,
+                      side: BorderSide(color: Color(0xFF1877F2)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -135,14 +135,14 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: selectedTab == label ? FontWeight.bold : FontWeight.normal,
-              color: selectedTab == label ? Colors.blue : Colors.black,
+              color: selectedTab == label ? Color(0xFF1877F2): Colors.black,
             ),
           ),
           if (selectedTab == label)
             Container(
               width: 30,
               height: 2,
-              color: Colors.blue,
+              color: Color(0xFF1877F2),
             ),
         ],
       ),

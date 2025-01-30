@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/views/authorprofile1_page.dart';
 import 'package:image_picker/image_picker.dart'; 
 import 'package:image_picker/image_picker.dart' show ImageSource; 
 import 'dart:io'; 
@@ -30,6 +31,10 @@ class _EditProfilePageState extends State<Editprofile_Page> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Profile saved successfully')),
       );
+      Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => author_profile_page()),
+    );
     }
   }
 
@@ -39,7 +44,6 @@ class _EditProfilePageState extends State<Editprofile_Page> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close, color: Colors.black),
           onPressed: () {

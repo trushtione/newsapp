@@ -33,6 +33,7 @@ import 'package:news_app/views/search_by_author_page.dart';
 import 'package:news_app/views/search_by_topics_page.dart';
 import 'package:news_app/views/search_by_news_page.dart';
 import 'package:news_app/views/notification_page.dart';
+import 'package:news_app/views/trending_page.dart';
 void main() async {
   
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +52,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       darkTheme: ThemeData.dark(),
       themeMode: ThemeMode.system,
-      home: SearchByTopicsScreen(),
+      home: author_profile_page(),
     );  }
 }

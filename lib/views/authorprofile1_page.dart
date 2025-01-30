@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/views/create_news_page.dart';
+import 'package:news_app/views/editprofile_page.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:news_app/views/settings_page.dart';
 
 class author_profile_page extends StatefulWidget {
   @override
@@ -29,7 +32,9 @@ class _ProfileScreenState extends State<author_profile_page> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
@@ -37,20 +42,21 @@ class _ProfileScreenState extends State<author_profile_page> {
           },
         ),
         actions: [
-          PopupMenuButton<String>(
-            onSelected: (value) {
-              print("Selected: $value");
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(value: "Settings", child: Text("Settings")),
-              PopupMenuItem(value: "Help", child: Text("Help")),
-            ],
-            icon: Icon(Icons.more_vert),
-          ),
+          Transform.translate(
+            offset: Offset(-40, 0),
+            child: GestureDetector(child: Image.asset('assets/setting.png', width: 25, height: 25, fit: BoxFit.cover,),onTap: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SettingsPage(),
+                ),
+              );
+            },),
+            ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -96,6 +102,12 @@ class _ProfileScreenState extends State<author_profile_page> {
                       ),
                     ),
                     onPressed: () {
+                      Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const Editprofile_Page(),
+                              ),
+                            );
                     },
                     child: Text(
                       "EditProfile",
@@ -110,7 +122,7 @@ class _ProfileScreenState extends State<author_profile_page> {
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-
+    
                       backgroundColor: Color(0xFF1877F2),
                       side: BorderSide(color: Color(0xFF1877F2),),
                       shape: RoundedRectangleBorder(
@@ -130,7 +142,7 @@ class _ProfileScreenState extends State<author_profile_page> {
                 ),
               ],
             ),
-
+    
             SizedBox(height: 16),
             DefaultTabController(
               length: 2,
@@ -155,12 +167,35 @@ class _ProfileScreenState extends State<author_profile_page> {
                       ],
                     ),
                   ),
+                  // floatingActionButton: FloatingActionButton(
+                  //   onPressed: () {
+      
+                  //   },
+                  //   backgroundColor: Theme.of(context).primaryColor,
+                  //   child: Icon(Icons.add, color: Colors.white),
+                  // ),
+                  // floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+    
                 ],
               ),
             ),
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const CreateNews_page(),
+              ),
+            );
+          },
+          backgroundColor: Theme.of(context).primaryColorDark,
+          child: Icon(Icons.add, color: Colors.white),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+    
     );
   }
 

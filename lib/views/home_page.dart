@@ -6,6 +6,7 @@ import 'package:news_app/views/authorprofile1_page.dart';
 
 import 'package:news_app/views/explore_page.dart';
 import 'package:news_app/views/notification_page.dart';
+import 'package:news_app/views/trending_page.dart';
 
 class Home_page extends StatefulWidget {
   @override
@@ -175,9 +176,23 @@ class _HomePageState extends State<Home_page> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildSectionHeader('Trending', () {}),
+                _buildSectionHeader('Trending', () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => trending_news_page(),
+                    ),
+                  );
+                }),
                 _buildNewsList(_trendingNews, true),
-                _buildSectionHeader('Latest', () {}),
+                _buildSectionHeader('Latest', () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NotificationPage(),
+                    ),
+                  );
+                }),
                 _buildNewsList(_latestNews, false),
               ],
             ),
