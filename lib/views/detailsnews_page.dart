@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/views/bookmark_page.dart';
+import 'package:news_app/views/comment_page.dart';
+import 'package:news_app/views/bookmark_page.dart';
 
 class NewsScreen extends StatelessWidget {
   @override
@@ -6,14 +9,13 @@ class NewsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        backgroundColor: Colors.white,
-        elevation: 0,
         actions: [
           IconButton(
             icon: Image.asset('assets/details_share.png'),
@@ -136,42 +138,91 @@ class NewsScreen extends StatelessWidget {
                   color: Colors.black54,
                 ),
               ),
-
-              const SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: BottomAppBar(
+        
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
               Row(
                 children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.favorite, color: Colors.red, size: 24),
-                      const SizedBox(width: 4),
-                      const Text(
-                        '24.5K',
-                        style: TextStyle(fontSize: 14, color: Colors.black87),
-                      ),
-                    ],
+                  IconButton(
+                    icon: Image.asset('assets/like_icon.png'),
+                    onPressed: () {
+                    },
                   ),
-                  const SizedBox(width: 24),
-                  Row(
-                    children: [
-                      const Icon(Icons.mode_comment_outlined,
-                          color: Colors.black87, size: 24),
-                      const SizedBox(width: 4),
-                      const Text(
-                        '1K',
-                        style: TextStyle(fontSize: 14, color: Colors.black87),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                  const Icon(Icons.bookmark_border, color: Colors.black87, size: 24),
+                  Text('24.5k'),
                 ],
               ),
-
-              const SizedBox(height: 16),
+              Row(
+                children: [
+                  IconButton(
+                    icon: Image.asset('assets/comment_icon.png'),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Comments_Page(),
+                        ),
+                      );
+                    },
+                  ),
+                  Text('1k'),
+                ],
+              ),
+              IconButton(
+                icon: Image.asset('assets/bookmark_icon.png'),
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Bookmark_Page()));
+                },
+              ),
             ],
           ),
         ),
       ),
     );
+
+              // const SizedBox(height: 20),
+              // Row(
+              //   children: [
+              //     Row(
+              //       children: [
+              //         const Icon(Icons.favorite, color: Colors.red, size: 24),
+                      // const SizedBox(width: 4),
+                      // const Text(
+                      //   '24.5K',
+                      //   style: TextStyle(fontSize: 14, color: Colors.black87),
+                      // ),
+              //       ],
+              //     ),
+              //     const SizedBox(width: 24),
+              //     Row(
+              //       children: [
+              //         const Icon(Icons.mode_comment_outlined,
+              //             color: Colors.black87, size: 24),
+              //         const SizedBox(width: 4),
+              //         const Text(
+              //           '1K',
+              //           style: TextStyle(fontSize: 14, color: Colors.black87),
+              //         ),
+              //       ],
+              //     ),
+              //     const Spacer(),
+              //     const Icon(Icons.bookmark_border, color: Colors.black87, size: 24),
+              //   ],
+              // ),
+
+              // const SizedBox(height: 16),
+    //         ],
+    //       ),
+    //     ),
+    //   ),
+    // );
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/views/notification_page.dart';
+import 'package:news_app/views/home_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -13,6 +15,7 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
@@ -33,7 +36,14 @@ class _SettingsPageState extends State<SettingsPage> {
             leading: Image.asset('assets/notification.png'),
             title: const Text('Notification'),
             trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>  Notification_Page(),
+                ),
+              );
+            },
           ),
           ListTile(
             leading: Image.asset('assets/security.png'),

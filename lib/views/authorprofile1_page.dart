@@ -42,18 +42,34 @@ class _ProfileScreenState extends State<author_profile_page> {
           },
         ),
         actions: [
-          Transform.translate(
-            offset: Offset(-40, 0),
-            child: GestureDetector(child: Image.asset('assets/setting.png', width: 25, height: 25, fit: BoxFit.cover,),onTap: (){
+          IconButton(
+            icon: Image.asset('assets/setting.png', width: 25, height: 25, fit: BoxFit.cover,),
+            onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => const SettingsPage(),
                 ),
               );
-            },),
-            ),
+            },
+          ),
         ],
+
+
+
+        // actions: [
+        //   Transform.translate(
+        //     offset: Offset(-40, 0),
+        //     child: GestureDetector(child: Image.asset('assets/setting.png', width: 25, height: 25, fit: BoxFit.cover,),onTap: (){
+        //       Navigator.push(
+        //         context,
+        //         MaterialPageRoute(
+        //           builder: (context) => const SettingsPage(),
+        //         ),
+        //       );
+        //     },),
+        //     ),
+        // ],
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24),

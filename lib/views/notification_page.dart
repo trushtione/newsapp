@@ -6,12 +6,12 @@ import 'package:news_app/views/authorprofile1_page.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-class NotificationPage extends StatefulWidget {
+class Notification_Page extends StatefulWidget {
   @override
   _NotificationPageState createState() => _NotificationPageState();
 }
 
-class _NotificationPageState extends State<NotificationPage> {
+class _NotificationPageState extends State<Notification_Page> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
   List notifications = [];

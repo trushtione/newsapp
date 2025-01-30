@@ -52,6 +52,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       darkTheme: ThemeData.dark(),
       themeMode: ThemeMode.system,
-      home: author_profile_page(),
+      home: Splash_Screen(),
     );  }
 }

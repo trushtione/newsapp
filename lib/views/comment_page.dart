@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class CommentsPage extends StatefulWidget {
+class Comments_Page extends StatefulWidget {
   @override
   _CommentsPageState createState() => _CommentsPageState();
 }
 
-class _CommentsPageState extends State<CommentsPage> {
+class _CommentsPageState extends State<Comments_Page> {
   final TextEditingController _commentController = TextEditingController();
   bool _isReplying = false;
   String _replyingTo = "";

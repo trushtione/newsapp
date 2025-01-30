@@ -85,7 +85,7 @@ class _HomePageState extends State<Home_page> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => NotificationPage(),
+                          builder: (context) => Notification_Page(),
                         ),
                       );
                     },
@@ -189,7 +189,7 @@ class _HomePageState extends State<Home_page> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => NotificationPage(),
+                      builder: (context) => Notification_Page(),
                     ),
                   );
                 }),

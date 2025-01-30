@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:news_app/views/authorprofile1_page.dart';
+import 'package:news_app/views/authprofile_page.dart';
 
 class CreateNews_page extends StatefulWidget {
   const CreateNews_page({Key? key}) : super(key: key);
@@ -167,7 +169,14 @@ class _CreateNewsPageState extends State<CreateNews_page> {
               ],
             ),
             ElevatedButton(
-              onPressed: _isPublishButtonEnabled() ? () {} : null,
+              onPressed: _isPublishButtonEnabled() ? () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => author_profile_page(),
+                  ),
+                );
+              } : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: _isPublishButtonEnabled() 
                     ? const Color(0xFF1877F2)
