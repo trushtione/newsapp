@@ -23,6 +23,7 @@ class _SignUpScreenState extends State<signup_screen> {
   String? _confirmPasswordError;
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
+  bool _isFormSubmitted = false;
 
   void _validateForm() {
     setState(() {
@@ -73,8 +74,8 @@ class _SignUpScreenState extends State<signup_screen> {
                 controller: _usernameController,
                 decoration: InputDecoration(
                   hintStyle: const TextStyle(color: Colors.grey),
-                  errorText: _usernameController.text.isEmpty
-                      ? "Invalid Username"
+                  errorText:  _isFormSubmitted && _usernameController.text.isEmpty
+                      ? "Username can't be empty"
                       : null,
                   border: const OutlineInputBorder(),
                   focusedBorder: const OutlineInputBorder(
@@ -85,12 +86,12 @@ class _SignUpScreenState extends State<signup_screen> {
                         color: Color.fromARGB(255, 244, 54, 54),
                         width: 1.5),
                   ),
-                  suffixIcon: _usernameController.text.isEmpty
+                  suffixIcon: _isFormSubmitted && _usernameController.text.isEmpty
                       ? const Icon(Icons.close,
                           color: Color.fromARGB(255, 244, 54, 54))
                       : null,
                   filled: true,
-                  fillColor: _usernameController.text.isEmpty
+                  fillColor: _isFormSubmitted && _usernameController.text.isEmpty
                       ? Colors.red[50]
                       : null,
                 ),
@@ -171,9 +172,15 @@ class _SignUpScreenState extends State<signup_screen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    signup_screen();
+                    _isFormSubmitted = true;
                     _validateForm();
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => select_country_screen(),),);
+                    if (_usernameController.text.isNotEmpty &&
+                        _passwordController.text.isNotEmpty &&
+                        _confirmPasswordController.text.isNotEmpty &&
+                        _passwordController.text == _confirmPasswordController.text) {
+                      signup_screen();
+                      Navigator.push(context, MaterialPageRoute(builder: (context) =>  select_country_screen(),),);
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Color(0xFF1877F2),
