@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/notification_page.dart';
-import 'package:news_app/features/presentation/views/home_page.dart';
+import 'package:news_app/export.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({Key? key}) : super(key: key);

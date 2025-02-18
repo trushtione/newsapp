@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
-
 
 class trending_news_page extends StatefulWidget {
   const trending_news_page ({super.key});

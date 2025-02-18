@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
-import 'dart:convert';
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-
 class Profile_Screen extends StatefulWidget {
   @override
   _ProfileScreenState createState() => _ProfileScreenState();

@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/home_page.dart'; 
-import 'package:image_picker/image_picker.dart'; 
-import 'package:image_picker/image_picker.dart' show ImageSource; 
-import 'dart:io'; 
+import 'package:news_app/export.dart';
 
 class fillprofile_screen extends StatefulWidget {
   const fillprofile_screen({Key? key}) : super(key: key);
@@ -13,7 +9,8 @@ class fillprofile_screen extends StatefulWidget {
 
 class _FillProfileScreenState extends State<fillprofile_screen> {
   final _formKey = GlobalKey<FormState>();
-  File? _profileImage; 
+  File? _profileImage;
+  final TextEditingController _usernameController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
 
@@ -114,74 +111,217 @@ class _FillProfileScreenState extends State<fillprofile_screen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Username',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  const Text(
+                    "Username",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
                     ),
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Username cannot be empty';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Full Name',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+                  Text(
+                    "*",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: const Color.fromARGB(255, 243, 7, 7),
                     ),
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Full Name cannot be empty';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Email Address*',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+                ],
+              ),
+              CustomTextField(controller: _usernameController,validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Username cannot be empty';
+                }
+                return null;
+              },
+              ),
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Username',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Username cannot be empty';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                Row(
+                children: [
+                  const Text(
+                    "Full Name",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
                     ),
                   ),
-                  keyboardType: TextInputType.emailAddress,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Email Address cannot be empty';
-                    }
-                    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                      return 'Please enter a valid email address';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Phone Number*',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+                  Text(
+                    "*",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: const Color.fromARGB(255, 243, 7, 7),
                     ),
                   ),
-                  keyboardType: TextInputType.phone,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Phone Number cannot be empty';
-                    }
-                    if (!RegExp(r'^\d{10}$').hasMatch(value)) {
-                      return 'Phone Number must be exactly 10 digits';
-                    }
-                    return null;
-                  },
-                ),
+                ],
+              ),
+              CustomTextField(controller: _usernameController,validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Full Name cannot be empty';
+                }
+                return null;
+              },),
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Full Name',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Full Name cannot be empty';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                Row(
+                children: [
+                  const Text(
+                    "Email Address",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Text(
+                    "*",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: const Color.fromARGB(255, 243, 7, 7),
+                    ),
+                  ),
+                ],
+              ),
+              CustomTextField(controller: _usernameController,validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Email Address cannot be empty';
+                }
+                if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                  return 'Please enter a valid email address';
+                }
+                return null;
+              },),
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Email Address*',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   keyboardType: TextInputType.emailAddress,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Email Address cannot be empty';
+                //     }
+                //     if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                //       return 'Please enter a valid email address';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Email Address*',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   keyboardType: TextInputType.emailAddress,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Email Address cannot be empty';
+                //     }
+                //     if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                //       return 'Please enter a valid email address';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Phone Number*',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   keyboardType: TextInputType.phone,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Phone Number cannot be empty';
+                //     }
+                //     if (!RegExp(r'^\d{10}$').hasMatch(value)) {
+                //       return 'Phone Number must be exactly 10 digits';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                Row(
+                children: [
+                  const Text(
+                    "Phone Number",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Text(
+                    "*",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: const Color.fromARGB(255, 243, 7, 7),
+                    ),
+                  ),
+                ],
+              ),
+              CustomTextField(controller: _usernameController,validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Phone Number cannot be empty';
+                }
+                if (!RegExp(r'^\d{10}$').hasMatch(value)) {
+                  return 'Phone Number must be exactly 10 digits';
+                }
+                return null;
+              },),
+                // const SizedBox(height: 20),
+                // TextFormField(
+                //   decoration: InputDecoration(
+                //     labelText: 'Phone Number*',
+                //     border: OutlineInputBorder(
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //   ),
+                //   keyboardType: TextInputType.phone,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Phone Number cannot be empty';
+                //     }
+                //     if (!RegExp(r'^\d{10}$').hasMatch(value)) {
+                //       return 'Phone Number must be exactly 10 digits';
+                //     }
+                //     return null;
+                //   },
+                // ),
               ],
             ),
           ),
@@ -189,35 +329,54 @@ class _FillProfileScreenState extends State<fillprofile_screen> {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => Home_page()), 
-                );
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Please fix the errors')),
-                );
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xFF1877F2),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: const Text(
-              'Next',
-              style: TextStyle(fontSize: 16, color: Colors.white),
-            ),
-          ),
+        child: CustomButton(
+          text: 'Next',
+          onPressed: () {
+            if (_formKey.currentState!.validate()) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Home_page()),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Please fix the errors')),
+              );
+            }
+          },
         ),
       ),
+
+      // bottomNavigationBar: Padding(
+      //   padding: const EdgeInsets.all(16.0),
+      //   child: SizedBox(
+      //     width: double.infinity,
+      //     child: ElevatedButton(
+      //       onPressed: () {
+      //         if (_formKey.currentState!.validate()) {
+      //           Navigator.push(
+      //             context,
+      //             MaterialPageRoute(builder: (context) => Home_page()), 
+      //           );
+      //         } else {
+      //           ScaffoldMessenger.of(context).showSnackBar(
+      //             const SnackBar(content: Text('Please fix the errors')),
+      //           );
+      //         }
+      //       },
+      //       style: ElevatedButton.styleFrom(
+      //         backgroundColor: Color(0xFF1877F2),
+      //         padding: const EdgeInsets.symmetric(vertical: 16),
+      //         shape: RoundedRectangleBorder(
+      //           borderRadius: BorderRadius.circular(8),
+      //         ),
+      //       ),
+      //       child: const Text(
+      //         'Next',
+      //         style: TextStyle(fontSize: 16, color: Colors.white),
+      //       ),
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

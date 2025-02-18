@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
-
+import 'package:news_app/export.dart';
 class Bookmark_Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -22,24 +17,27 @@ class Bookmark_Page extends StatelessWidget {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: TextField(
-              onChanged: (query) {
-                context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-              },
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                hintText: "Search",
-                prefixIcon: const Icon(Icons.search, color: Colors.black),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Colors.grey),
-                ),
-              ),
-            ),
-          ),
+          CustomSearchBar(controller: SearchController(), onChanged: (query) {
+            context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+          }),
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: TextField(
+          //     onChanged: (query) {
+          //       context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+          //     },
+          //     decoration: InputDecoration(
+          //       filled: true,
+          //       fillColor: Colors.white,
+          //       hintText: "Search",
+          //       prefixIcon: const Icon(Icons.search, color: Colors.black),
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(12),
+          //         borderSide: const BorderSide(color: Colors.grey),
+          //       ),
+          //     ),
+          //   ),
+          // ),
           Expanded(
             child: BlocBuilder<BookmarkBloc, BookmarkState>(
               builder: (context, state) {

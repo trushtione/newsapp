@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/search_by_author_page.dart';
-import 'package:news_app/features/presentation/views/search_by_topics_page.dart';
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
+
 
 class search_by_news_page extends StatefulWidget {
   @override
@@ -55,22 +53,23 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: Colors.grey),
-          ),
-          child: TextField(
-            controller: searchController,
-            onChanged: filterNews,
-            decoration: InputDecoration(
-              border: InputBorder.none,
-              prefixIcon: Icon(Icons.search, color: Colors.grey),
-              contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            ),
-          ),
-        ),
+        title: CustomSearchBar(controller: searchController, onChanged: filterNews),
+        // title: Container(
+        //   decoration: BoxDecoration(
+        //     color: Colors.white,
+        //     borderRadius: BorderRadius.circular(6),
+        //     border: Border.all(color: Colors.grey),
+        //   ),
+        //   child: TextField(
+        //     controller: searchController,
+        //     onChanged: filterNews,
+        //     decoration: InputDecoration(
+        //       border: InputBorder.none,
+        //       prefixIcon: Icon(Icons.search, color: Colors.grey),
+        //       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        //     ),
+        //   ),
+        // ),
       ),
       body: NotificationListener<ScrollNotification>(
         onNotification: (ScrollNotification scrollInfo) {

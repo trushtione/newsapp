@@ -1,12 +1,7 @@
 import 'dart:math';
 import 'dart:developer' as developer;
-
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/login_screen.dart';
+import 'package:news_app/export.dart';
 import 'dart:async';
-
-import 'package:news_app/features/presentation/views/reset_password_screen.dart';
 
 
 class verification_screen extends StatefulWidget {
@@ -22,7 +17,7 @@ class _VerificationScreenState extends State<verification_screen> {
   int _timer = 60;
   late Timer _countdownTimer;
   bool _isVerifyButtonVisible = false;
-
+ 
   @override
   void initState() {
     super.initState();
@@ -156,48 +151,67 @@ class _VerificationScreenState extends State<verification_screen> {
               ),
             ),
             const Spacer(),
-            if (_isVerifyButtonVisible)
-              ElevatedButton(
-                onPressed: ()async { 
-                try {
-                  PhoneAuthCredential credential = await PhoneAuthProvider.credential(verificationId: widget.verificationId, smsCode: _controllers.map((controller) => controller.text).join());
-                  await FirebaseAuth.instance.signInWithCredential(credential);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => Login_Screen(),
-                    ),
-                  );
-                } catch (ex) {
-                  developer.log(ex.toString());
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text("Verification failed. Please try again."),
-                    backgroundColor: Colors.red,
-                  ));
-                }
-                },
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 50),
-                  backgroundColor: Color(0xFF1877F2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+            CustomButton(text: "Verify", onPressed: ()async{
+              try {
+                PhoneAuthCredential credential = PhoneAuthProvider.credential(verificationId: widget.verificationId, smsCode: _controllers.map((controller) => controller.text).join());
+                await FirebaseAuth.instance.signInWithCredential(credential);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Login_Screen(),
                   ),
-                ),
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => reset_password_screen(),
-                      ),
-                    );
-                  },
-                  child: const Text(
-                    "Verify",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
-                ),
-              ),
+                );
+              } catch (ex) {
+                developer.log(ex.toString());
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  content: Text("Verification failed. Please try again."),
+                  backgroundColor: Colors.red,
+                ));
+              }
+
+            }),
+            // if (_isVerifyButtonVisible)
+            //   ElevatedButton(
+            //     onPressed: ()async { 
+            //     try {
+            //       PhoneAuthCredential credential = await PhoneAuthProvider.credential(verificationId: widget.verificationId, smsCode: _controllers.map((controller) => controller.text).join());
+            //       await FirebaseAuth.instance.signInWithCredential(credential);
+            //       Navigator.push(
+            //         context,
+            //         MaterialPageRoute(
+            //           builder: (context) => Login_Screen(),
+            //         ),
+            //       );
+            //     } catch (ex) {
+            //       developer.log(ex.toString());
+            //       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            //         content: Text("Verification failed. Please try again."),
+            //         backgroundColor: Colors.red,
+            //       ));
+            //     }
+            //     },
+            //     style: ElevatedButton.styleFrom(
+            //       minimumSize: const Size(double.infinity, 50),
+            //       backgroundColor: Color(0xFF1877F2),
+            //       shape: RoundedRectangleBorder(
+            //         borderRadius: BorderRadius.circular(10),
+            //       ),
+            //     ),
+            //     child: GestureDetector(
+            //       onTap: () {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //             builder: (context) => reset_password_screen(),
+            //           ),
+            //         );
+            //       },
+            //       child: const Text(
+            //         "Verify",
+            //         style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+            //       ),
+            //     ),
+            //   ),
             const SizedBox(height: 20),
           ],
         ),

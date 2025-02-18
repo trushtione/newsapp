@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/bookmark_page.dart';
-import 'package:news_app/features/presentation/views/comment_page.dart';
-import 'package:news_app/features/presentation/views/bookmark_page.dart';
-
+import 'package:news_app/export.dart';
 class NewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

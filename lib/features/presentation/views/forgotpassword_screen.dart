@@ -1,8 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/verification_screen.dart';
-
-
+import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
 class forgotpassword_screen extends StatefulWidget {
   const forgotpassword_screen({super.key});
 
@@ -79,56 +76,89 @@ class _ForgotPasswordScreenState extends State<forgotpassword_screen> {
                   color: Colors.black,
                 ),
               ),
-              const SizedBox(height: 8),
-              TextFormField(
-                controller: _controller,
-                decoration: InputDecoration(
-                  hintText: 'Enter Email ID or Mobile number',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                ),
-                validator: _validateInput,
-              ),
+              CustomTextField(controller: TextEditingController(), validator: (_validateInput){
+                if (_validateInput == null || _validateInput.isEmpty) {
+                  return 'Please enter email or mobile number'; 
+                }
+                final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
+                final mobileRegex = RegExp(r'^\+?[1-9]\d{1,14}$');
+                if (!emailRegex.hasMatch(_validateInput) && !mobileRegex.hasMatch(_validateInput)) {
+                  return 'Please enter a valid email or mobile number'; 
+                }
+                return null;
+              }),
+              // const SizedBox(height: 8),
+              // TextFormField(
+              //   controller: _controller,
+              //   decoration: InputDecoration(
+              //     hintText: 'Enter Email ID or Mobile number',
+              //     border: OutlineInputBorder(
+              //       borderRadius: BorderRadius.circular(8.0),
+              //     ),
+              //   ),
+              //   validator: _validateInput,
+              // ),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () async {
-                    if (_formKey.currentState?.validate() ?? false) {
-                      await FirebaseAuth.instance.verifyPhoneNumber(
-                        verificationCompleted: (PhoneAuthCredential credential) {},
-                        verificationFailed: (FirebaseAuthException ex) {},
-                        codeSent: (String verificationId, int? resendToken) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => verification_screen(verificationId: 'verificationId',),
-                            ),
-                          );
-                        },
-                        codeAutoRetrievalTimeout: (String verificationId) {},
-                        phoneNumber: _controller.text.toString(),
+                height: 50,),
+              CustomButton(text: "Submit", onPressed: ()async{
+                if (_formKey.currentState?.validate() ?? false) {
+                  await FirebaseAuth.instance.verifyPhoneNumber(
+                    verificationCompleted: (PhoneAuthCredential credential) {},
+                    verificationFailed: (FirebaseAuthException ex) {},
+                    codeSent: (String verificationId, int? resendToken) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => verification_screen(verificationId: 'verificationId',),
+                        ),
                       );
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    "Submit",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+                    },
+                    codeAutoRetrievalTimeout: (String verificationId) {},
+                    phoneNumber: _controller.text.toString(),
+                  );
+                }
+              }),
+              // const Spacer(),
+              // SizedBox(
+              //   width: double.infinity,
+              //   height: 50,
+              //   child: ElevatedButton(
+              //     onPressed: () async {
+              //       if (_formKey.currentState?.validate() ?? false) {
+              //         await FirebaseAuth.instance.verifyPhoneNumber(
+              //           verificationCompleted: (PhoneAuthCredential credential) {},
+              //           verificationFailed: (FirebaseAuthException ex) {},
+              //           codeSent: (String verificationId, int? resendToken) {
+              //             Navigator.push(
+              //               context,
+              //               MaterialPageRoute(
+              //                 builder: (context) => verification_screen(verificationId: 'verificationId',),
+              //               ),
+              //             );
+              //           },
+              //           codeAutoRetrievalTimeout: (String verificationId) {},
+              //           phoneNumber: _controller.text.toString(),
+              //         );
+              //       }
+              //     },
+              //     style: ElevatedButton.styleFrom(
+              //       backgroundColor: Colors.blue,
+              //       shape: RoundedRectangleBorder(
+              //         borderRadius: BorderRadius.circular(10),
+              //       ),
+              //     ),
+              //     child: const Text(
+              //       "Submit",
+              //       style: TextStyle(
+              //         fontSize: 16,
+              //         fontWeight: FontWeight.bold,
+              //         color: Colors.white,
+              //       ),
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),

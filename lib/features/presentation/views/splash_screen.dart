@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/onboarding_screen.dart';
+import 'package:news_app/export.dart';
 
 class Splash_Screen extends StatefulWidget {
   const Splash_Screen({super.key});

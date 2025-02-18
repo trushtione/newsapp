@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/signup_screen.dart';
-
-
+import 'package:news_app/export.dart';
 class Onboarding_Screen extends StatefulWidget {
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();

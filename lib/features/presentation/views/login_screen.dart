@@ -1,9 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/auth/auth.dart';
-import 'package:news_app/features/presentation/views/forgotpassword_screen.dart';
-import 'package:news_app/features/presentation/views/home_page.dart';
-import 'package:news_app/features/presentation/views/signup_screen.dart';
+import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
 
 class Login_Screen extends StatefulWidget {
   const Login_Screen({super.key});
@@ -19,6 +15,8 @@ class _LoginScreenState extends State<Login_Screen> {
   final _formKey = GlobalKey<FormState>();
   bool isPasswordVisible = false;
   bool isRememberMeChecked = false;
+  final String passwordPattern = r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
+  final String emailPattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   @override
   void dispose() {
     _usernameController.dispose();
@@ -72,75 +70,130 @@ class _LoginScreenState extends State<Login_Screen> {
                         color: Color.fromARGB(255, 7, 1, 1)),
                   ),
                   const SizedBox(height: 30),
-                  const Text(
-                    "Username*",
-                    style: TextStyle(
-                      fontSize: 16,
-                    ),
+                  Row(
+                    children: [
+                      const Text(
+                        "Username",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.black,
+                        ),
+                      ),
+                      Text(
+                        "*",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.red,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 5),
-                  TextFormField(
-                    controller: _usernameController,
-                    decoration: InputDecoration(
-                      labelStyle: const TextStyle(color: Colors.black),
-                      hintText: "Input text",
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      errorText: _usernameController.text.isEmpty
-                          ? "Invalid Username"
-                          : null,
-                      border: const OutlineInputBorder(),
-                      focusedBorder: const OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue, width: 1.5),
+                  CustomTextField(controller: _usernameController, validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Username cannot be empty";
+                    } else if (!RegExp(emailPattern).hasMatch(value)) {
+                      return "Invalid email address";
+                    }
+                    return null;
+                  }),
+                  // TextFormField(
+                  //   controller: _usernameController,
+                  //   decoration: InputDecoration(
+                  //     labelStyle: const TextStyle(color: Colors.black),
+                  //     hintText: "Input text",
+                  //     hintStyle: const TextStyle(color: Colors.grey),
+                  //     errorText: _usernameController.text.isEmpty
+                  //         ? "Invalid Username"
+                  //         : null,
+                  //     border: const OutlineInputBorder(),
+                  //     focusedBorder: const OutlineInputBorder(
+                  //       borderSide: BorderSide(color: Colors.blue, width: 1.5),
+                  //     ),
+                  //     errorBorder: const OutlineInputBorder(
+                  //       borderSide: BorderSide(
+                  //           color: Color.fromARGB(255, 244, 54, 54),
+                  //           width: 1.5),
+                  //     ),
+                  //     suffixIcon: _usernameController.text.isEmpty
+                  //         ? const Icon(Icons.close,
+                  //             color: Color.fromARGB(255, 244, 54, 54))
+                  //         : null,
+                  //     filled: true,
+                  //     fillColor:Colors.white,
+                  //     // fillColor: _usernameController.text.isEmpty
+                  //     //     ? Colors.red[50]
+                  //     //     : null,
+                  //   ),
+                  //   onChanged: (value) {
+                  //     setState(() {});
+                  //   },
+                  // ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      const Text(
+                        "Password",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.black,
+                        ),
                       ),
-                      errorBorder: const OutlineInputBorder(
-                        borderSide: BorderSide(
-                            color: Color.fromARGB(255, 244, 54, 54),
-                            width: 1.5),
+                      Text(
+                        "*",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.red,
+                        ),
                       ),
-                      suffixIcon: _usernameController.text.isEmpty
-                          ? const Icon(Icons.close,
-                              color: Color.fromARGB(255, 244, 54, 54))
-                          : null,
-                      filled: true,
-                      fillColor: _usernameController.text.isEmpty
-                          ? Colors.red[50]
-                          : null,
+                    ],
+                  ),
+                  CustomTextField(controller: _passwordController, validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Password cannot be empty";
+                    } else if (!RegExp(passwordPattern).hasMatch(value)) {
+                      return "Password must have 8 characters, 1 uppercase, 1 special character, and 1 number";
+                    }
+                    return null;
+                  }, 
+                  obscureText: !isPasswordVisible,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      isPasswordVisible
+                          ? Icons.visibility
+                          : Icons.visibility_off,
                     ),
-                    onChanged: (value) {
-                      setState(() {});
+                    onPressed: () {
+                      setState(() {
+                        isPasswordVisible = !isPasswordVisible;
+                      });
                     },
                   ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    "Password*",
-                    style: TextStyle(
-                      fontSize: 16,
-                    ),
                   ),
-                  const SizedBox(height: 5),
-                  TextFormField(
-                    controller: _passwordController,
-                    obscureText: !isPasswordVisible,
-                    decoration: InputDecoration(
-                      labelStyle: const TextStyle(color: Colors.black),
-                      border: const OutlineInputBorder(),
-                      focusedBorder: const OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue, width: 1.5),
-                      ),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          isPasswordVisible
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            isPasswordVisible = !isPasswordVisible;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
+                  // const SizedBox(height: 5),
+                  // TextFormField(
+                  //   controller: _passwordController,
+                  //   obscureText: !isPasswordVisible,
+                  //   decoration: InputDecoration(
+                  //     labelStyle: const TextStyle(color: Colors.black),
+                  //     border: const OutlineInputBorder(),
+                  //     focusedBorder: const OutlineInputBorder(
+                  //       borderSide: BorderSide(color: Colors.blue, width: 1.5),
+                  //     ),
+                  //     suffixIcon: IconButton(
+                  //       icon: Icon(
+                  //         isPasswordVisible
+                  //             ? Icons.visibility
+                  //             : Icons.visibility_off,
+                  //       ),
+                  //       onPressed: () {
+                  //         setState(() {
+                  //           isPasswordVisible = !isPasswordVisible;
+                  //         });
+                  //       },
+                  //     ),
+                  //   ),
+                  // ),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -176,31 +229,39 @@ class _LoginScreenState extends State<Login_Screen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        // if (_formKey.currentState!.validate()) {
-                          login_screen();
-                        //   Navigator.push(context, MaterialPageRoute(builder: (context) => Home_page(),),);
-                        // }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF1877F2),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 30,
-                          vertical: 12,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: const Text(
-                        "Login",
-                        style: TextStyle(fontSize: 16, color: Colors.white),
-                      ),
-                    ),
-                  ),
+                  CustomButton(
+                  text: 'Login', 
+                  onPressed: ()
+                  {
+                    if (_formKey.currentState!.validate()) {
+                      Home_page();
+                    }
+                  }),
+                  // SizedBox(
+                  //   width: double.infinity,
+                  //   child: ElevatedButton(
+                  //     onPressed: () {
+                  //       // if (_formKey.currentState!.validate()) {
+                  //         login_screen();
+                  //       //   Navigator.push(context, MaterialPageRoute(builder: (context) => Home_page(),),);
+                  //       // }
+                  //     },
+                  //     style: ElevatedButton.styleFrom(
+                  //       backgroundColor: Color(0xFF1877F2),
+                  //       padding: const EdgeInsets.symmetric(
+                  //         horizontal: 30,
+                  //         vertical: 12,
+                  //       ),
+                  //       shape: RoundedRectangleBorder(
+                  //         borderRadius: BorderRadius.circular(8),
+                  //       ),
+                  //     ),
+                  //     child: const Text(
+                  //       "Login",
+                  //       style: TextStyle(fontSize: 16, color: Colors.white),
+                  //     ),
+                  //   ),
+                  // ),
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

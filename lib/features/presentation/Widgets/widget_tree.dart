@@ -1,19 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/auth/auth.dart';
-import 'package:news_app/features/presentation/views/signup_screen.dart';
-import 'package:news_app/features/presentation/views/login_screen.dart';
-
-
+import 'package:news_app/export.dart';
 class WidgetTree extends StatefulWidget{
     const WidgetTree({Key? key}) : super(key: key);
-
-
     @override
     State<WidgetTree> createState() => _WidgetTreeState();
 }
-
-
 class _WidgetTreeState extends State<WidgetTree> {
     @override
     Widget build(BuildContext context) {

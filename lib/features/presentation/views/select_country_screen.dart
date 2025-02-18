@@ -1,6 +1,4 @@
-import 'dart:convert';
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/choosetopics_screen.dart';
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 
 class Country {
@@ -77,6 +75,7 @@ class _SelectCountryScreenState extends State<select_country_screen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text('Select your Country'),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -85,20 +84,24 @@ class _SelectCountryScreenState extends State<select_country_screen> {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: TextField(
-              controller: searchController,
-              onChanged: filterCountries,
-              decoration: InputDecoration(
-                suffix: Icon(Icons.search),
-                hintText: 'Search',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-            ),
+          CustomSearchBar(
+            controller: searchController,
+            onChanged: filterCountries,
           ),
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: TextField(
+          //     controller: searchController,
+          //     onChanged: filterCountries,
+          //     decoration: InputDecoration(
+          //       suffix: Icon(Icons.search),
+          //       hintText: 'Search',
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(10),
+          //       ),
+          //     ),
+          //   ),
+          // ),
           Expanded(
             child: FutureBuilder<List<Country>>(
               future: futureCountries,
@@ -131,38 +134,51 @@ class _SelectCountryScreenState extends State<select_country_screen> {
               },
             ),
           ),
+          SizedBox(height: 20,),
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: SizedBox(
-              width: double.infinity, 
-              child: ElevatedButton(
-                onPressed: searchController.text.isNotEmpty
-                    ? () {
-                        print('Selected country: ${searchController.text}');
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => choosetopics_screen(),
-                          ),
-                        );
-                      }
-                    : null, 
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16), 
-                  backgroundColor: searchController.text.isNotEmpty
-                      ? Color(0xFF1877F2)
-                      : Colors.grey, 
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+            child: CustomButton(text: 'Next', onPressed: (){
+              print('Selected country: ${searchController.text}');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => choosetopics_screen(),
                 ),
-                child: const Text(
-                  'Next',
-                  style: TextStyle(fontSize: 16, color: Colors.white),
-                ),
-              ),
-            ),
-          ),
+              );
+            }),
+          )
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: SizedBox(
+          //     width: double.infinity, 
+          //     child: ElevatedButton(
+          //       onPressed: searchController.text.isNotEmpty
+          //           ? () {
+          //               print('Selected country: ${searchController.text}');
+          //               Navigator.push(
+          //                 context,
+          //                 MaterialPageRoute(
+          //                   builder: (context) => choosetopics_screen(),
+          //                 ),
+          //               );
+          //             }
+          //           : null, 
+          //       style: ElevatedButton.styleFrom(
+          //         padding: const EdgeInsets.symmetric(vertical: 16), 
+          //         backgroundColor: searchController.text.isNotEmpty
+                      // ? Color(0xFF1877F2)
+          //             : Colors.grey, 
+          //         shape: RoundedRectangleBorder(
+          //           borderRadius: BorderRadius.circular(8),
+          //         ),
+          //       ),
+          //       child: const Text(
+          //         'Next',
+          //         style: TextStyle(fontSize: 16, color: Colors.white),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

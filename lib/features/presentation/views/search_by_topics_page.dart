@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:news_app/features/presentation/views/search_by_author_page.dart';
-import 'package:news_app/features/presentation/views/search_by_news_page.dart';
+import 'package:news_app/export.dart';
+
 
 class search_by_topics_page extends StatefulWidget {
   const search_by_topics_page({super.key});
@@ -30,7 +28,7 @@ class _SearchByTopicsPageState extends State<search_by_topics_page> {
     super.initState();
     _loadSavedStates();
     filteredTopics = List.from(topics);
-    _searchController.addListener(_filterTopics);
+    _searchController.addListener(() => _filterTopics(_searchController.text));
   }
 
   Future<void> _loadSavedStates() async {
@@ -50,7 +48,7 @@ class _SearchByTopicsPageState extends State<search_by_topics_page> {
     });
   }
 
-  void _filterTopics() {
+  void _filterTopics(String query) {
     String query = _searchController.text.toLowerCase();
     setState(() {
       filteredTopics = topics
@@ -71,15 +69,16 @@ class _SearchByTopicsPageState extends State<search_by_topics_page> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: TextField(
-          controller: _searchController,
-          decoration: InputDecoration(
-            hintText: "Search topics...",
-            prefixIcon: Icon(Icons.search),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
-            contentPadding: EdgeInsets.symmetric(vertical: 10),
-          ),
-        ),
+        title: CustomSearchBar(controller: _searchController, onChanged: _filterTopics),
+        // TextField(
+        //   controller: _searchController,
+        //   decoration: InputDecoration(
+        //     hintText: "Search topics...",
+        //     prefixIcon: Icon(Icons.search),
+        //     border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+        //     contentPadding: EdgeInsets.symmetric(vertical: 10),
+        //   ),
+        // ),
       ),
       body: Column(
         children: [

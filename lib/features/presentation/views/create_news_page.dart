@@ -1,8 +1,4 @@
-import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
-import 'package:news_app/features/presentation/views/authprofile_page.dart';
+import 'package:news_app/export.dart';
 
 class CreateNews_page extends StatefulWidget {
   const CreateNews_page({Key? key}) : super(key: key);

@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/fillprofile_screen.dart';
+import 'package:news_app/export.dart';
 
 class news_source_screen extends StatefulWidget {
   @override
@@ -156,36 +155,49 @@ class _NewsSourceScreenState extends State<news_source_screen> {
               },
             ),
           ),
+          SizedBox(height: 20),
+          // Spacer(),
           Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  print("Next button pressed");
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: Color(0xFF1877F2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+            padding: const EdgeInsets.all(20.0),
+            child: CustomButton(text: "Next", onPressed: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => fillprofile_screen(),
                 ),
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => fillprofile_screen()),
-                    );
-                  },
-                  child: const Text(
-                    'Next',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
-          ),
+              );
+            }),
+          )
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: SizedBox(
+          //     width: double.infinity,
+          //     child: ElevatedButton(
+          //       onPressed: () {
+          //         print("Next button pressed");
+          //       },
+          //       style: ElevatedButton.styleFrom(
+          //         padding: const EdgeInsets.symmetric(vertical: 16),
+          //         backgroundColor: Color(0xFF1877F2),
+          //         shape: RoundedRectangleBorder(
+          //           borderRadius: BorderRadius.circular(8),
+          //         ),
+          //       ),
+          //       child: GestureDetector(
+          //         onTap: () {
+          //           Navigator.push(
+          //             context,
+          //             MaterialPageRoute(builder: (context) => fillprofile_screen()),
+          //           );
+          //         },
+          //         child: const Text(
+          //           'Next',
+          //           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

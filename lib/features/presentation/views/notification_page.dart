@@ -1,10 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/bookmark_page.dart';
-import 'package:news_app/features/presentation/views/explore_page.dart';
-import 'package:news_app/features/presentation/views/home_page.dart';
-import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
+
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class Notification_Page extends StatefulWidget {
   @override

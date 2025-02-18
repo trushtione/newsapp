@@ -1,15 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/search_by_news_page.dart';
-import 'package:news_app/features/presentation/views/search_by_topics_page.dart';
-
-
+import 'package:news_app/export.dart';
 class search_by_author_page extends StatefulWidget {
   @override
   _searchByAuthorPageState createState() => _searchByAuthorPageState();
 }
 
 class _searchByAuthorPageState extends State<search_by_author_page> {
-  String selectedTab = 'Author'; 
+  String selectedTab = 'Author';
+  TextEditingController searchController = TextEditingController();
 
   List<Map<String, dynamic>> newsSources = [
     {'name': 'BBC News', 'followers': '1.2M', 'imagePath': 'assets/bbc.png', 'following': true},
@@ -43,21 +40,22 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: Colors.grey),
-          ),
-          child: TextField(
-            onChanged: filterNewsSources,
-            decoration: InputDecoration(
-              border: InputBorder.none,
-              prefixIcon: Icon(Icons.search, color: Colors.grey),
-              contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            ),
-          ),
-        ),
+        title: CustomSearchBar(controller: searchController, onChanged: filterNewsSources),
+        // title: Container(
+        //   decoration: BoxDecoration(
+        //     color: Colors.white,
+        //     borderRadius: BorderRadius.circular(6),
+        //     border: Border.all(color: Colors.grey),
+        //   ),
+        //   child: TextField(
+        //     onChanged: filterNewsSources,
+        //     decoration: InputDecoration(
+        //       border: InputBorder.none,
+        //       prefixIcon: Icon(Icons.search, color: Colors.grey),
+        //       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        //     ),
+        //   ),
+        // ),
       ),
       body: Column(
         children: [

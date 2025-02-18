@@ -1,12 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-import 'package:news_app/features/presentation/views/bookmark_page.dart';
-import 'dart:convert';
-import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
-
-import 'package:news_app/features/presentation/views/explore_page.dart';
-import 'package:news_app/features/presentation/views/notification_page.dart';
-import 'package:news_app/features/presentation/views/trending_page.dart';
 
 class Home_page extends StatefulWidget {
   @override
@@ -16,10 +9,13 @@ class Home_page extends StatefulWidget {
 class _HomePageState extends State<Home_page> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+  final TextEditingController searchController = TextEditingController(); 
 
   List<dynamic> _trendingNews = [];
   List<dynamic> _latestNews = [];
   bool _isLoading = false;
+  List<dynamic> newsArticles = [];
+  List<dynamic> filteredNewsArticles = [];
 
   @override
   void initState() {
@@ -38,10 +34,13 @@ class _HomePageState extends State<Home_page> {
 
       if (trendingResponse.statusCode == 200 && latestResponse.statusCode == 200) {
         setState(() {
-          _trendingNews = json.decode(trendingResponse.body)['articles'];
-          _latestNews = json.decode(latestResponse.body)['articles'];
-          _isLoading = false;
-        });
+            _trendingNews = json.decode(trendingResponse.body)['articles'];
+            _latestNews = json.decode(latestResponse.body)['articles'];
+            newsArticles = [..._trendingNews, ..._latestNews]; 
+            filteredNewsArticles = newsArticles;  
+            _isLoading = false;
+});
+
       } else {
         throw Exception('Failed to load news');
       }
@@ -63,6 +62,24 @@ class _HomePageState extends State<Home_page> {
       curve: Curves.easeInOut,
     );
   }
+  void updateSearchQuery(String query) {
+  if (query.isEmpty) {
+    setState(() {
+      filteredNewsArticles = newsArticles; 
+    });
+    return;
+  }
+
+  final filtered = newsArticles.where((article) {
+    final title = article['title']?.toLowerCase() ?? '';
+    return title.contains(query.toLowerCase());
+  }).toList();
+
+  setState(() {
+    filteredNewsArticles = filtered;
+  });
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -143,34 +160,38 @@ class _HomePageState extends State<Home_page> {
   Widget _buildHomePage() {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.grey.shade200,
-                    hintText: "Search",
-                    prefixIcon: Icon(Icons.search, color: Colors.black),
-                    suffixIcon: IconButton(
-                      onPressed: () {},
-                      icon: Image.asset(
-                        'assets/searchbar_icon.png',
-                        height: 24,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        CustomSearchBar(controller: searchController, onChanged: updateSearchQuery),
+
+
+
+        // Padding(
+        //   padding: const EdgeInsets.all(16.0),
+        //   child: Row(
+        //     children: [
+        //       Expanded(
+        //         child: TextField(
+        //           decoration: InputDecoration(
+        //             filled: true,
+        //             fillColor: Colors.grey.shade200,
+        //             hintText: "Search",
+        //             prefixIcon: Icon(Icons.search, color: Colors.black),
+        //             suffixIcon: IconButton(
+        //               onPressed: () {},
+        //               icon: Image.asset(
+        //                 'assets/searchbar_icon.png',
+        //                 height: 24,
+        //               ),
+        //             ),
+        //             border: OutlineInputBorder(
+        //               borderRadius: BorderRadius.circular(12),
+        //               borderSide: BorderSide(color: Colors.grey),
+        //             ),
+        //           ),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
         Expanded(
           child: SingleChildScrollView(
             child: Column(
@@ -184,7 +205,8 @@ class _HomePageState extends State<Home_page> {
                     ),
                   );
                 }),
-                _buildNewsList(_trendingNews, true),
+                _buildNewsList(filteredNewsArticles, false),  
+
                 _buildSectionHeader('Latest', () {
                   Navigator.push(
                     context,

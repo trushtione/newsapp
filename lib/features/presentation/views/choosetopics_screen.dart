@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:news_app/features/presentation/views/newssource_screen.dart';
+import 'package:news_app/export.dart';
 
 class choosetopics_screen extends StatefulWidget {
   @override
@@ -24,6 +23,7 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
   String? selectedTopic;
   String searchQuery = "";
   List<String> filteredTopics = [];
+  TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
@@ -42,13 +42,15 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
   }
 
   void updateSearchQuery(String query) {
+    final filtered = topics.where((topic) {
+      return topic.toLowerCase().contains(query.toLowerCase());
+    }).toList();
+
     setState(() {
-      searchQuery = query;
-      filteredTopics = topics
-          .where((topic) => topic.toLowerCase().contains(query.toLowerCase()))
-          .toList();
+      filteredTopics = filtered;
     });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +58,7 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text('Choose your Topics'),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -64,19 +67,23 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                hintText: 'Search',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onChanged: updateSearchQuery, 
+          CustomSearchBar(
+              controller: searchController,
+              onChanged: updateSearchQuery,
             ),
-          ),
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: TextField(
+          //     decoration: InputDecoration(
+          //       prefixIcon: Icon(Icons.search),
+          //       hintText: 'Search',
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(10),
+          //       ),
+          //     ),
+          //     onChanged: updateSearchQuery, 
+          //   ),
+          // ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -112,38 +119,51 @@ class _ChooseTopicsScreenState extends State<choosetopics_screen> {
               ),
             ),
           ),
+          SizedBox(height: 20,),
           Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: selectedTopic != null
-                    ? () {
-                        print('Selected topic: $selectedTopic');
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => news_source_screen(),
-                          ),
-                        );
-                      }
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: selectedTopic != null
-                      ? Color(0xFF1877F2)
-                      : Colors.grey,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+            padding: const EdgeInsets.all(20.0),
+            child: CustomButton(text: "Next", onPressed: (){
+              print('Selected topic: $selectedTopic');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => news_source_screen(),
                 ),
-                child: Text(
-                  'Next',
-                  style: TextStyle(fontSize: 16, color: Colors.white),
-                ),
-              ),
-            ),
-          ),
+              );
+            }),
+          )
+          // Padding(
+          //   padding: const EdgeInsets.all(16.0),
+          //   child: SizedBox(
+          //     width: double.infinity,
+          //     child: ElevatedButton(
+          //       onPressed: selectedTopic != null
+          //           ? () {
+          //               print('Selected topic: $selectedTopic');
+          //               Navigator.push(
+          //                 context,
+          //                 MaterialPageRoute(
+          //                   builder: (context) => news_source_screen(),
+          //                 ),
+          //               );
+          //             }
+          //           : null,
+          //       style: ElevatedButton.styleFrom(
+          //         padding: const EdgeInsets.symmetric(vertical: 16),
+          //         backgroundColor: selectedTopic != null
+          //             ? Color(0xFF1877F2)
+          //             : Colors.grey,
+          //         shape: RoundedRectangleBorder(
+          //           borderRadius: BorderRadius.circular(8),
+          //         ),
+          //       ),
+          //       child: Text(
+          //         'Next',
+          //         style: TextStyle(fontSize: 16, color: Colors.white),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

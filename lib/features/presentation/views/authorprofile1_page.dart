@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/features/presentation/views/create_news_page.dart';
-import 'package:news_app/features/presentation/views/editprofile_page.dart';
-import 'package:news_app/features/presentation/views/settings_page.dart';
-import 'package:news_app/features/presentation/blocs/article_list/remote_article_bloc.dart';
-import 'package:news_app/features/presentation/blocs/article_list/remote_article_event.dart';
-import 'package:news_app/features/presentation/blocs/article_list/remote_article_state.dart';
+import 'package:news_app/export.dart';
 
 class author_profile_page extends StatefulWidget {
   @override
