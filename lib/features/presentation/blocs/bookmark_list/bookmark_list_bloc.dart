@@ -47,6 +47,7 @@ class BookmarkBloc extends Bloc<BookmarkEvent, BookmarkState> {
                 .contains(event.query.toLowerCase()))
             .toList();
 
-    emit(BookmarkLoaded(bookmarks: _bookmarkedNews, filteredBookmarks: filtered));
+    emit(BookmarkLoaded(
+        bookmarks: _bookmarkedNews, filteredBookmarks: filtered));
   }
 }

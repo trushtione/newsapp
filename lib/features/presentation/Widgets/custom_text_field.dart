@@ -20,19 +20,19 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       decoration: InputDecoration(
-        labelStyle: const TextStyle(color: Colors.black),
-        hintStyle: const TextStyle(color: Colors.grey),
+        labelStyle: TextStyle(color: AppColors.textColor),
+        hintStyle: TextStyle(color: AppColors.subTextColor),
         suffixIcon: suffixIcon,
         border: const OutlineInputBorder(),
         focusedBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.blue, width: 1.5),
+          borderSide: BorderSide(color: AppColors.primaryColor, width: 1.5),
         ),
         errorBorder: const OutlineInputBorder(
           borderSide: BorderSide(
-              color: Color.fromARGB(255, 4, 0, 0), width: 1.5),
+              color: AppColors.errorColor, width: 1.5),
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.backgroundColor,
       ),
       validator: validator, 
     );

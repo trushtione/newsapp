@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
 
+
 class CustomSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final Function(String) onChanged;
@@ -14,7 +15,7 @@ class CustomSearchBar extends StatelessWidget {
         controller: controller,
         onChanged: onChanged,
         decoration: InputDecoration(
-          suffixIcon: Icon(Icons.search, color: Colors.black), 
+          suffixIcon: Icon(Icons.search, color: AppColors.textColor), 
           hintText: 'Search', 
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10), 

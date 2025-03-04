@@ -1,13 +1,13 @@
-
 import 'package:news_app/export.dart';
-class Editprofile_Page extends StatefulWidget {
-  const Editprofile_Page({Key? key}) : super(key: key);
+
+class EditprofilePage extends StatefulWidget {
+  const EditprofilePage({Key? key}) : super(key: key);
 
   @override
   _EditProfilePageState createState() => _EditProfilePageState();
 }
 
-class _EditProfilePageState extends State<Editprofile_Page> {
+class _EditProfilePageState extends State<EditprofilePage> {
   final _formKey = GlobalKey<FormState>();
   File? _profileImage;
   final TextEditingController _usernameController = TextEditingController();
@@ -19,7 +19,7 @@ class _EditProfilePageState extends State<Editprofile_Page> {
     final pickedFile = await _picker.pickImage(source: source);
     if (pickedFile != null) {
       setState(() {
-        _profileImage = File(pickedFile.path); 
+        _profileImage = File(pickedFile.path);
       });
     }
   }
@@ -30,20 +30,20 @@ class _EditProfilePageState extends State<Editprofile_Page> {
         const SnackBar(content: Text('Profile saved successfully')),
       );
       Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => author_profile_page()),
-    );
+        context,
+        MaterialPageRoute(builder: (context) => AuthorProfilePage()),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor:AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
+          icon: const Icon(Icons.close, color: AppColors.textColor),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -51,11 +51,11 @@ class _EditProfilePageState extends State<Editprofile_Page> {
         centerTitle: true,
         title: const Text(
           'Edit Profile',
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: AppColors.textColor),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.check, color: Colors.black),
+            icon: const Icon(Icons.check, color: AppColors.textColor),
             onPressed: _saveProfile,
           ),
         ],
@@ -76,7 +76,7 @@ class _EditProfilePageState extends State<Editprofile_Page> {
                         backgroundImage: _profileImage == null
                             ? AssetImage('assets/Profile.png')
                             : FileImage(_profileImage!) as ImageProvider,
-                        backgroundColor: Colors.grey[200],
+                        backgroundColor: AppColors.lightGrey,
                       ),
                       Positioned(
                         bottom: 0,
@@ -102,8 +102,10 @@ class _EditProfilePageState extends State<Editprofile_Page> {
                                           },
                                         ),
                                         ListTile(
-                                          leading: const Icon(Icons.photo_album),
-                                          title: const Text('Choose from Gallery'),
+                                          leading:
+                                              const Icon(Icons.photo_album),
+                                          title:
+                                              const Text('Choose from Gallery'),
                                           onTap: () {
                                             _pickImage(ImageSource.gallery);
                                             Navigator.pop(context);
@@ -120,12 +122,12 @@ class _EditProfilePageState extends State<Editprofile_Page> {
                             height: 30,
                             width: 30,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF1877F2),
+                              color: AppColors.primaryColor,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.camera_alt,
-                              color: Colors.white,
+                              color: AppColors.backgroundColor,
                               size: 18,
                             ),
                           ),
@@ -135,255 +137,174 @@ class _EditProfilePageState extends State<Editprofile_Page> {
                   ),
                 ),
                 Row(
-                    children: [
-                      const Text(
-                        "Username",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black,
-                        ),
+                  children: [
+                    const Text(
+                      "Username",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textColor,
                       ),
-                      Text(
-                        "*",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.red,
-                        ),
+                    ),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
                       ),
-                    ],
-                  ),
-                  CustomTextField(controller: _usernameController, validator: (value) {
+                    ),
+                  ],
+                ),
+                CustomTextField(
+                    controller: _usernameController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Username cannot be empty";
+                      } else if (!RegExp(emailPattern).hasMatch(value)) {
+                        return "Invalid email address";
+                      }
+                      return null;
+                    }),
+                Row(
+                  children: [
+                    const Text(
+                      "Full Name",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                      ),
+                    ),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
+                      ),
+                    ),
+                  ],
+                ),
+                CustomTextField(
+                  controller: _usernameController,
+                  validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Username cannot be empty";
-                    } else if (!RegExp(emailPattern).hasMatch(value)) {
-                      return "Invalid email address";
+                      return 'Full Name cannot be empty';
                     }
                     return null;
-                  }),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Username',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Username cannot be empty';
-                //     }
-                //     return null;
-                //   },
-                // ),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Full Name',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Full Name cannot be empty';
-                //     }
-                //     return null;
-                //   },
-                // ),
+                  },
+                ),
                 Row(
-                    children: [
-                      const Text(
-                        "Full Name",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black,
-                        ),
+                  children: [
+                    const Text(
+                      "Email Address",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textColor,
                       ),
-                      Text(
-                        "*",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.red,
-                        ),
+                    ),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
                       ),
-                    ],
-                  ),
-                  CustomTextField(controller: _usernameController,validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Full Name cannot be empty';
-                }
-                return null;
-              },),
-              Row(
-                children: [
-                  const Text(
-                    "Email Address",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
                     ),
-                  ),
-                  Text(
-                    "*",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: const Color.fromARGB(255, 243, 7, 7),
-                    ),
-                  ),
-                ],
-              ),
-              CustomTextField(controller: _usernameController,validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Email Address cannot be empty';
-                }
-                if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                  return 'Please enter a valid email address';
-                }
-                return null;
-              },),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Email Address*',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   keyboardType: TextInputType.emailAddress,
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Email Address cannot be empty';
-                //     }
-                //     if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                //       return 'Please enter a valid email address';
-                //     }
-                //     return null;
-                //   },
-                // ),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Phone Number*',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   keyboardType: TextInputType.phone,
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Phone Number cannot be empty';
-                //     }
-                //     if (!RegExp(r'^\d{10}$').hasMatch(value)) {
-                //       return 'Phone Number must be exactly 10 digits';
-                //     }
-                //     return null;
-                //   },
-                // ),
+                  ],
+                ),
+                CustomTextField(
+                  controller: _usernameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Email Address cannot be empty';
+                    }
+                    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                      return 'Please enter a valid email address';
+                    }
+                    return null;
+                  },
+                ),
                 Row(
-                children: [
-                  const Text(
-                    "Phone Number",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
+                  children: [
+                    const Text(
+                      "Phone Number",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                      ),
                     ),
-                  ),
-                  Text(
-                    "*",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: const Color.fromARGB(255, 243, 7, 7),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              CustomTextField(controller: _usernameController,validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Phone Number cannot be empty';
-                }
-                if (!RegExp(r'^\d{10}$').hasMatch(value)) {
-                  return 'Phone Number must be exactly 10 digits';
-                }
-                return null;
-              },),
-              Row(
-                children: [
-                  const Text(
-                    "Bio",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
+                  ],
+                ),
+                CustomTextField(
+                  controller: _usernameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Phone Number cannot be empty';
+                    }
+                    if (!RegExp(r'^\d{10}$').hasMatch(value)) {
+                      return 'Phone Number must be exactly 10 digits';
+                    }
+                    return null;
+                  },
+                ),
+                Row(
+                  children: [
+                    const Text(
+                      "Bio",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textColor,
+                      ),
                     ),
-                  ),
-                  Text(
-                    "*",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: const Color.fromARGB(255, 243, 7, 7),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              CustomTextField(controller: _usernameController,validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Bio cannot be empty';
-                }
-                return null;
-              },),
-              Row(
-                children: [
-                  const Text(
-                    "Website",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
+                  ],
+                ),
+                CustomTextField(
+                  controller: _usernameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Bio cannot be empty';
+                    }
+                    return null;
+                  },
+                ),
+                Row(
+                  children: [
+                    const Text(
+                      "Website",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textColor,
+                      ),
                     ),
-                  ),
-                  Text(
-                    "*",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: const Color.fromARGB(255, 243, 7, 7),
+                    Text(
+                      "*",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.errorColor,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              CustomTextField(controller: _usernameController,validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Website cannot be empty';
-                }
-                return null;
-              },),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Bio',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Bio cannot be empty';
-                //     }
-                //     return null;
-                //   },
-                // ),
-                // const SizedBox(height: 20),
-                // TextFormField(
-                //   decoration: InputDecoration(
-                //     labelText: 'Website',
-                //     border: OutlineInputBorder(
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //   ),
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Website cannot be empty';
-                //     }
-                //     return null;
-                //   },
-                // ),
+                  ],
+                ),
+                CustomTextField(
+                  controller: _usernameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Website cannot be empty';
+                    }
+                    return null;
+                  },
+                ),
               ],
             ),
           ),

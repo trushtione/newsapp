@@ -1,11 +1,12 @@
 import 'package:news_app/export.dart';
+
 class NewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -46,14 +47,14 @@ class NewsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
-                          color: Colors.black87,
+                          color: AppColors.textColor,
                         ),
                       ),
                       const Text(
                         '14m ago',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.grey,
+                          color: AppColors.subTextColor,
                         ),
                       ),
                     ],
@@ -62,7 +63,7 @@ class NewsScreen extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
+                      backgroundColor: AppColors.primaryColor,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 5),
                       shape: RoundedRectangleBorder(
@@ -72,45 +73,41 @@ class NewsScreen extends StatelessWidget {
                     child: const Text(
                       'Following',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.backgroundColor,
                         fontSize: 12,
                       ),
                     ),
                   ),
                 ],
               ),
-
               const SizedBox(height: 16),
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: Image.asset(
-                  'assets/dummy_news.png', 
+                  'assets/dummy_news.png',
                   width: double.infinity,
                   height: 220,
                   fit: BoxFit.cover,
                 ),
               ),
-
               const SizedBox(height: 16),
               const Text(
                 'Europe',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey,
+                  color: AppColors.subTextColor,
                 ),
               ),
-
               const SizedBox(height: 8),
               const Text(
                 "Ukraine's President Zelensky to BBC: Blood money being paid for Russian oil",
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: AppColors.textColor,
                 ),
               ),
-
               const SizedBox(height: 8),
               const Text(
                 'Ukrainian President Volodymyr Zelensky has accused European '
@@ -118,12 +115,10 @@ class NewsScreen extends StatelessWidget {
                 'in other people’s blood".',
                 style: TextStyle(
                   fontSize: 16,
-                  color: Colors.black54,
+                  color: AppColors.textColor,
                 ),
               ),
-
               const SizedBox(height: 8),
-
               const Text(
                 'In an interview with the BBC, President Zelensky singled out '
                 'Germany and Hungary, accusing them of blocking efforts to embargo '
@@ -131,7 +126,7 @@ class NewsScreen extends StatelessWidget {
                 '(\$326bn) this year.',
                 style: TextStyle(
                   fontSize: 16,
-                  color: Colors.black54,
+                  color: AppColors.textColor,
                 ),
               ),
             ],
@@ -139,19 +134,16 @@ class NewsScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomAppBar(
-        
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Row(
-            
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   IconButton(
                     icon: Image.asset('assets/like_icon.png'),
-                    onPressed: () {
-                    },
+                    onPressed: () {},
                   ),
                   Text('24.5k'),
                 ],
@@ -164,7 +156,7 @@ class NewsScreen extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => Comments_Page(),
+                          builder: (context) => CommentsPage(),
                         ),
                       );
                     },
@@ -175,7 +167,8 @@ class NewsScreen extends StatelessWidget {
               IconButton(
                 icon: Image.asset('assets/bookmark_icon.png'),
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => Bookmark_Page()));
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => BookmarkPage()));
                 },
               ),
             ],
@@ -183,42 +176,5 @@ class NewsScreen extends StatelessWidget {
         ),
       ),
     );
-
-              // const SizedBox(height: 20),
-              // Row(
-              //   children: [
-              //     Row(
-              //       children: [
-              //         const Icon(Icons.favorite, color: Colors.red, size: 24),
-                      // const SizedBox(width: 4),
-                      // const Text(
-                      //   '24.5K',
-                      //   style: TextStyle(fontSize: 14, color: Colors.black87),
-                      // ),
-              //       ],
-              //     ),
-              //     const SizedBox(width: 24),
-              //     Row(
-              //       children: [
-              //         const Icon(Icons.mode_comment_outlined,
-              //             color: Colors.black87, size: 24),
-              //         const SizedBox(width: 4),
-              //         const Text(
-              //           '1K',
-              //           style: TextStyle(fontSize: 14, color: Colors.black87),
-              //         ),
-              //       ],
-              //     ),
-              //     const Spacer(),
-              //     const Icon(Icons.bookmark_border, color: Colors.black87, size: 24),
-              //   ],
-              // ),
-
-              // const SizedBox(height: 16),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 }

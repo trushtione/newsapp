@@ -1,17 +1,18 @@
 import 'package:news_app/export.dart';
-class Onboarding_Screen extends StatefulWidget {
+
+class OnboardingScreen extends StatefulWidget {
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<Onboarding_Screen> {
+class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentIndex = 0;
   bool isBackSelected = false;
 
   final List<String> imagePaths = [
-    'assets/onboarding1.png', 
-    'assets/onboarding2.png', 
-    'assets/onboarding3.png', 
+    'assets/onboarding1.png',
+    'assets/onboarding2.png',
+    'assets/onboarding3.png',
   ];
 
   final String titleText = 'Lorem Ipsum is simply\ndummy';
@@ -20,13 +21,13 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
 
   void _nextPage() {
     setState(() {
-      isBackSelected = false; 
+      isBackSelected = false;
       if (currentIndex < imagePaths.length - 1) {
         currentIndex++;
       } else {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => signup_screen()),
+          MaterialPageRoute(builder: (context) => SignupScreen()),
         );
         print("Get Started clicked");
       }
@@ -36,7 +37,7 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
   void _previousPage() {
     if (currentIndex > 0) {
       setState(() {
-        isBackSelected = true; 
+        isBackSelected = true;
         currentIndex--;
       });
     }
@@ -45,7 +46,6 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: Column(
         children: [
           Expanded(
@@ -72,14 +72,14 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: AppColors.textColor,
                         ),
-                        textAlign: TextAlign.left, 
+                        textAlign: TextAlign.left,
                       ),
                       SizedBox(height: 10),
                       Text(
                         descriptionText,
-                        style: TextStyle(fontSize: 16, color: Colors.black54),
+                        style: TextStyle(fontSize: 16, color: AppColors.textColor),
                         textAlign: TextAlign.left,
                       ),
                     ],
@@ -91,32 +91,32 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
                         children: List.generate(
                           imagePaths.length,
                           (index) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 4.0),
                             child: Container(
                               width: 8,
                               height: 8,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: currentIndex == index
-                                    ? const Color(0xFF1877F2)
-                                    : Colors.grey,
+                                    ? AppColors.primaryColor
+                                    : AppColors.subTextColor,
                               ),
                             ),
                           ),
                         ),
                       ),
-                     
                       Row(
                         children: [
                           ElevatedButton(
                             onPressed: currentIndex > 0 ? _previousPage : null,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: isBackSelected
-                                  ? Color(0xFF1877F2)
-                                  : Colors.white, 
-                              side: BorderSide(color: Colors.grey),
+                                  ? AppColors.primaryColor
+                                  : AppColors.backgroundColor,
+                              side: BorderSide(color: AppColors.subTextColor),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6), 
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               minimumSize: Size(100, 50),
                             ),
@@ -124,18 +124,18 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
                               'Back',
                               style: TextStyle(
                                 color: isBackSelected
-                                    ? Colors.white
-                                    : Colors.black, 
+                                    ? AppColors.backgroundColor
+                                    : AppColors.textColor,
                               ),
                             ),
                           ),
-                          SizedBox(width: 8), 
+                          SizedBox(width: 8),
                           ElevatedButton(
                             onPressed: _nextPage,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: isBackSelected
-                                  ? Colors.white
-                                  : Color(0xFF1877F2), 
+                                  ? AppColors.backgroundColor
+                                  : AppColors.primaryColor,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -147,8 +147,8 @@ class _OnboardingScreenState extends State<Onboarding_Screen> {
                                   : 'Get Started',
                               style: TextStyle(
                                 color: isBackSelected
-                                    ? Colors.black
-                                    : Colors.white, 
+                                    ? AppColors.textColor
+                                    : AppColors.backgroundColor,
                               ),
                             ),
                           ),

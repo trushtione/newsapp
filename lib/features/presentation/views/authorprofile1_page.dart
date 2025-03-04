@@ -1,11 +1,11 @@
 import 'package:news_app/export.dart';
 
-class author_profile_page extends StatefulWidget {
+class AuthorProfilePage extends StatefulWidget {
   @override
   _AuthorProfilePageState createState() => _AuthorProfilePageState();
 }
 
-class _AuthorProfilePageState extends State<author_profile_page> {
+class _AuthorProfilePageState extends State<AuthorProfilePage> {
   final String newsApiUrl =
       'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
   final String recentApiUrl =
@@ -20,18 +20,22 @@ class _AuthorProfilePageState extends State<author_profile_page> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: Image.asset('assets/setting.png', width: 25, height: 25, fit: BoxFit.cover),
+            icon: Image.asset('assets/setting.png',
+                width: 25, height: 25, fit: BoxFit.cover),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsPage()));
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const SettingsPage()));
             },
           ),
         ],
@@ -50,7 +54,7 @@ class _AuthorProfilePageState extends State<author_profile_page> {
                 children: [
                   TabBar(
                     labelColor: Theme.of(context).primaryColor,
-                    unselectedLabelColor: Colors.grey,
+                    unselectedLabelColor: AppColors.lightGrey,
                     indicatorColor: Theme.of(context).primaryColor,
                     tabs: [
                       Tab(text: "News"),
@@ -74,10 +78,11 @@ class _AuthorProfilePageState extends State<author_profile_page> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => const CreateNews_page()));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const CreateNewsPage()));
         },
         backgroundColor: Theme.of(context).primaryColorDark,
-        child: Icon(Icons.add, color: Colors.white),
+        child: Icon(Icons.add, color: AppColors.backgroundColor),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
@@ -86,7 +91,8 @@ class _AuthorProfilePageState extends State<author_profile_page> {
   Widget _buildProfileHeader() {
     return Row(
       children: [
-        CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/Profile.png')),
+        CircleAvatar(
+            radius: 40, backgroundImage: AssetImage('assets/Profile.png')),
         SizedBox(width: 16),
         Expanded(
           child: Row(
@@ -105,9 +111,10 @@ class _AuthorProfilePageState extends State<author_profile_page> {
   Widget _buildStat(String count, String label) {
     return Column(
       children: [
-        Text(count, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+        Text(count,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         SizedBox(height: 4),
-        Text(label, style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+        Text(label, style: TextStyle(fontSize: 14, color: AppColors.subTextColor)),
       ],
     );
   }
@@ -130,10 +137,18 @@ class _AuthorProfilePageState extends State<author_profile_page> {
                 leading: article['urlToImage'] != null
                     ? ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.network(article['urlToImage'], width: 60, height: 60, fit: BoxFit.cover),
+                        child: Image.network(article['urlToImage'],
+                            width: 60, height: 60, fit: BoxFit.cover),
                       )
-                    : Container(width: 60, height: 60, color: Colors.grey, child: Icon(Icons.image, color: Colors.white)),
-                title: Text(article['title'] ?? 'No Title', style: TextStyle(fontWeight: FontWeight.bold), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    : Container(
+                        width: 60,
+                        height: 60,
+                        color: AppColors.lightGrey,
+                        child: Icon(Icons.image, color: AppColors.backgroundColor)),
+                title: Text(article['title'] ?? 'No Title',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
                 subtitle: Text(article['source']['name'] ?? 'Unknown Source'),
                 trailing: Icon(Icons.more_vert),
               );

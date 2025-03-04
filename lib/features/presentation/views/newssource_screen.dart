@@ -1,11 +1,11 @@
 import 'package:news_app/export.dart';
 
-class news_source_screen extends StatefulWidget {
+class NewsSourceScreen extends StatefulWidget {
   @override
   _NewsSourceScreenState createState() => _NewsSourceScreenState();
 }
 
-class _NewsSourceScreenState extends State<news_source_screen> {
+class _NewsSourceScreenState extends State<NewsSourceScreen> {
   final TextEditingController _searchController = TextEditingController();
   final List<Map<String, dynamic>> _newsSources = [
     {'name': 'CNBC', 'icon': 'assets/cnbc.png', 'isFollowing': false},
@@ -19,7 +19,11 @@ class _NewsSourceScreenState extends State<news_source_screen> {
     {'name': 'USA Today', 'icon': 'assets/usa_today.png', 'isFollowing': false},
     {'name': 'TIME', 'icon': 'assets/time.png', 'isFollowing': false},
     {'name': 'Buzzfeed', 'icon': 'assets/buzzfeed.png', 'isFollowing': false},
-    {'name': 'Daily Mail', 'icon': 'assets/daily_mail.png', 'isFollowing': false},
+    {
+      'name': 'Daily Mail',
+      'icon': 'assets/daily_mail.png',
+      'isFollowing': false
+    },
   ];
 
   List<Map<String, dynamic>> _filteredNewsSources = [];
@@ -47,7 +51,7 @@ class _NewsSourceScreenState extends State<news_source_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         title: Row(
           children: [
@@ -61,8 +65,8 @@ class _NewsSourceScreenState extends State<news_source_screen> {
             Text('Choose your News Sources'),
           ],
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        backgroundColor: AppColors.backgroundColor,
+        foregroundColor: AppColors.textColor,
         elevation: 1,
       ),
       body: Column(
@@ -71,21 +75,20 @@ class _NewsSourceScreenState extends State<news_source_screen> {
             padding: const EdgeInsets.all(16.0),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: AppColors.subTextColor,
                 borderRadius: BorderRadius.circular(8.0),
               ),
               child: TextField(
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: 'Search',
-                  suffixIcon: Icon(Icons.search, color: Colors.grey[600]),
+                  suffixIcon: Icon(Icons.search, color: AppColors.subTextColor),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.0),
                     borderSide: BorderSide.none,
                   ),
-                  
                   filled: true,
-                  fillColor: Colors.grey[200],
+                  fillColor: AppColors.subTextColor,
                 ),
               ),
             ),
@@ -107,7 +110,7 @@ class _NewsSourceScreenState extends State<news_source_screen> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8.0),
-                          color: Colors.grey[200],
+                          color: AppColors.subTextColor,
                         ),
                         child: Center(
                           child: Image.asset(
@@ -133,16 +136,22 @@ class _NewsSourceScreenState extends State<news_source_screen> {
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: source['isFollowing'] ? Color(0xFF1877F2) : Colors.grey[300],
-                        foregroundColor: source['isFollowing'] ? Colors.white : Color(0xFF1877F2),
+                        backgroundColor: source['isFollowing']
+                            ? AppColors.primaryColor
+                            : AppColors.subTextColor,
+                        foregroundColor: source['isFollowing']
+                            ? AppColors.subTextColor
+                            : AppColors.primaryColor,
                         minimumSize: Size(80, 30),
                         shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6), 
-                        side: BorderSide(
-                        color: source['isFollowing'] ? Color(0xFF1877F2): Color(0xFF1877F2), 
-                        width: 1.0, 
-                      ),
-                         ),
+                          borderRadius: BorderRadius.circular(6),
+                          side: BorderSide(
+                            color: source['isFollowing']
+                                ? AppColors.primaryColor
+                                : AppColors.primaryColor,
+                            width: 1.0,
+                          ),
+                        ),
                       ),
                       child: Text(
                         source['isFollowing'] ? 'Following' : 'Follow',
@@ -156,48 +165,19 @@ class _NewsSourceScreenState extends State<news_source_screen> {
             ),
           ),
           SizedBox(height: 20),
-          // Spacer(),
           Padding(
             padding: const EdgeInsets.all(20.0),
-            child: CustomButton(text: "Next", onPressed: (){
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => fillprofile_screen(),
-                ),
-              );
-            }),
+            child: CustomButton(
+                text: "Next",
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => FillProfileScreen(),
+                    ),
+                  );
+                }),
           )
-          // Padding(
-          //   padding: const EdgeInsets.all(16.0),
-          //   child: SizedBox(
-          //     width: double.infinity,
-          //     child: ElevatedButton(
-          //       onPressed: () {
-          //         print("Next button pressed");
-          //       },
-          //       style: ElevatedButton.styleFrom(
-          //         padding: const EdgeInsets.symmetric(vertical: 16),
-          //         backgroundColor: Color(0xFF1877F2),
-          //         shape: RoundedRectangleBorder(
-          //           borderRadius: BorderRadius.circular(8),
-          //         ),
-          //       ),
-          //       child: GestureDetector(
-          //         onTap: () {
-          //           Navigator.push(
-          //             context,
-          //             MaterialPageRoute(builder: (context) => fillprofile_screen()),
-          //           );
-          //         },
-          //         child: const Text(
-          //           'Next',
-          //           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
         ],
       ),
     );

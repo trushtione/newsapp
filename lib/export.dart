@@ -44,7 +44,6 @@ export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list
 export 'package:news_app/features/presentation/Widgets/custom_button.dart';
 export 'package:flutter_native_splash/flutter_native_splash.dart';
 export 'package:shared_preferences/shared_preferences.dart';
-export 'package:news_app/features/presentation/Widgets/custom_button.dart';
 export 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
 export 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 export 'package:equatable/equatable.dart';
@@ -52,3 +51,4 @@ export 'dart:convert';
 export 'dart:io';
 export 'package:image_picker/image_picker.dart';
 export 'package:image_picker/image_picker.dart' show ImageSource;
+export 'package:news_app/features/domain/entities/colors.dart';

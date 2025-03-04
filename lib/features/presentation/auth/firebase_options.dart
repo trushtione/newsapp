@@ -60,5 +60,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'newsapp-94e6e.firebasestorage.app',
     iosBundleId: 'com.example.newsApp',
   );
-
 }

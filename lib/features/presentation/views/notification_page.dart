@@ -1,13 +1,12 @@
-
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 
-class Notification_Page extends StatefulWidget {
+class NotificationPage extends StatefulWidget {
   @override
   _NotificationPageState createState() => _NotificationPageState();
 }
 
-class _NotificationPageState extends State<Notification_Page> {
+class _NotificationPageState extends State<NotificationPage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
   List notifications = [];
@@ -46,7 +45,9 @@ class _NotificationPageState extends State<Notification_Page> {
     if (dateString == null) return "Unknown Date";
     final date = DateTime.parse(dateString).toLocal();
     final now = DateTime.now();
-    if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
       return "Today";
     } else if (date.year == now.year &&
         date.month == now.month &&
@@ -56,6 +57,7 @@ class _NotificationPageState extends State<Notification_Page> {
       return "${date.day}/${date.month}/${date.year}";
     }
   }
+
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
@@ -70,12 +72,12 @@ class _NotificationPageState extends State<Notification_Page> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: AppColors.textColor),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -83,14 +85,14 @@ class _NotificationPageState extends State<Notification_Page> {
         title: Text(
           "Notification",
           style: TextStyle(
-            color: Colors.black,
+            color: AppColors.textColor,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.more_vert, color: Colors.black),
+            icon: Icon(Icons.more_vert, color: AppColors.textColor),
             onPressed: () {
               print("Three-dot menu ");
             },
@@ -108,7 +110,8 @@ class _NotificationPageState extends State<Notification_Page> {
                   final notification = notifications[index];
                   final date = formatDate(notification['publishedAt']);
                   bool isNewDate = index == 0 ||
-                      formatDate(notifications[index - 1]['publishedAt']) != date;
+                      formatDate(notifications[index - 1]['publishedAt']) !=
+                          date;
 
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,7 +124,7 @@ class _NotificationPageState extends State<Notification_Page> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey[700],
+                              color: AppColors.subTextColor,
                             ),
                           ),
                         ),
@@ -144,7 +147,8 @@ class _NotificationPageState extends State<Notification_Page> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  notification['source']['name'] ?? "Unknown Source",
+                                  notification['source']['name'] ??
+                                      "Unknown Source",
                                   style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -178,12 +182,13 @@ class _NotificationPageState extends State<Notification_Page> {
                               SizedBox(height: 4),
                               Text(
                                 notification['publishedAt'] != null
-                                    ? DateTime.parse(notification['publishedAt'])
+                                    ? DateTime.parse(
+                                            notification['publishedAt'])
                                         .toLocal()
                                         .toString()
                                     : "Unknown date",
                                 style:
-                                    TextStyle(fontSize: 12, color: Colors.grey),
+                                    TextStyle(fontSize: 12, color: AppColors.subTextColor),
                               ),
                             ],
                           ),
@@ -198,7 +203,7 @@ class _NotificationPageState extends State<Notification_Page> {
               ),
             ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
@@ -220,16 +225,17 @@ class _NotificationPageState extends State<Notification_Page> {
             label: 'Profile',
           ),
         ],
-        selectedItemColor: Color(0xFF1877F2),
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: AppColors.primaryColor,
+        unselectedItemColor: AppColors.subTextColor,
       ),
     );
   }
-   Widget _buildColoredIcon(String assetPath, int index) {
+
+  Widget _buildColoredIcon(String assetPath, int index) {
     return Image.asset(
       assetPath,
       height: 24,
-      color: _selectedIndex == index ? Color(0xFF1877F2) : Colors.grey,
+      color: _selectedIndex == index ? AppColors.primaryColor : AppColors.subTextColor,
     );
   }
 }

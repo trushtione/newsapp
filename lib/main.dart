@@ -16,13 +16,10 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => BookmarkBloc()..add(FetchBookmarkedNews())),
       ],
         child: MaterialApp(
-          theme: ThemeData(
-            primarySwatch: Colors.blue,
-          ),
           debugShowCheckedModeBanner: false,
           darkTheme: ThemeData.dark(),
           themeMode: ThemeMode.system,
-          home: Editprofile_Page(),
+          home: SplashScreen(),
         ),
       );
     }

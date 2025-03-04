@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 import 'package:news_app/features/presentation/blocs/article_list/remote_article_event.dart';
 import 'package:news_app/features/presentation/blocs/article_list/remote_article_state.dart';
 
-
 class NewsBloc extends Bloc<NewsEvent, NewsState> {
   NewsBloc() : super(NewsLoading()) {
     on<FetchNews>(_onFetchNews);

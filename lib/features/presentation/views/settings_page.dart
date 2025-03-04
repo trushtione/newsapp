@@ -26,58 +26,58 @@ class _SettingsPageState extends State<SettingsPage> {
               Navigator.pop(context);
             },
           ),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16.0),
+          children: [
+            ListTile(
+              leading: Image.asset('assets/notification.png'),
+              title: const Text('Notification'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => NotificationPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Image.asset('assets/security.png'),
+              title: const Text('Security'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {},
+            ),
+            ListTile(
+              leading: Image.asset('assets/help.png'),
+              title: const Text('Help'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {},
+            ),
+            SwitchListTile(
+              secondary: Image.asset('assets/darkmode.png'),
+              title: const Text('Dark Mode'),
+              value: isDarkMode,
+              onChanged: (bool value) {
+                setState(() {
+                  isDarkMode = value;
+                  if (isDarkMode) {
+                    ThemeMode.dark;
+                  } else {
+                    ThemeMode.light;
+                  }
+                });
+              },
+            ),
+            ListTile(
+              leading: Image.asset('assets/logout.png'),
+              title: const Text('Logout'),
+              onTap: () {},
+            ),
+          ],
+        ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16.0),
-        children: [
-          ListTile(
-            leading: Image.asset('assets/notification.png'),
-            title: const Text('Notification'),
-            trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>  Notification_Page(),
-                ),
-              );
-            },
-          ),
-          ListTile(
-            leading: Image.asset('assets/security.png'),
-            title: const Text('Security'),
-            trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Image.asset('assets/help.png'),
-            title: const Text('Help'),
-            trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () {},
-          ),
-          SwitchListTile(
-            secondary: Image.asset('assets/darkmode.png'),
-            title: const Text('Dark Mode'),
-            value: isDarkMode,
-            onChanged: (bool value) {
-              setState(() {
-                isDarkMode = value;
-                if (isDarkMode) {
-                  ThemeMode.dark;
-                } else {
-                  ThemeMode.light;
-                }
-              });
-            },
-          ),
-          ListTile(
-            leading: Image.asset('assets/logout.png'),
-            title: const Text('Logout'),
-            onTap: () {},
-          ),
-        ],
-      ),
-    ),
     );
   }
 }

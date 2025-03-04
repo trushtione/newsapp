@@ -3,15 +3,12 @@ import 'package:news_app/features/presentation/auth/auth.dart';
 
 import 'auth.dart';
 
-
 class Auth {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   User? get currentUser => _firebaseAuth.currentUser;
 
-
   Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
-  
-  
+
   Future<void> signInWithEmailAndPassword({
     required String email,
     required String password,
@@ -21,7 +18,8 @@ class Auth {
       password: password,
     );
   }
-   Future<void> createUserWithEmailAndPassword({
+
+  Future<void> createUserWithEmailAndPassword({
     required String email,
     required String password,
   }) async {
@@ -30,18 +28,8 @@ class Auth {
       password: password,
     );
   }
+
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
-  
-  
-  
   }
-  
-  
-  
-  
-  
-
-  
 }
-

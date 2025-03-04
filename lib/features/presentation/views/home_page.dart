@@ -1,15 +1,15 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 
-class Home_page extends StatefulWidget {
+class Homepage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
 }
 
-class _HomePageState extends State<Home_page> {
+class _HomePageState extends State<Homepage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-  final TextEditingController searchController = TextEditingController(); 
+  final TextEditingController searchController = TextEditingController();
 
   List<dynamic> _trendingNews = [];
   List<dynamic> _latestNews = [];
@@ -25,22 +25,24 @@ class _HomePageState extends State<Home_page> {
 
   Future<void> fetchNews() async {
     final apiKey = 'da2a7aea0ad0402a858f161a02d95372';
-    final trendingUrl = 'https://newsapi.org/v2/top-headlines?country=us&apiKey=$apiKey';
-    final latestUrl = 'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=$apiKey';
+    final trendingUrl =
+        'https://newsapi.org/v2/top-headlines?country=us&apiKey=$apiKey';
+    final latestUrl =
+        'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=$apiKey';
 
     try {
       final trendingResponse = await http.get(Uri.parse(trendingUrl));
       final latestResponse = await http.get(Uri.parse(latestUrl));
 
-      if (trendingResponse.statusCode == 200 && latestResponse.statusCode == 200) {
+      if (trendingResponse.statusCode == 200 &&
+          latestResponse.statusCode == 200) {
         setState(() {
-            _trendingNews = json.decode(trendingResponse.body)['articles'];
-            _latestNews = json.decode(latestResponse.body)['articles'];
-            newsArticles = [..._trendingNews, ..._latestNews]; 
-            filteredNewsArticles = newsArticles;  
-            _isLoading = false;
-});
-
+          _trendingNews = json.decode(trendingResponse.body)['articles'];
+          _latestNews = json.decode(latestResponse.body)['articles'];
+          newsArticles = [..._trendingNews, ..._latestNews];
+          filteredNewsArticles = newsArticles;
+          _isLoading = false;
+        });
       } else {
         throw Exception('Failed to load news');
       }
@@ -62,33 +64,33 @@ class _HomePageState extends State<Home_page> {
       curve: Curves.easeInOut,
     );
   }
+
   void updateSearchQuery(String query) {
-  if (query.isEmpty) {
+    if (query.isEmpty) {
+      setState(() {
+        filteredNewsArticles = newsArticles;
+      });
+      return;
+    }
+
+    final filtered = newsArticles.where((article) {
+      final title = article['title']?.toLowerCase() ?? '';
+      return title.contains(query.toLowerCase());
+    }).toList();
+
     setState(() {
-      filteredNewsArticles = newsArticles; 
+      filteredNewsArticles = filtered;
     });
-    return;
   }
-
-  final filtered = newsArticles.where((article) {
-    final title = article['title']?.toLowerCase() ?? '';
-    return title.contains(query.toLowerCase());
-  }).toList();
-
-  setState(() {
-    filteredNewsArticles = filtered;
-  });
-}
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: _selectedIndex != 0
           ? null
           : AppBar(
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.backgroundColor,
               elevation: 0,
               title: Row(
                 children: [
@@ -102,7 +104,7 @@ class _HomePageState extends State<Home_page> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => Notification_Page(),
+                          builder: (context) => NotificationPage(),
                         ),
                       );
                     },
@@ -123,13 +125,13 @@ class _HomePageState extends State<Home_page> {
         },
         children: [
           _buildHomePage(),
-          Explore_Page(),
-          Bookmark_Page(),
-          author_profile_page(),
+          ExplorePage(),
+          BookmarkPage(),
+          AuthorProfilePage(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
@@ -151,8 +153,8 @@ class _HomePageState extends State<Home_page> {
             label: 'Profile',
           ),
         ],
-        selectedItemColor: Color(0xFF1877F2),
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: AppColors.primaryColor,
+        unselectedItemColor: AppColors.subTextColor,
       ),
     );
   }
@@ -160,38 +162,9 @@ class _HomePageState extends State<Home_page> {
   Widget _buildHomePage() {
     return Column(
       children: [
-        CustomSearchBar(controller: searchController, onChanged: updateSearchQuery),
+        CustomSearchBar(
+            controller: searchController, onChanged: updateSearchQuery),
 
-
-
-        // Padding(
-        //   padding: const EdgeInsets.all(16.0),
-        //   child: Row(
-        //     children: [
-        //       Expanded(
-        //         child: TextField(
-        //           decoration: InputDecoration(
-        //             filled: true,
-        //             fillColor: Colors.grey.shade200,
-        //             hintText: "Search",
-        //             prefixIcon: Icon(Icons.search, color: Colors.black),
-        //             suffixIcon: IconButton(
-        //               onPressed: () {},
-        //               icon: Image.asset(
-        //                 'assets/searchbar_icon.png',
-        //                 height: 24,
-        //               ),
-        //             ),
-        //             border: OutlineInputBorder(
-        //               borderRadius: BorderRadius.circular(12),
-        //               borderSide: BorderSide(color: Colors.grey),
-        //             ),
-        //           ),
-        //         ),
-        //       ),
-        //     ],
-        //   ),
-        // ),
         Expanded(
           child: SingleChildScrollView(
             child: Column(
@@ -201,17 +174,16 @@ class _HomePageState extends State<Home_page> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => trending_news_page(),
+                      builder: (context) => TrendingNewsPage(),
                     ),
                   );
                 }),
-                _buildNewsList(filteredNewsArticles, false),  
-
+                _buildNewsList(filteredNewsArticles, false),
                 _buildSectionHeader('Latest', () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => Notification_Page(),
+                      builder: (context) => NotificationPage(),
                     ),
                   );
                 }),
@@ -236,7 +208,7 @@ class _HomePageState extends State<Home_page> {
           ),
           TextButton(
             onPressed: onSeeAllPressed,
-            child: Text('See all', style: TextStyle(color: Color(0xFF1877F2))),
+            child: Text('See all', style: TextStyle(color: AppColors.primaryColor)),
           ),
         ],
       ),
@@ -271,7 +243,7 @@ class _HomePageState extends State<Home_page> {
                 ),
                 Text(
                   news['source']['name'] ?? '',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                  style: TextStyle(fontSize: 12, color: AppColors.subTextColor),
                 ),
               ],
             ),
@@ -285,7 +257,7 @@ class _HomePageState extends State<Home_page> {
     return Image.asset(
       assetPath,
       height: 24,
-      color: _selectedIndex == index ? Color(0xFF1877F2) : Colors.grey,
+      color: _selectedIndex == index ? AppColors.primaryColor : AppColors.subTextColor,
     );
   }
 }

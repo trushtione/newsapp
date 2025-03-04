@@ -1,11 +1,12 @@
 import 'package:news_app/export.dart';
-class Bookmark_Page extends StatelessWidget {
+
+class BookmarkPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         title: const Text(
           'Bookmark',
           style: TextStyle(
@@ -17,27 +18,11 @@ class Bookmark_Page extends StatelessWidget {
       ),
       body: Column(
         children: [
-          CustomSearchBar(controller: SearchController(), onChanged: (query) {
-            context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-          }),
-          // Padding(
-          //   padding: const EdgeInsets.all(16.0),
-          //   child: TextField(
-          //     onChanged: (query) {
-          //       context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-          //     },
-          //     decoration: InputDecoration(
-          //       filled: true,
-          //       fillColor: Colors.white,
-          //       hintText: "Search",
-          //       prefixIcon: const Icon(Icons.search, color: Colors.black),
-          //       border: OutlineInputBorder(
-          //         borderRadius: BorderRadius.circular(12),
-          //         borderSide: const BorderSide(color: Colors.grey),
-          //       ),
-          //     ),
-          //   ),
-          // ),
+          CustomSearchBar(
+              controller: SearchController(),
+              onChanged: (query) {
+                context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+              }),
           Expanded(
             child: BlocBuilder<BookmarkBloc, BookmarkState>(
               builder: (context, state) {
@@ -50,7 +35,7 @@ class Bookmark_Page extends StatelessWidget {
                       ? const Center(
                           child: Text(
                             'No bookmarks available',
-                            style: TextStyle(fontSize: 18, color: Colors.grey),
+                            style: TextStyle(fontSize: 18, color: AppColors.lightGrey),
                           ),
                         )
                       : ListView.builder(
@@ -105,13 +90,13 @@ class Bookmark_Page extends StatelessWidget {
                           news['source']['name'] ?? 'Unknown Source',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Colors.grey,
+                            color: AppColors.lightGrey,
                           ),
                         ),
                         const Spacer(),
                         const Text(
                           '14m ago',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                          style: TextStyle(fontSize: 12, color: AppColors.lightGrey),
                         ),
                       ],
                     ),

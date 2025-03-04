@@ -1,11 +1,11 @@
 import 'package:news_app/export.dart';
 
-class Comments_Page extends StatefulWidget {
+class CommentsPage extends StatefulWidget {
   @override
   _CommentsPageState createState() => _CommentsPageState();
 }
 
-class _CommentsPageState extends State<Comments_Page> {
+class _CommentsPageState extends State<CommentsPage> {
   final TextEditingController _commentController = TextEditingController();
   bool _isReplying = false;
   String _replyingTo = "";
@@ -13,28 +13,32 @@ class _CommentsPageState extends State<Comments_Page> {
   final List<Map<String, dynamic>> comments = [
     {
       'name': 'Wilson Franci',
-      'comment': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+      'comment':
+          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
       'likes': 125,
       'replies': 2,
       'image': 'assets/c1.png',
     },
     {
       'name': 'Marley Botosh',
-      'comment': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+      'comment':
+          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
       'likes': 12,
       'replies': 2,
       'image': 'assets/c2.png',
     },
     {
       'name': 'Alfonso Septimus',
-      'comment': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+      'comment':
+          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
       'likes': 14000,
       'replies': 58,
       'image': 'assets/c3.png',
     },
     {
       'name': 'Omar Herwitz',
-      'comment': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+      'comment':
+          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
       'likes': 16,
       'replies': 0,
       'image': 'assets/c4.png',
@@ -78,14 +82,17 @@ class _CommentsPageState extends State<Comments_Page> {
           ),
           const Divider(),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: _commentController,
                     decoration: InputDecoration(
-                      hintText: _isReplying ? "Replying to $_replyingTo..." : "Type your comment",
+                      hintText: _isReplying
+                          ? "Replying to $_replyingTo..."
+                          : "Type your comment",
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -116,7 +123,8 @@ class CommentTile extends StatelessWidget {
   final Map<String, dynamic> comment;
   final VoidCallback onReplyTap;
 
-  const CommentTile({super.key, required this.comment, required this.onReplyTap});
+  const CommentTile(
+      {super.key, required this.comment, required this.onReplyTap});
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +142,8 @@ class CommentTile extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 comment['name'],
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ],
           ),
@@ -148,13 +157,15 @@ class CommentTile extends StatelessWidget {
             padding: const EdgeInsets.only(left: 40.0),
             child: Row(
               children: [
-                const Icon(Icons.favorite, size: 16, color: Colors.pink),
+                const Icon(Icons.favorite, size: 16, color: AppColors.pinkColor),
                 const SizedBox(width: 4),
-                Text("${comment['likes']}", style: const TextStyle(color: Colors.grey)),
+                Text("${comment['likes']}",
+                    style: TextStyle(color: AppColors.lightGrey)),
                 const SizedBox(width: 16),
                 TextButton(
                   onPressed: onReplyTap,
-                  child: const Text("Reply", style: TextStyle(color: Colors.blue)),
+                  child:
+                      const Text("Reply", style: TextStyle(color: AppColors.primaryColor)),
                 ),
               ],
             ),
@@ -164,7 +175,7 @@ class CommentTile extends StatelessWidget {
               padding: const EdgeInsets.only(left: 40.0, top: 4.0),
               child: Text(
                 "See more (${comment['replies']})",
-                style: const TextStyle(color: Colors.blue),
+                style: const TextStyle(color: AppColors.primaryColor),
               ),
             ),
           const Divider(),

@@ -1,13 +1,13 @@
 import 'package:news_app/export.dart';
 
-class Splash_Screen extends StatefulWidget {
-  const Splash_Screen({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<Splash_Screen> createState() => _SplashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<Splash_Screen> {
+class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Future.delayed(
@@ -15,14 +15,14 @@ class _SplashScreenState extends State<Splash_Screen> {
         () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) =>  Onboarding_Screen())));
+                builder: (context) =>  OnboardingScreen())));
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       body: Center(
         child: Image.asset('assets/frame.png'),
       ),

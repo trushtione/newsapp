@@ -1,12 +1,12 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 
-class Explore_Page extends StatefulWidget {
+class ExplorePage extends StatefulWidget {
   @override
   _explorepagestate createState() => _explorepagestate();
 }
 
-class _explorepagestate extends State<Explore_Page> {
+class _explorepagestate extends State<ExplorePage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
@@ -51,14 +51,14 @@ class _explorepagestate extends State<Explore_Page> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         centerTitle: false,
         title: const Text(
           'Explore',
           style: TextStyle(
-            color: Colors.black,
+            color: AppColors.textColor,
             fontWeight: FontWeight.bold,
             fontSize: 30,
           ),
@@ -92,7 +92,7 @@ class _explorepagestate extends State<Explore_Page> {
           ),
           TextButton(
             onPressed: onSeeAllPressed,
-            child: Text('See all', style: TextStyle(color: Color(0xFF1877F2))),
+            child: Text('See all', style: TextStyle(color: AppColors.primaryColor)),
           ),
         ],
       ),
@@ -127,7 +127,7 @@ class _explorepagestate extends State<Explore_Page> {
                 ),
                 Text(
                   news['source']['name'] ?? '',
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                  style: TextStyle(fontSize: 12, color: AppColors.subTextColor),
                 ),
               ],
             ),

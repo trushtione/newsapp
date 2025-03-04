@@ -6,13 +6,15 @@ class Country {
   final String alpha2Code;
   final String flagUrl;
 
-  Country({required this.name, required this.alpha2Code, required this.flagUrl});
+  Country(
+      {required this.name, required this.alpha2Code, required this.flagUrl});
 
   factory Country.fromJson(Map<String, dynamic> json) {
     return Country(
       name: json['name'],
       alpha2Code: json['alpha2Code'],
-      flagUrl: 'https://flagcdn.com/w320/${json['alpha2Code'].toLowerCase()}.png',
+      flagUrl:
+          'https://flagcdn.com/w320/${json['alpha2Code'].toLowerCase()}.png',
     );
   }
 }
@@ -30,12 +32,12 @@ Future<List<Country>> fetchCountries() async {
   }
 }
 
-class select_country_screen extends StatefulWidget {
+class SelectCountryScreen extends StatefulWidget {
   @override
   _SelectCountryScreenState createState() => _SelectCountryScreenState();
 }
 
-class _SelectCountryScreenState extends State<select_country_screen> {
+class _SelectCountryScreenState extends State<SelectCountryScreen> {
   late Future<List<Country>> futureCountries;
   List<Country> displayedCountries = [];
   final TextEditingController searchController = TextEditingController();
@@ -73,9 +75,9 @@ class _SelectCountryScreenState extends State<select_country_screen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         title: Text('Select your Country'),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -88,20 +90,6 @@ class _SelectCountryScreenState extends State<select_country_screen> {
             controller: searchController,
             onChanged: filterCountries,
           ),
-          // Padding(
-          //   padding: const EdgeInsets.all(16.0),
-          //   child: TextField(
-          //     controller: searchController,
-          //     onChanged: filterCountries,
-          //     decoration: InputDecoration(
-          //       suffix: Icon(Icons.search),
-          //       hintText: 'Search',
-          //       border: OutlineInputBorder(
-          //         borderRadius: BorderRadius.circular(10),
-          //       ),
-          //     ),
-          //   ),
-          // ),
           Expanded(
             child: FutureBuilder<List<Country>>(
               future: futureCountries,
@@ -134,51 +122,23 @@ class _SelectCountryScreenState extends State<select_country_screen> {
               },
             ),
           ),
-          SizedBox(height: 20,),
+          SizedBox(
+            height: 20,
+          ),
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: CustomButton(text: 'Next', onPressed: (){
-              print('Selected country: ${searchController.text}');
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => choosetopics_screen(),
-                ),
-              );
-            }),
+            child: CustomButton(
+                text: 'Next',
+                onPressed: () {
+                  print('Selected country: ${searchController.text}');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ChooseTopicsScreen(),
+                    ),
+                  );
+                }),
           )
-          // Padding(
-          //   padding: const EdgeInsets.all(16.0),
-          //   child: SizedBox(
-          //     width: double.infinity, 
-          //     child: ElevatedButton(
-          //       onPressed: searchController.text.isNotEmpty
-          //           ? () {
-          //               print('Selected country: ${searchController.text}');
-          //               Navigator.push(
-          //                 context,
-          //                 MaterialPageRoute(
-          //                   builder: (context) => choosetopics_screen(),
-          //                 ),
-          //               );
-          //             }
-          //           : null, 
-          //       style: ElevatedButton.styleFrom(
-          //         padding: const EdgeInsets.symmetric(vertical: 16), 
-          //         backgroundColor: searchController.text.isNotEmpty
-                      // ? Color(0xFF1877F2)
-          //             : Colors.grey, 
-          //         shape: RoundedRectangleBorder(
-          //           borderRadius: BorderRadius.circular(8),
-          //         ),
-          //       ),
-          //       child: const Text(
-          //         'Next',
-          //         style: TextStyle(fontSize: 16, color: Colors.white),
-          //       ),
-          //     ),
-          //   ),
-          // ),
         ],
       ),
     );

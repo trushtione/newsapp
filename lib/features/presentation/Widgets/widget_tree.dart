@@ -11,9 +11,9 @@ class _WidgetTreeState extends State<WidgetTree> {
             stream: Auth().authStateChanges,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                return const signup_screen();
+                return const SignupScreen();
               } else {
-                return const Login_Screen();
+                return const LoginScreen();
               }
             },
         );

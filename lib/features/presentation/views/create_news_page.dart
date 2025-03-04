@@ -1,13 +1,13 @@
 import 'package:news_app/export.dart';
 
-class CreateNews_page extends StatefulWidget {
-  const CreateNews_page({Key? key}) : super(key: key);
+class CreateNewsPage extends StatefulWidget {
+  const CreateNewsPage({Key? key}) : super(key: key);
 
   @override
-  State<CreateNews_page> createState() => _CreateNewsPageState();
+  State<CreateNewsPage> createState() => _CreateNewsPageState();
 }
 
-class _CreateNewsPageState extends State<CreateNews_page> {
+class _CreateNewsPageState extends State<CreateNewsPage> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _contentController = TextEditingController();
   String? _coverPhotoPath;
@@ -32,14 +32,14 @@ class _CreateNewsPageState extends State<CreateNews_page> {
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
-                _pickCoverPhoto(ImageSource.gallery); 
+                _pickCoverPhoto(ImageSource.gallery);
               },
               child: const Text('Gallery'),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
-                _pickCoverPhoto(ImageSource.camera); 
+                _pickCoverPhoto(ImageSource.camera);
               },
               child: const Text('Camera'),
             ),
@@ -58,9 +58,9 @@ class _CreateNewsPageState extends State<CreateNews_page> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundColor,
         title: const Text('Create News'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -85,9 +85,9 @@ class _CreateNewsPageState extends State<CreateNews_page> {
               width: double.infinity,
               margin: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey),
+                border: Border.all(color: AppColors.lightGrey),
                 borderRadius: BorderRadius.circular(6.0),
-                color: Colors.grey[200],
+                color: AppColors.lightGrey,
                 image: _coverPhotoPath != null
                     ? DecorationImage(
                         image: FileImage(File(_coverPhotoPath!)),
@@ -99,10 +99,10 @@ class _CreateNewsPageState extends State<CreateNews_page> {
                   ? Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: const [
-                        Icon(Icons.add, color: Colors.grey, size: 30),
+                        Icon(Icons.add, color: AppColors.lightGrey, size: 30),
                         SizedBox(height: 8),
                         Text('+ Add Cover Photo',
-                            style: TextStyle(color: Colors.grey)),
+                            style: TextStyle(color: AppColors.lightGrey)),
                       ],
                     )
                   : null,
@@ -114,12 +114,12 @@ class _CreateNewsPageState extends State<CreateNews_page> {
               controller: _titleController,
               decoration: const InputDecoration(
                 hintText: 'News title',
-                hintStyle: TextStyle(color: Colors.grey),
+                hintStyle: TextStyle(color: AppColors.subTextColor),
                 border: InputBorder.none,
               ),
             ),
           ),
-          const Divider(color: Colors.grey),
+          const Divider(color: AppColors.lightGrey),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -128,7 +128,7 @@ class _CreateNewsPageState extends State<CreateNews_page> {
                 maxLines: null,
                 decoration: const InputDecoration(
                   hintText: 'Add News/Article',
-                  hintStyle: TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: AppColors.subTextColor),
                   border: InputBorder.none,
                 ),
               ),
@@ -139,7 +139,7 @@ class _CreateNewsPageState extends State<CreateNews_page> {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
         decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: Colors.grey.shade300)),
+          border: Border(top: BorderSide(color: AppColors.lightGrey)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -156,7 +156,7 @@ class _CreateNewsPageState extends State<CreateNews_page> {
                 ),
                 IconButton(
                   icon: Image.asset('assets/image.png'),
-                  onPressed: _showImageSourceDialog, 
+                  onPressed: _showImageSourceDialog,
                 ),
                 IconButton(
                   icon: Image.asset('assets/threedots.png'),
@@ -165,24 +165,26 @@ class _CreateNewsPageState extends State<CreateNews_page> {
               ],
             ),
             ElevatedButton(
-              onPressed: _isPublishButtonEnabled() ? () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => author_profile_page(),
-                  ),
-                );
-              } : null,
+              onPressed: _isPublishButtonEnabled()
+                  ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => AuthorProfilePage(),
+                        ),
+                      );
+                    }
+                  : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _isPublishButtonEnabled() 
-                    ? const Color(0xFF1877F2)
-                    : Colors.grey,
+                backgroundColor: _isPublishButtonEnabled()
+                    ? AppColors.primaryColor
+                    : AppColors.lightGrey,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
               child: const Text('Publish',
-                  style: TextStyle(fontSize: 16, color: Colors.white)),
+                  style: TextStyle(fontSize: 16, color: AppColors.backgroundColor)),
             ),
           ],
         ),

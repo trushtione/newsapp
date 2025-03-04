@@ -1,13 +1,12 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 
-
-class search_by_news_page extends StatefulWidget {
+class SearchByNewsPage extends StatefulWidget {
   @override
   _SearchByNewsPageState createState() => _SearchByNewsPageState();
 }
 
-class _SearchByNewsPageState extends State<search_by_news_page> {
+class _SearchByNewsPageState extends State<SearchByNewsPage> {
   List articles = [];
   List filteredArticles = [];
   String selectedTab = 'News';
@@ -26,7 +25,8 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
     setState(() {
       isLoading = true;
     });
-    final url = 'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
+    final url =
+        'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
     final response = await http.get(Uri.parse(url));
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
@@ -41,35 +41,22 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
 
   void filterNews(String query) {
     setState(() {
-      filteredArticles = articles.where((article) =>
-        (article['title'] ?? '').toLowerCase().contains(query.toLowerCase())
-      ).toList();
+      filteredArticles = articles
+          .where((article) => (article['title'] ?? '')
+              .toLowerCase()
+              .contains(query.toLowerCase()))
+          .toList();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: CustomSearchBar(controller: searchController, onChanged: filterNews),
-        // title: Container(
-        //   decoration: BoxDecoration(
-        //     color: Colors.white,
-        //     borderRadius: BorderRadius.circular(6),
-        //     border: Border.all(color: Colors.grey),
-        //   ),
-        //   child: TextField(
-        //     controller: searchController,
-        //     onChanged: filterNews,
-        //     decoration: InputDecoration(
-        //       border: InputBorder.none,
-        //       prefixIcon: Icon(Icons.search, color: Colors.grey),
-        //       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-        //     ),
-        //   ),
-        // ),
+        backgroundColor: AppColors.backgroundColor,
+        title: CustomSearchBar(
+            controller: searchController, onChanged: filterNews),
       ),
       body: NotificationListener<ScrollNotification>(
         onNotification: (ScrollNotification scrollInfo) {
@@ -87,9 +74,19 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
                 children: [
                   _buildTab('News', () => fetchNews()),
                   SizedBox(width: 20),
-                  _buildTab('Topics', () => Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_topics_page()))),
+                  _buildTab(
+                      'Topics',
+                      () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SearchByTopicsPage()))),
                   SizedBox(width: 20),
-                  _buildTab('Author', () => Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_author_page()))),
+                  _buildTab(
+                      'Author',
+                      () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SearchByAuthorPage()))),
                 ],
               ),
             ),
@@ -103,10 +100,13 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
                   final article = filteredArticles[index];
                   return ListTile(
                     leading: article['urlToImage'] != null
-                        ? Image.network(article['urlToImage'], width: 50, height: 50, fit: BoxFit.cover)
-                        : Container(width: 50, height: 50, color: Colors.grey),
-                    title: Text(article['title'] ?? 'No Title', maxLines: 2, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(article['source']['name'] ?? 'Unknown Source'),
+                        ? Image.network(article['urlToImage'],
+                            width: 50, height: 50, fit: BoxFit.cover)
+                        : Container(width: 50, height: 50, color: AppColors.subTextColor),
+                    title: Text(article['title'] ?? 'No Title',
+                        maxLines: 2, overflow: TextOverflow.ellipsis),
+                    subtitle:
+                        Text(article['source']['name'] ?? 'Unknown Source'),
                     trailing: Icon(Icons.more_horiz),
                   );
                 },
@@ -127,15 +127,16 @@ class _SearchByNewsPageState extends State<search_by_news_page> {
             label,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: selectedTab == label ? FontWeight.bold : FontWeight.normal,
-              color: selectedTab == label ?  Color(0xFF1877F2) : Colors.black,
+              fontWeight:
+                  selectedTab == label ? FontWeight.bold : FontWeight.normal,
+              color: selectedTab == label ? AppColors.primaryColor : AppColors.textColor,
             ),
           ),
           if (selectedTab == label)
             Container(
               width: 30,
               height: 2,
-              color: Color(0xFF1877F2),
+              color: AppColors.primaryColor ,
             ),
         ],
       ),

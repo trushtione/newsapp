@@ -1,21 +1,57 @@
 import 'package:news_app/export.dart';
-class search_by_author_page extends StatefulWidget {
+
+class SearchByAuthorPage extends StatefulWidget {
   @override
   _searchByAuthorPageState createState() => _searchByAuthorPageState();
 }
 
-class _searchByAuthorPageState extends State<search_by_author_page> {
+class _searchByAuthorPageState extends State<SearchByAuthorPage> {
   String selectedTab = 'Author';
   TextEditingController searchController = TextEditingController();
 
   List<Map<String, dynamic>> newsSources = [
-    {'name': 'BBC News', 'followers': '1.2M', 'imagePath': 'assets/bbc.png', 'following': true},
-    {'name': 'CNN', 'followers': '959K', 'imagePath': 'assets/cnn.png', 'following': false},
-    {'name': 'Vox', 'followers': '452K', 'imagePath': 'assets/vox.png', 'following': true},
-    {'name': 'USA Today', 'followers': '325K', 'imagePath': 'assets/usa_today.png', 'following': true},
-    {'name': 'CNBC', 'followers': '21K', 'imagePath': 'assets/cnbc.png', 'following': false},
-    {'name': 'CNET', 'followers': '18K', 'imagePath': 'assets/cnet.png', 'following': false},
-    {'name': 'MSN', 'followers': '15K', 'imagePath': 'assets/msn.png', 'following': false},
+    {
+      'name': 'BBC News',
+      'followers': '1.2M',
+      'imagePath': 'assets/bbc.png',
+      'following': true
+    },
+    {
+      'name': 'CNN',
+      'followers': '959K',
+      'imagePath': 'assets/cnn.png',
+      'following': false
+    },
+    {
+      'name': 'Vox',
+      'followers': '452K',
+      'imagePath': 'assets/vox.png',
+      'following': true
+    },
+    {
+      'name': 'USA Today',
+      'followers': '325K',
+      'imagePath': 'assets/usa_today.png',
+      'following': true
+    },
+    {
+      'name': 'CNBC',
+      'followers': '21K',
+      'imagePath': 'assets/cnbc.png',
+      'following': false
+    },
+    {
+      'name': 'CNET',
+      'followers': '18K',
+      'imagePath': 'assets/cnet.png',
+      'following': false
+    },
+    {
+      'name': 'MSN',
+      'followers': '15K',
+      'imagePath': 'assets/msn.png',
+      'following': false
+    },
   ];
 
   List<Map<String, dynamic>> filteredNewsSources = [];
@@ -29,7 +65,8 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
   void filterNewsSources(String query) {
     setState(() {
       filteredNewsSources = newsSources
-          .where((source) => source['name'].toLowerCase().contains(query.toLowerCase()))
+          .where((source) =>
+              source['name'].toLowerCase().contains(query.toLowerCase()))
           .toList();
     });
   }
@@ -37,25 +74,11 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: CustomSearchBar(controller: searchController, onChanged: filterNewsSources),
-        // title: Container(
-        //   decoration: BoxDecoration(
-        //     color: Colors.white,
-        //     borderRadius: BorderRadius.circular(6),
-        //     border: Border.all(color: Colors.grey),
-        //   ),
-        //   child: TextField(
-        //     onChanged: filterNewsSources,
-        //     decoration: InputDecoration(
-        //       border: InputBorder.none,
-        //       prefixIcon: Icon(Icons.search, color: Colors.grey),
-        //       contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-        //     ),
-        //   ),
-        // ),
+        backgroundColor: AppColors.backgroundColor,
+        title: CustomSearchBar(
+            controller: searchController, onChanged: filterNewsSources),
       ),
       body: Column(
         children: [
@@ -66,22 +89,30 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_news_page()));  
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => SearchByNewsPage()));
                   },
-                  child: Text("News", style: TextStyle(fontSize: 16, color: Colors.black)),
+                  child: Text("News",
+                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                 ),
                 SizedBox(width: 20),
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => search_by_topics_page()));  
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => SearchByTopicsPage()));
                   },
-                  child: Text("Topics", style: TextStyle(fontSize: 16, color: Colors.black)),
+                  child: Text("Topics",
+                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                 ),
                 SizedBox(width: 20),
                 GestureDetector(
-                  onTap: () {
-                                },
-                  child: Text("Author", style: TextStyle(fontSize: 16,  color: Colors.black)),
+                  onTap: () {},
+                  child: Text("Author",
+                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                 ),
               ],
             ),
@@ -104,15 +135,19 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
                       });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: source['following'] ? Color(0xFF1877F2): Colors.white,
-                      side: BorderSide(color: Color(0xFF1877F2)),
+                      backgroundColor: source['following']
+                          ? AppColors.primaryColor
+                          : AppColors.backgroundColor,
+                      side: BorderSide(color: AppColors.primaryColor),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     child: Text(
                       source['following'] ? 'Following' : '+ Follow',
-                      style: TextStyle(color: source['following'] ? Colors.white : Colors.blue),
+                      style: TextStyle(
+                          color:
+                              source['following'] ? AppColors.backgroundColor : AppColors.primaryColor),
                     ),
                   ),
                 );
@@ -123,6 +158,7 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
       ),
     );
   }
+
   Widget _buildTab(String label, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
@@ -132,15 +168,16 @@ class _searchByAuthorPageState extends State<search_by_author_page> {
             label,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: selectedTab == label ? FontWeight.bold : FontWeight.normal,
-              color: selectedTab == label ? Color(0xFF1877F2): Colors.black,
+              fontWeight:
+                  selectedTab == label ? FontWeight.bold : FontWeight.normal,
+              color: selectedTab == label ? AppColors.primaryColor : AppColors.textColor,
             ),
           ),
           if (selectedTab == label)
             Container(
               width: 30,
               height: 2,
-              color: Color(0xFF1877F2),
+              color: AppColors.primaryColor,
             ),
         ],
       ),

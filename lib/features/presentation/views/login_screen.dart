@@ -1,22 +1,23 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
 
-class Login_Screen extends StatefulWidget {
-  const Login_Screen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
-  State<Login_Screen> createState() => _LoginScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<Login_Screen> {
+class _LoginScreenState extends State<LoginScreen> {
   final Auth _auth = Auth();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool isPasswordVisible = false;
   bool isRememberMeChecked = false;
-  final String passwordPattern = r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
-  final String emailPattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+  final String passwordPattern =
+      r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
+  final String emailPattern =
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   @override
   void dispose() {
     _usernameController.dispose();
@@ -24,11 +25,10 @@ class _LoginScreenState extends State<Login_Screen> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       body: LayoutBuilder(
         builder: (context, constraints) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -52,22 +52,20 @@ class _LoginScreenState extends State<Login_Screen> {
                     style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1877F2),
+                      color: AppColors.primaryColor,
                     ),
                   ),
                   const SizedBox(height: 10),
                   const Text(
                     "Welcome back you’ve",
                     style: TextStyle(
-                        fontSize: 16,
-                        color: Color.fromARGB(255, 7, 1, 1)),
+                        fontSize: 16, color: AppColors.textColor),
                   ),
                   const SizedBox(height: 10),
                   const Text(
                     "been missed",
                     style: TextStyle(
-                        fontSize: 16,
-                        color: Color.fromARGB(255, 7, 1, 1)),
+                        fontSize: 16, color: AppColors.textColor),
                   ),
                   const SizedBox(height: 30),
                   Row(
@@ -76,59 +74,29 @@ class _LoginScreenState extends State<Login_Screen> {
                         "Username",
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.black,
+                          color: AppColors.textColor,
                         ),
                       ),
                       Text(
                         "*",
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.red,
+                          color: AppColors.errorColor,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 5),
-                  CustomTextField(controller: _usernameController, validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Username cannot be empty";
-                    } else if (!RegExp(emailPattern).hasMatch(value)) {
-                      return "Invalid email address";
-                    }
-                    return null;
-                  }),
-                  // TextFormField(
-                  //   controller: _usernameController,
-                  //   decoration: InputDecoration(
-                  //     labelStyle: const TextStyle(color: Colors.black),
-                  //     hintText: "Input text",
-                  //     hintStyle: const TextStyle(color: Colors.grey),
-                  //     errorText: _usernameController.text.isEmpty
-                  //         ? "Invalid Username"
-                  //         : null,
-                  //     border: const OutlineInputBorder(),
-                  //     focusedBorder: const OutlineInputBorder(
-                  //       borderSide: BorderSide(color: Colors.blue, width: 1.5),
-                  //     ),
-                  //     errorBorder: const OutlineInputBorder(
-                  //       borderSide: BorderSide(
-                  //           color: Color.fromARGB(255, 244, 54, 54),
-                  //           width: 1.5),
-                  //     ),
-                  //     suffixIcon: _usernameController.text.isEmpty
-                  //         ? const Icon(Icons.close,
-                  //             color: Color.fromARGB(255, 244, 54, 54))
-                  //         : null,
-                  //     filled: true,
-                  //     fillColor:Colors.white,
-                  //     // fillColor: _usernameController.text.isEmpty
-                  //     //     ? Colors.red[50]
-                  //     //     : null,
-                  //   ),
-                  //   onChanged: (value) {
-                  //     setState(() {});
-                  //   },
-                  // ),
+                  CustomTextField(
+                      controller: _usernameController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Username cannot be empty";
+                        } else if (!RegExp(emailPattern).hasMatch(value)) {
+                          return "Invalid email address";
+                        }
+                        return null;
+                      }),
                   const SizedBox(height: 20),
                   Row(
                     children: [
@@ -136,64 +104,42 @@ class _LoginScreenState extends State<Login_Screen> {
                         "Password",
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.black,
+                          color: AppColors.textColor,
                         ),
                       ),
                       Text(
                         "*",
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.red,
+                          color: AppColors.errorColor,
                         ),
                       ),
                     ],
                   ),
-                  CustomTextField(controller: _passwordController, validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Password cannot be empty";
-                    } else if (!RegExp(passwordPattern).hasMatch(value)) {
-                      return "Password must have 8 characters, 1 uppercase, 1 special character, and 1 number";
-                    }
-                    return null;
-                  }, 
-                  obscureText: !isPasswordVisible,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      isPasswordVisible
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        isPasswordVisible = !isPasswordVisible;
-                      });
+                  CustomTextField(
+                    controller: _passwordController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Password cannot be empty";
+                      } else if (!RegExp(passwordPattern).hasMatch(value)) {
+                        return "Password must have 8 characters, 1 uppercase, 1 special character, and 1 number";
+                      }
+                      return null;
                     },
+                    obscureText: !isPasswordVisible,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        isPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          isPasswordVisible = !isPasswordVisible;
+                        });
+                      },
+                    ),
                   ),
-                  ),
-                  // const SizedBox(height: 5),
-                  // TextFormField(
-                  //   controller: _passwordController,
-                  //   obscureText: !isPasswordVisible,
-                  //   decoration: InputDecoration(
-                  //     labelStyle: const TextStyle(color: Colors.black),
-                  //     border: const OutlineInputBorder(),
-                  //     focusedBorder: const OutlineInputBorder(
-                  //       borderSide: BorderSide(color: Colors.blue, width: 1.5),
-                  //     ),
-                  //     suffixIcon: IconButton(
-                  //       icon: Icon(
-                  //         isPasswordVisible
-                  //             ? Icons.visibility
-                  //             : Icons.visibility_off,
-                  //       ),
-                  //       onPressed: () {
-                  //         setState(() {
-                  //           isPasswordVisible = !isPasswordVisible;
-                  //         });
-                  //       },
-                  //     ),
-                  //   ),
-                  // ),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -207,61 +153,35 @@ class _LoginScreenState extends State<Login_Screen> {
                                 isRememberMeChecked = value!;
                               });
                             },
-                            activeColor:Color(0xFF1877F2),
+                            activeColor: AppColors.primaryColor,
                           ),
                           const Text("Remember me"),
                         ],
                       ),
-                      TextButton( 
+                      TextButton(
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => forgotpassword_screen(),
+                              builder: (context) => ForgotPasswordScreen(),
                             ),
                           );
                         },
                         child: const Text(
                           "Forgot the password?",
-                          style: TextStyle(color: Color(0xFF1877F2)),
+                          style: TextStyle(color: AppColors.primaryColor),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 20),
                   CustomButton(
-                  text: 'Login', 
-                  onPressed: ()
-                  {
-                    if (_formKey.currentState!.validate()) {
-                      Home_page();
-                    }
-                  }),
-                  // SizedBox(
-                  //   width: double.infinity,
-                  //   child: ElevatedButton(
-                  //     onPressed: () {
-                  //       // if (_formKey.currentState!.validate()) {
-                  //         login_screen();
-                  //       //   Navigator.push(context, MaterialPageRoute(builder: (context) => Home_page(),),);
-                  //       // }
-                  //     },
-                  //     style: ElevatedButton.styleFrom(
-                  //       backgroundColor: Color(0xFF1877F2),
-                  //       padding: const EdgeInsets.symmetric(
-                  //         horizontal: 30,
-                  //         vertical: 12,
-                  //       ),
-                  //       shape: RoundedRectangleBorder(
-                  //         borderRadius: BorderRadius.circular(8),
-                  //       ),
-                  //     ),
-                  //     child: const Text(
-                  //       "Login",
-                  //       style: TextStyle(fontSize: 16, color: Colors.white),
-                  //     ),
-                  //   ),
-                  // ),
+                      text: 'Login',
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          Homepage();
+                        }
+                      }),
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -279,7 +199,7 @@ class _LoginScreenState extends State<Login_Screen> {
                       ElevatedButton(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0x667080),
+                          backgroundColor: AppColors.textColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -299,7 +219,7 @@ class _LoginScreenState extends State<Login_Screen> {
                               "Facebook",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: Color.fromARGB(255, 5, 5, 5),
+                                color: AppColors.textColor,
                               ),
                             ),
                           ],
@@ -309,7 +229,7 @@ class _LoginScreenState extends State<Login_Screen> {
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(172, 48),
-                          backgroundColor: Color(0x667080),
+                          backgroundColor: AppColors.textColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -329,7 +249,7 @@ class _LoginScreenState extends State<Login_Screen> {
                               "Google",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: Color.fromARGB(255, 5, 5, 5),
+                                color: AppColors.textColor,
                               ),
                             ),
                           ],
@@ -348,14 +268,14 @@ class _LoginScreenState extends State<Login_Screen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const signup_screen(),
+                                builder: (context) => const SignupScreen(),
                               ),
                             );
                           },
                           child: const Text(
                             "Sign Up",
                             style: TextStyle(
-                              color: Color(0xFF1877F2),
+                              color: AppColors.primaryColor,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -372,18 +292,20 @@ class _LoginScreenState extends State<Login_Screen> {
       ),
     );
   }
+
   void login_screen() async {
     String username = _usernameController.text;
     String password = _passwordController.text;
 
-    UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+    UserCredential userCredential =
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
       email: username,
       password: password,
     );
     User? user = userCredential.user;
     if (user != null) {
       print('User creation successful : ${userCredential.toString()}');
-       Navigator.pushNamed(context, "/Home_page");
+      Navigator.pushNamed(context, "/Home_page");
     } else {
       print('User creation failed');
     }

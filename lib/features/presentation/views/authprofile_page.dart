@@ -1,20 +1,19 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-class Profile_Screen extends StatefulWidget {
+
+class ProfileScreen extends StatefulWidget {
   @override
   _ProfileScreenState createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<Profile_Screen> {
+class _ProfileScreenState extends State<ProfileScreen> {
   bool isFollowing = false;
 
- 
   final String newsApiUrl =
       'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
   final String recentApiUrl =
       'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
 
-  
   Future<List<dynamic>> fetchNews(String apiUrl) async {
     final response = await http.get(Uri.parse(apiUrl));
     if (response.statusCode == 200) {
@@ -80,7 +79,8 @@ class _ProfileScreenState extends State<Profile_Screen> {
             SizedBox(height: 8),
             Text(
               "is an operational business division of the British Broadcasting Corporation responsible for the gathering and broadcasting of news and current affairs.",
-              style: TextStyle(fontSize: 14, color: Color.fromARGB(241, 2, 2, 3)),
+              style:
+                  TextStyle(fontSize: 14, color: AppColors.textColor),
             ),
             SizedBox(height: 16),
             Row(
@@ -88,8 +88,11 @@ class _ProfileScreenState extends State<Profile_Screen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: isFollowing ? Color(0xFF1877F2) : Colors.transparent,
-                      side: BorderSide(color: Color(0xFF1877F2),),
+                      backgroundColor:
+                          isFollowing ? AppColors.primaryColor : AppColors.textColor,
+                      side: BorderSide(
+                        color: AppColors.primaryColor,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -102,7 +105,7 @@ class _ProfileScreenState extends State<Profile_Screen> {
                     child: Text(
                       isFollowing ? "Following" : "Follow",
                       style: TextStyle(
-                        color: isFollowing ? Colors.white : Color(0xFF1877F2),
+                        color: isFollowing ? AppColors.backgroundColor : AppColors.primaryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -112,17 +115,18 @@ class _ProfileScreenState extends State<Profile_Screen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: Color(0xFF1877F2),),
+                      side: BorderSide(
+                        color: AppColors.primaryColor,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    onPressed: () {
-                    },
+                    onPressed: () {},
                     child: Text(
                       "Website",
                       style: TextStyle(
-                        color: Color(0xFF1877F2),
+                        color: AppColors.primaryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -130,7 +134,6 @@ class _ProfileScreenState extends State<Profile_Screen> {
                 ),
               ],
             ),
-
             SizedBox(height: 16),
             DefaultTabController(
               length: 2,
@@ -139,7 +142,7 @@ class _ProfileScreenState extends State<Profile_Screen> {
                 children: [
                   TabBar(
                     labelColor: Theme.of(context).primaryColor,
-                    unselectedLabelColor: Colors.grey,
+                    unselectedLabelColor: AppColors.lightGrey,
                     indicatorColor: Theme.of(context).primaryColor,
                     tabs: [
                       Tab(text: "News"),
@@ -174,7 +177,7 @@ class _ProfileScreenState extends State<Profile_Screen> {
         SizedBox(height: 4),
         Text(
           label,
-          style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+          style: TextStyle(fontSize: 14, color: AppColors.lightGrey),
         ),
       ],
     );
@@ -209,8 +212,8 @@ class _ProfileScreenState extends State<Profile_Screen> {
                     : Container(
                         width: 60,
                         height: 60,
-                        color: Colors.grey,
-                        child: Icon(Icons.image, color: Colors.white),
+                        color: AppColors.lightGrey,
+                        child: Icon(Icons.image, color: AppColors.backgroundColor),
                       ),
                 title: Text(
                   article['title'] ?? 'No Title',
