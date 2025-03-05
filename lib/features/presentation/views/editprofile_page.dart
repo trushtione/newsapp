@@ -11,10 +11,25 @@ class _EditProfilePageState extends State<EditprofilePage> {
   final _formKey = GlobalKey<FormState>();
   File? _profileImage;
   final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _fullNameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _bioController = TextEditingController();
+  final TextEditingController _websiteController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
   final String emailPattern = r'^[^@]+@[^@]+\.[^@]+$';
 
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _fullNameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _bioController.dispose();
+    _websiteController.dispose();
+    super.dispose();
+  }
   Future<void> _pickImage(ImageSource source) async {
     final pickedFile = await _picker.pickImage(source: source);
     if (pickedFile != null) {
@@ -183,7 +198,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _fullNameController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Full Name cannot be empty';
@@ -210,7 +225,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _emailController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Email Address cannot be empty';
@@ -240,7 +255,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _phoneController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Phone Number cannot be empty';
@@ -270,7 +285,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _bioController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Bio cannot be empty';
@@ -297,7 +312,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _websiteController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Website cannot be empty';

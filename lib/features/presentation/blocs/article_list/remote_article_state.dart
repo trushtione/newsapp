@@ -1,13 +1,13 @@
 import 'package:equatable/equatable.dart';
 
-abstract class NewsState extends Equatable {
+abstract class RemoteArticleState extends Equatable {
   @override
   List<Object> get props => [];
 }
 
-class NewsLoading extends NewsState {}
+class NewsLoading extends RemoteArticleState {}
 
-class NewsLoaded extends NewsState {
+class NewsLoaded extends RemoteArticleState {
   final List<dynamic> articles;
 
   NewsLoaded(this.articles);
@@ -16,7 +16,7 @@ class NewsLoaded extends NewsState {
   List<Object> get props => [articles];
 }
 
-class NewsError extends NewsState {
+class NewsError extends RemoteArticleState {
   final String message;
 
   NewsError(this.message);

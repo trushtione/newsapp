@@ -18,7 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
       r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
   final String emailPattern =
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
-  @override
+  @override 
   void dispose() {
     _usernameController.dispose();
     _passwordController.dispose();
@@ -179,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: 'Login',
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          Homepage();
+                          login_screen();
                         }
                       }),
                   const SizedBox(height: 20),
@@ -199,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ElevatedButton(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.textColor,
+                          backgroundColor: AppColors.lightGrey,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -229,7 +229,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(172, 48),
-                          backgroundColor: AppColors.textColor,
+                          backgroundColor: AppColors.lightGrey,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -294,20 +294,28 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void login_screen() async {
-    String username = _usernameController.text;
-    String password = _passwordController.text;
+  String username = _usernameController.text.trim();
+  String password = _passwordController.text.trim();
 
+  try {
     UserCredential userCredential =
         await FirebaseAuth.instance.signInWithEmailAndPassword(
       email: username,
       password: password,
     );
+
     User? user = userCredential.user;
     if (user != null) {
-      print('User creation successful : ${userCredential.toString()}');
-      Navigator.pushNamed(context, "/Home_page");
-    } else {
-      print('User creation failed');
+      print('User login successful: ${userCredential.toString()}');
+      
+      Navigator.pushReplacementNamed(context, "/Home_page");
     }
+  } on FirebaseAuthException catch (e) {
+    print("Error: ${e.message}");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Login failed: ${e.message}")),
+    );
   }
+}
+
 }

@@ -86,7 +86,7 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                               _passwordVisible = !_passwordVisible;
                             });
                           },
-                        ),
+                        ), 
                       ),
                       Row(
                         children: [
@@ -125,7 +125,7 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                                   !_confirmPasswordVisible;
                             });
                           },
-                        ),
+                        ), 
                       ),
                     ],
                   ),

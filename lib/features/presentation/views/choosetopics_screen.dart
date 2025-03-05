@@ -86,7 +86,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? AppColors.primaryColor
-                              : AppColors.textColor,
+                              : AppColors.backgroundColor,
                           borderRadius: BorderRadius.circular(8.0),
                           border: Border.all(
                             color: AppColors.primaryColor,

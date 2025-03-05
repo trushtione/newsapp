@@ -1,8 +1,11 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/data/repository/news_repository_impl.dart';
+import 'package:news_app/features/domain/repository/news_repository.dart';
+import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  options : DefaultFirebaseOptions.currentPlatform;
+  DefaultFirebaseOptions.currentPlatform;
   runApp(const MyApp(
   ));}
 
@@ -12,14 +15,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
       return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => NewsBloc()), 
+        BlocProvider(create: (context) => RemoteArticleBloc()), 
         BlocProvider(create: (context) => BookmarkBloc()..add(FetchBookmarkedNews())),
+        BlocProvider(
+          create: (context) => NewsBloc(newsRepository: NewsRepositoryImpl())),
       ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           darkTheme: ThemeData.dark(),
           themeMode: ThemeMode.system,
-          home: SplashScreen(),
+          home: Homepage(),
         ),
       );
     }

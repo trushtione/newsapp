@@ -11,8 +11,20 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   File? _profileImage;
   final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _fullNameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _fullNameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
 
   Future<void> _pickImage(ImageSource source) async {
     final pickedFile = await _picker.pickImage(source: source);
@@ -160,7 +172,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _fullNameController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Full Name cannot be empty';
@@ -187,7 +199,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _emailController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Email Address cannot be empty';
@@ -217,7 +229,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                   ],
                 ),
                 CustomTextField(
-                  controller: _usernameController,
+                  controller: _phoneController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Phone Number cannot be empty';

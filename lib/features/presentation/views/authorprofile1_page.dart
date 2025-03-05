@@ -14,7 +14,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
   @override
   void initState() {
     super.initState();
-    context.read<NewsBloc>().add(FetchNews(newsApiUrl));
+    context.read<RemoteArticleBloc>().add(FetchNews(newsApiUrl));
   }
 
   @override
@@ -120,7 +120,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
   }
 
   Widget _buildNewsTab(String apiUrl) {
-    return BlocBuilder<NewsBloc, NewsState>(
+    return BlocBuilder<RemoteArticleBloc, RemoteArticleState>(
       builder: (context, state) {
         if (state is NewsLoading) {
           return Center(child: CircularProgressIndicator());

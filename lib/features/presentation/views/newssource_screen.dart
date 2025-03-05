@@ -75,20 +75,20 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
             padding: const EdgeInsets.all(16.0),
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.subTextColor,
+                color: AppColors.lightGrey,
                 borderRadius: BorderRadius.circular(8.0),
               ),
               child: TextField(
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: 'Search',
-                  suffixIcon: Icon(Icons.search, color: AppColors.subTextColor),
+                  suffixIcon: Icon(Icons.search, color: AppColors.textColor),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.0),
-                    borderSide: BorderSide.none,
+                    borderSide: BorderSide(color: AppColors.lightGrey),
                   ),
                   filled: true,
-                  fillColor: AppColors.subTextColor,
+                  fillColor: AppColors.backgroundColor,
                 ),
               ),
             ),
@@ -110,7 +110,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8.0),
-                          color: AppColors.subTextColor,
+                          color: AppColors.backgroundColor,
                         ),
                         child: Center(
                           child: Image.asset(
@@ -138,9 +138,9 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: source['isFollowing']
                             ? AppColors.primaryColor
-                            : AppColors.subTextColor,
+                            : AppColors.backgroundColor,
                         foregroundColor: source['isFollowing']
-                            ? AppColors.subTextColor
+                            ? AppColors.backgroundColor
                             : AppColors.primaryColor,
                         minimumSize: Size(80, 30),
                         shape: RoundedRectangleBorder(

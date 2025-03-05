@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-abstract class NewsEvent extends Equatable {
+abstract class RemoteArticleEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
 
-class FetchNews extends NewsEvent {
+class FetchNews extends RemoteArticleEvent {
   final String apiUrl;
 
   FetchNews(this.apiUrl);

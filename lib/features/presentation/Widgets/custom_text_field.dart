@@ -2,6 +2,7 @@ import 'package:news_app/export.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
+  
   final String? Function(String?)? validator;
   final bool obscureText;
   final Widget? suffixIcon;
@@ -11,7 +12,7 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.validator,
     this.obscureText = false,
-    this.suffixIcon,
+    this.suffixIcon, 
   }) : super(key: key);
 
   @override

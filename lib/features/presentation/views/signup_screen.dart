@@ -205,7 +205,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                     ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.textColor,
+                        backgroundColor: AppColors.lightGrey,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -235,7 +235,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         fixedSize: Size(172, 48),
-                        backgroundColor: AppColors.textColor,
+                        backgroundColor: AppColors.lightGrey,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -293,22 +293,28 @@ class _SignUpScreenState extends State<SignupScreen> {
     );
   }
 
-  void SignupScreen() async {
-    String username = _usernameController.text;
-    String password = _passwordController.text;
-    String confirmPassword = _confirmPasswordController.text;
+  void _signupUser() async {
+  try {
+    String username = _usernameController.text.trim();
+    String password = _passwordController.text.trim();
 
     UserCredential userCredential =
         await FirebaseAuth.instance.createUserWithEmailAndPassword(
       email: username,
       password: password,
     );
+
     User? user = userCredential.user;
     if (user != null) {
       print('User created successfully');
       Navigator.pushNamed(context, "/select_country_screen");
-    } else {
-      print('User creation failed');
     }
+  } catch (e) {
+    print("Error: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Signup failed: $e")),
+    );
   }
+}
+
 }
