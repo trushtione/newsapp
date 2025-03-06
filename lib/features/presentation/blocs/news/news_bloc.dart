@@ -8,28 +8,30 @@ import 'news_state.dart';
 class NewsBloc extends Bloc<NewsEvent, NewsState> {
   final NewsRepository newsRepository;
 
-  NewsBloc({required this.newsRepository}) : super(NewsInitial());
+  NewsBloc({required this.newsRepository}) : super(NewsInitial()) {
+    on<FetchTrendingNews>(_onFetchTrendingNews);
+    on<FetchLatestNews>(_onFetchLatestNews);
+  }
 
-  @override
-  Stream<NewsState> mapEventToState(NewsEvent event) async* {
-    if (event is FetchTrendingNews) {
-      yield NewsLoading();
-      try {
-        final trendingNews = await newsRepository.fetchTrendingNews();
-        final latestNews = await newsRepository.fetchLatestNews();
-        yield NewsLoaded(trendingNews: trendingNews, latestNews: latestNews);
-      } catch (e) {
-        yield NewsError(message: e.toString());
-      }
-    } else if (event is FetchLatestNews) {
-      yield NewsLoading();
-      try {
-        final trendingNews = await newsRepository.fetchTrendingNews();
-        final latestNews = await newsRepository.fetchLatestNews();
-        yield NewsLoaded(trendingNews: trendingNews, latestNews: latestNews);
-      } catch (e) {
-        yield NewsError(message: e.toString());
-      }
+  void _onFetchTrendingNews(FetchTrendingNews event, Emitter<NewsState> emit) async {
+    emit(NewsLoading());
+    try {
+      final trendingNews = await newsRepository.fetchTrendingNews();
+      final latestNews = await newsRepository.fetchLatestNews();
+      emit(NewsLoaded(trendingNews: trendingNews, latestNews: latestNews));
+    } catch (e) {
+      emit(NewsError(message: e.toString()));
+    }
+  }
+
+  void _onFetchLatestNews(FetchLatestNews event, Emitter<NewsState> emit) async {
+    emit(NewsLoading());
+    try {
+      final trendingNews = await newsRepository.fetchTrendingNews();
+      final latestNews = await newsRepository.fetchLatestNews();
+      emit(NewsLoaded(trendingNews: trendingNews, latestNews: latestNews));
+    } catch (e) {
+      emit(NewsError(message: e.toString()));
     }
   }
 }
