@@ -20,13 +20,21 @@ class _HomePageState extends State<Homepage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
   final TextEditingController searchController = TextEditingController();
+  bool _isMounted = false;
 
   @override
   void initState() {
     super.initState();
+    _isMounted = true;
     BlocProvider.of<NewsBloc>(context).add(FetchTrendingNews());
   }
-
+  @override
+  void dispose() {
+    _isMounted = false;
+    _pageController.dispose();
+    searchController.dispose();
+    super.dispose();
+  }
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
@@ -71,7 +79,15 @@ class _HomePageState extends State<Homepage> {
                 ],
               ),
             ),
-      body: Column(
+      body: PageView(
+        controller: _pageController, 
+        onPageChanged: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      children: [
+       Column(
         children: [
           CustomSearchBar(
             controller: searchController,
@@ -80,6 +96,7 @@ class _HomePageState extends State<Homepage> {
           Expanded(
             child: BlocBuilder<NewsBloc, NewsState>(
               builder: (context, state) {
+                if (!_isMounted) return SizedBox(); 
                 if (state is NewsLoading) {
                   return Center(child: CircularProgressIndicator());
                 } else if (state is NewsLoaded) {
@@ -127,11 +144,14 @@ class _HomePageState extends State<Homepage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     article.urlToImage != null
-                                        ? Image.network(
+                                      ? Image.network(
                                             article.urlToImage,
                                             height: 120,
                                             width: double.infinity,
                                             fit: BoxFit.cover,
+                                            errorBuilder: (context, error, stackTrace) {
+                                            return Icon(Icons.error);
+                                            },
                                           )
                                         : Container(
                                             height: 120, color: Colors.grey),
@@ -179,7 +199,7 @@ class _HomePageState extends State<Homepage> {
                         ),
                         ListView.builder(
                           shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
+                          physics: ScrollPhysics(),
                           itemCount: state.latestNews.length,
                           itemBuilder: (context, index) {
                             final article = state.latestNews[index];
@@ -213,6 +233,11 @@ class _HomePageState extends State<Homepage> {
             ),
           ),
         ],
+      ),
+          ExplorePage(),
+          BookmarkPage(), 
+          AuthorProfilePage(),
+      ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: AppColors.backgroundColor,

@@ -1,12 +1,28 @@
-import 'package:news_app/export.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
+import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
+import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
+
 
 class BookmarkPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => BookmarkBloc()..add(FetchBookmarkedNews()),
+      child: BookmarkView(),
+    );
+  }
+}
+
+class BookmarkView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: Colors.white,
+        centerTitle: false,
         title: const Text(
           'Bookmark',
           style: TextStyle(
@@ -18,35 +34,42 @@ class BookmarkPage extends StatelessWidget {
       ),
       body: Column(
         children: [
-          CustomSearchBar(
-              controller: SearchController(),
-              onChanged: (query) {
-                context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-              }),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: TextField(
+              onChanged: (query) =>
+                  context.read<BookmarkBloc>().add(SearchBookmarkedNews(query)),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.grey.shade200,
+                hintText: "Search",
+                prefixIcon: const Icon(Icons.search, color: Colors.black),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
           Expanded(
             child: BlocBuilder<BookmarkBloc, BookmarkState>(
               builder: (context, state) {
                 if (state is BookmarkLoading) {
                   return const Center(child: CircularProgressIndicator());
-                } else if (state is BookmarkError) {
-                  return Center(child: Text(state.message));
                 } else if (state is BookmarkLoaded) {
-                  return state.filteredBookmarks.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'No bookmarks available',
-                            style: TextStyle(fontSize: 18, color: AppColors.lightGrey),
-                          ),
-                        )
-                      : ListView.builder(
-                          itemCount: state.filteredBookmarks.length,
-                          itemBuilder: (context, index) {
-                            final news = state.filteredBookmarks[index];
-                            return _buildBookmarkCard(news);
-                          },
-                        );
+                  return ListView.builder(
+                    itemCount: state.bookmarkedNews.length,
+                    itemBuilder: (context, index) {
+                      final news = state.bookmarkedNews[index];
+                      return _buildBookmarkCard(news);
+                    },
+                  );
+                } else if (state is BookmarkError) {
+                  return Center(
+                    child: Text(state.message,
+                        style: const TextStyle(fontSize: 18, color: Colors.red)),
+                  );
                 }
-                return Container();
+                return const Center(child: Text("No bookmarks available"));
               },
             ),
           ),
@@ -90,13 +113,13 @@ class BookmarkPage extends StatelessWidget {
                           news['source']['name'] ?? 'Unknown Source',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: AppColors.lightGrey,
+                            color: Colors.grey,
                           ),
                         ),
                         const Spacer(),
                         const Text(
                           '14m ago',
-                          style: TextStyle(fontSize: 12, color: AppColors.lightGrey),
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ],
                     ),

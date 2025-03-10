@@ -1,6 +1,10 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/data/repository/explore_repository_impl.dart';
 import 'package:news_app/features/data/repository/news_repository_impl.dart';
-import 'package:news_app/features/domain/repository/news_repository.dart';
+import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
+import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
+import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
+import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,18 +17,20 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final newsRepository = NewsRepositoryImpl();
+    final exploreRepository = ExploreRepositoryImpl();
       return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => RemoteArticleBloc()), 
         BlocProvider(create: (context) => BookmarkBloc()..add(FetchBookmarkedNews())),
         BlocProvider(create: (context) => NewsBloc(newsRepository: newsRepository)),
+        BlocProvider(create: (context) => ExploreBloc(exploreRepository)..add(FetchExploreNews())),
       ],
 
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           darkTheme: ThemeData.dark(),
           themeMode: ThemeMode.system,
-          home: Homepage(),
+          home: SignupScreen(),
         ),
       );
     }

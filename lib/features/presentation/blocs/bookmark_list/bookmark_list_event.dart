@@ -9,7 +9,6 @@ class FetchBookmarkedNews extends BookmarkEvent {}
 
 class SearchBookmarkedNews extends BookmarkEvent {
   final String query;
-
   SearchBookmarkedNews(this.query);
 
   @override

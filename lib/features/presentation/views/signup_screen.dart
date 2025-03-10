@@ -184,13 +184,9 @@ class _SignUpScreenState extends State<SignupScreen> {
                     text: "Sign Up",
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SelectCountryScreen()),
-                        );
+                        _signupUser();
                       }
-                    }),
+                    },),
                 const SizedBox(height: 20),
                 const Center(
                   child: Text(
@@ -307,12 +303,15 @@ class _SignUpScreenState extends State<SignupScreen> {
     User? user = userCredential.user;
     if (user != null) {
       print('User created successfully');
-      Navigator.pushNamed(context, "/select_country_screen");
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => SelectCountryScreen()),
+      );
     }
   } catch (e) {
     print("Error: $e");
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Signup failed: $e")),
+      SnackBar(content: Text("Signup failed: ${e.toString()}")),
     );
   }
 }

@@ -1,25 +1,24 @@
-import 'package:equatable/equatable.dart';
+import 'package:news_app/export.dart';
 
-class BookmarkState extends Equatable {
+abstract class BookmarkState extends Equatable {
   @override
   List<Object> get props => [];
 }
 
+class BookmarkInitial extends BookmarkState {}
+
 class BookmarkLoading extends BookmarkState {}
 
 class BookmarkLoaded extends BookmarkState {
-  final List<dynamic> bookmarks;
-  final List<dynamic> filteredBookmarks;
-
-  BookmarkLoaded({required this.bookmarks, required this.filteredBookmarks});
+  final List<dynamic> bookmarkedNews;
+  BookmarkLoaded(this.bookmarkedNews);
 
   @override
-  List<Object> get props => [bookmarks, filteredBookmarks];
+  List<Object> get props => [bookmarkedNews];
 }
 
 class BookmarkError extends BookmarkState {
   final String message;
-
   BookmarkError(this.message);
 
   @override

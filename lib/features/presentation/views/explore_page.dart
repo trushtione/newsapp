@@ -1,55 +1,41 @@
-import 'package:news_app/export.dart';
-import 'package:http/http.dart' as http;
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
+import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
+import 'package:news_app/features/presentation/blocs/explore/explore_state.dart';
+import 'package:news_app/features/data/model/news_article_model.dart';
+import 'package:news_app/features/domain/entities/colors.dart';
 
 class ExplorePage extends StatefulWidget {
   @override
-  _explorepagestate createState() => _explorepagestate();
+  _ExplorePageState createState() => _ExplorePageState();
 }
 
-class _explorepagestate extends State<ExplorePage> {
+class _ExplorePageState extends State<ExplorePage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-
-  List<dynamic> _topic = [];
-  List<dynamic> _populartopic = [];
-  bool _isLoading = true;
-
-
   @override
   void initState() {
-  super.initState();
-  fetchNews();
-  }
-
-  Future<void> fetchNews() async {
-    final apiKey = 'da2a7aea0ad0402a858f161a02d95372';
-    final topicUrl = 'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372=$apiKey';
-    final populartopicUrl = 'https://newsapi.org/v2/everything?q=apple&from=2025-01-23&to=2025-01-23&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372=$apiKey';
-
-    try {
-      final topicResponse = await http.get(Uri.parse(topicUrl));
-      final populartopicResponse = await http.get(Uri.parse(populartopicUrl));
-
-      if (topicResponse.statusCode == 200 && populartopicResponse.statusCode == 200) {
-        setState(() {
-          _topic = json.decode(topicResponse.body)['articles'];
-          _populartopic = json.decode(populartopicResponse.body)['articles'];
-          _isLoading = true;
-        });
-      } else {
-        throw Exception('Failed to load news');
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      try {
+        final exploreBloc = BlocProvider.of<ExploreBloc>(context);
+        exploreBloc.add(FetchExploreNews());
+      } catch (e) {
+        print('Error accessing ExploreBloc: $e');
       }
-    } catch (e) {
-      print('Error: $e');
-      setState(() {
-        _isLoading = false;
-      });
-    }
+    });
   }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
@@ -63,22 +49,30 @@ class _explorepagestate extends State<ExplorePage> {
             fontSize: 30,
           ),
         ),
-        
       ),
-      body: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        _buildSectionHeader('Topics', () {}),
-                        _buildNewsList(_topic, false),
-                        _buildSectionHeader('Popular Topics', () {}),
-                        _buildNewsList(_populartopic, false),
-                      ],
-                    ),
-                  ),
-          );
+      body: BlocBuilder<ExploreBloc, ExploreState>(
+        builder: (context, state) {
+          if (state is ExploreLoading) {
+            return Center(child: CircularProgressIndicator());
+          } else if (state is ExploreLoaded) {
+            return SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildSectionHeader('Topics', () {}),
+                  _buildNewsList(state.topicNews, false),
+                  _buildSectionHeader('Popular Topics', () {}),
+                  _buildNewsList(state.popularTopicNews, false),
+                ],
+              ),
+            );
+          } else if (state is ExploreError) {
+            return Center(child: Text('Error: ${state.message}'));
+          }
+          return Center(child: Text('No data available'));
+        },
+      ),
+    );
   }
-}
-
 
   Widget _buildSectionHeader(String title, VoidCallback onSeeAllPressed) {
     return Padding(
@@ -99,7 +93,7 @@ class _explorepagestate extends State<ExplorePage> {
     );
   }
 
-  Widget _buildNewsList(List<dynamic> newsList, bool isTrending) {
+  Widget _buildNewsList(List<NewsArticle> newsList, bool isTrending) {
     return SizedBox(
       height: isTrending ? 200 : 400,
       child: ListView.builder(
@@ -113,20 +107,28 @@ class _explorepagestate extends State<ExplorePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Image.network(
-                  news['urlToImage'] ?? 'https://via.placeholder.com/150',
+                  news.urlToImage.isNotEmpty ? news.urlToImage : 'https://via.placeholder.com/150',
                   height: 120,
                   width: 200,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      height: 120,
+                      width: 200,
+                      color: Colors.grey,
+                      child: Icon(Icons.error, color: Colors.red),
+                    );
+                  },
                 ),
                 SizedBox(height: 8),
                 Text(
-                  news['title'] ?? '',
+                  news.title,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  news['source']['name'] ?? '',
+                  news.source.name,
                   style: TextStyle(fontSize: 12, color: AppColors.subTextColor),
                 ),
               ],
@@ -136,3 +138,4 @@ class _explorepagestate extends State<ExplorePage> {
       ),
     );
   }
+}
