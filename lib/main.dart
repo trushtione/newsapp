@@ -5,7 +5,9 @@ import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list
 import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
+import 'package:news_app/features/presentation/blocs/login/login_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
+import 'package:news_app/features/presentation/blocs/signup/signup_bloc.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -24,6 +26,10 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => BookmarkBloc()..add(FetchBookmarkedNews())),
         BlocProvider(create: (context) => NewsBloc(newsRepository: newsRepository)),
         BlocProvider(create: (context) => ExploreBloc(exploreRepository)..add(FetchExploreNews())),
+        BlocProvider(
+          create: (context) => SignupBloc(auth: FirebaseAuth.instance),
+        ),
+        BlocProvider(create: (context) => LoginBloc()),
       ],
 
         child: MaterialApp(

@@ -12,7 +12,7 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.validator,
     this.obscureText = false,
-    this.suffixIcon, 
+    this.suffixIcon,  
   }) : super(key: key);
 
   @override

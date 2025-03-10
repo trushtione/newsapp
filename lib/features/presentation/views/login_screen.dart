@@ -1,4 +1,7 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/blocs/login/login_bloc.dart';
+import 'package:news_app/features/presentation/blocs/login/login_event.dart';
+import 'package:news_app/features/presentation/blocs/login/login_state.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -8,7 +11,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final Auth _auth = Auth();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -29,7 +31,20 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: LayoutBuilder(
+      body: BlocListener<LoginBloc, LoginState>(
+        listener: (context, state) {
+          if (state is LoginSuccess) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => Homepage()),
+            );
+          } else if (state is LoginFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.error)),
+            );
+          }
+        },
+      child: LayoutBuilder(
         builder: (context, constraints) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           alignment: Alignment.center,
@@ -178,10 +193,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomButton(
                       text: 'Login',
                       onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          login_screen();
-                        }
-                      }),
+                            if (_formKey.currentState!.validate()) {
+                              context.read<LoginBloc>().add(
+                                    LoginSubmitted(
+                                      email: _usernameController.text.trim(),
+                                      password: _passwordController.text.trim(),
+                                    ),
+                                  );
+                            }
+                          },),
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -290,32 +310,38 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
+    ),
     );
   }
 
-  void login_screen() async {
-  String username = _usernameController.text.trim();
-  String password = _passwordController.text.trim();
+//   void login_screen() async {
+//   String username = _usernameController.text.trim();
+//   String password = _passwordController.text.trim();
 
-  try {
-    UserCredential userCredential =
-        await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: username,
-      password: password,
-    );
+//   try {
+//     UserCredential userCredential =
+//         await FirebaseAuth.instance.signInWithEmailAndPassword(
+//       email: username,
+//       password: password,
+//     );
 
-    User? user = userCredential.user;
-    if (user != null) {
-      print('User login successful: ${userCredential.toString()}');
+//     User? user = userCredential.user;
+//     if (user != null) {
+//       print('User login successful: ${userCredential.toString()}');
       
-      Navigator.pushReplacementNamed(context, "/Home_page");
-    }
-  } on FirebaseAuthException catch (e) {
-    print("Error: ${e.message}");
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Login failed: ${e.message}")),
-    );
-  }
-}
+//       Navigator.push(
+//               context,
+//               MaterialPageRoute(builder: (context) => Homepage()),
+//             );
+
+
+//     }
+//   } on FirebaseAuthException catch (e) {
+//     print("Error: ${e.message}");
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       SnackBar(content: Text("Login failed: ${e.message}")),
+//     );
+//   }
+// }
 
 }
