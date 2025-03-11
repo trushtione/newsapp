@@ -1,4 +1,6 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/blocs/country/country_bloc.dart';
+import 'package:news_app/features/presentation/blocs/country/country_event.dart';
 import 'package:news_app/features/presentation/blocs/signup/signup_event.dart';
 import 'package:news_app/features/presentation/blocs/signup/signup_bloc.dart';
 import 'package:news_app/features/presentation/blocs/signup/signup_state.dart';
@@ -32,9 +34,14 @@ class _SignUpScreenState extends State<SignupScreen> {
           listener: (context, state) {
             if (state is SignupSuccess) {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => SelectCountryScreen()));
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => CountryBloc()..add(FetchCountries()),
+                    child: SelectCountryScreen(),
+                  ),
+                ),
+              );
             } else if (state is SignupFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text("Signup failed: ${state.error}")));

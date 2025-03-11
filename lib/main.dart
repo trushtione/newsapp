@@ -3,6 +3,8 @@ import 'package:news_app/features/data/repository/explore_repository_impl.dart';
 import 'package:news_app/features/data/repository/news_repository_impl.dart';
 import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
 import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
+import 'package:news_app/features/presentation/blocs/country/country_bloc.dart';
+import 'package:news_app/features/presentation/blocs/country/country_event.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
 import 'package:news_app/features/presentation/blocs/login/login_bloc.dart';
@@ -30,13 +32,14 @@ class MyApp extends StatelessWidget {
           create: (context) => SignupBloc(auth: FirebaseAuth.instance),
         ),
         BlocProvider(create: (context) => LoginBloc()),
+        BlocProvider(create: (context) => CountryBloc()..add(FetchCountries())),
       ],
 
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           darkTheme: ThemeData.dark(),
           themeMode: ThemeMode.system,
-          home: SignupScreen(),
+          home: SelectCountryScreen(),
         ),
       );
     }

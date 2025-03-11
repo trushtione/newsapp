@@ -1,36 +1,7 @@
 import 'package:news_app/export.dart';
-import 'package:http/http.dart' as http;
-
-class Country {
-  final String name;
-  final String alpha2Code;
-  final String flagUrl;
-
-  Country(
-      {required this.name, required this.alpha2Code, required this.flagUrl});
-
-  factory Country.fromJson(Map<String, dynamic> json) {
-    return Country(
-      name: json['name'],
-      alpha2Code: json['alpha2Code'],
-      flagUrl:
-          'https://flagcdn.com/w320/${json['alpha2Code'].toLowerCase()}.png',
-    );
-  }
-}
-
-Future<List<Country>> fetchCountries() async {
-  final response = await http.get(
-    Uri.parse('https://restcountries.com/v2/all'),
-  );
-
-  if (response.statusCode == 200) {
-    List<dynamic> data = json.decode(response.body);
-    return data.map((json) => Country.fromJson(json)).toList();
-  } else {
-    throw Exception('Failed to load countries');
-  }
-}
+import 'package:news_app/features/presentation/blocs/country/country_bloc.dart';
+import 'package:news_app/features/presentation/blocs/country/country_event.dart';
+import 'package:news_app/features/presentation/blocs/country/country_state.dart';
 
 class SelectCountryScreen extends StatefulWidget {
   @override
@@ -38,38 +9,20 @@ class SelectCountryScreen extends StatefulWidget {
 }
 
 class _SelectCountryScreenState extends State<SelectCountryScreen> {
-  late Future<List<Country>> futureCountries;
-  List<Country> displayedCountries = [];
   final TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    futureCountries = fetchCountries();
-    futureCountries.then((countries) {
-      setState(() {
-        displayedCountries = countries;
-      });
-    });
+    context.read<CountryBloc>().add(FetchCountries());
   }
 
   void filterCountries(String query) {
-    final filtered = displayedCountries.where((country) {
-      final countryName = country.name.toLowerCase();
-      final input = query.toLowerCase();
-      return countryName.contains(input);
-    }).toList();
-
-    setState(() {
-      displayedCountries = filtered;
-    });
+    context.read<CountryBloc>().add(FilterCountries(query));
   }
 
   void selectCountry(String countryName) {
     searchController.text = countryName;
-    setState(() {
-      displayedCountries = [];
-    });
   }
 
   @override
@@ -91,20 +44,17 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
             onChanged: filterCountries,
           ),
           Expanded(
-            child: FutureBuilder<List<Country>>(
-              future: futureCountries,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
+            child: BlocBuilder<CountryBloc, CountryState>(
+              builder: (context, state) {
+                if (state is CountryLoading) {
                   return Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
-                  return Center(child: Text('Error: ${snapshot.error}'));
-                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return Center(child: Text('No countries found'));
-                } else {
+                } else if (state is CountryError) {
+                  return Center(child: Text('Error: ${state.message}'));
+                } else if (state is CountryLoaded) {
                   return ListView.builder(
-                    itemCount: displayedCountries.length,
+                    itemCount: state.countries.length,
                     itemBuilder: (context, index) {
-                      final country = displayedCountries[index];
+                      final country = state.countries[index];
                       return ListTile(
                         leading: Image.network(
                           country.flagUrl,
@@ -118,6 +68,8 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                       );
                     },
                   );
+                }else {
+                  return Center(child: Text('No countries found'));
                 }
               },
             ),

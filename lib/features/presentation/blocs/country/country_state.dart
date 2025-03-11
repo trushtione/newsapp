@@ -1,0 +1,28 @@
+import 'package:equatable/equatable.dart';
+import 'package:news_app/features/presentation/views/select_country_screen.dart';
+import 'package:news_app/features/data/model/select_country_model.dart';
+
+abstract class CountryState extends Equatable {
+  @override
+  List<Object> get props => [];
+}
+
+class CountryLoading extends CountryState {}
+
+class CountryLoaded extends CountryState {
+  final List<Country> countries;
+
+  CountryLoaded(this.countries);
+
+  @override
+  List<Object> get props => [countries];
+}
+
+class CountryError extends CountryState {
+  final String message;
+
+  CountryError(this.message);
+
+  @override
+  List<Object> get props => [message];
+}
