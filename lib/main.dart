@@ -29,12 +29,14 @@ class MyApp extends StatelessWidget {
             create: (context) =>
                 NotificationBloc(notificationRepository: notificationRepository)
                   ..add(FetchNotifications())),
+        BlocProvider(
+          create: (context) => NotificationBloc(notificationRepository: notificationRepository)),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: NotificationPage(),
+        home: ForgotPasswordScreen(),
       ),
     );
   }

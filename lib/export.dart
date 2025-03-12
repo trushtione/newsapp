@@ -78,3 +78,7 @@ export 'package:news_app/features/presentation/blocs/notification/notification_b
 export 'package:news_app/features/presentation/blocs/notification/notification_event.dart';
 export 'package:news_app/features/presentation/blocs/notification/notification_state.dart';
 export 'package:news_app/features/data/repository/notification_repository_impl.dart';
+
+export 'package:news_app/features/presentation/blocs/verification/verification_bloc.dart';
+export 'package:news_app/features/presentation/blocs/verification/verification_event.dart';
+export 'package:news_app/features/presentation/blocs/verification/verification_state.dart';

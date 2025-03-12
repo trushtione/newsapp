@@ -78,19 +78,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               CustomTextField(
                   controller: TextEditingController(),
-                  validator: (_validateInput) {
-                    if (_validateInput == null || _validateInput.isEmpty) {
-                      return 'Please enter email or mobile number';
-                    }
-                    final emailRegex = RegExp(
-                        r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-                    final mobileRegex = RegExp(r'^\+?[1-9]\d{1,14}$');
-                    if (!emailRegex.hasMatch(_validateInput) &&
-                        !mobileRegex.hasMatch(_validateInput)) {
-                      return 'Please enter a valid email or mobile number';
-                    }
-                    return null;
-                  }),
+                  validator: _validateInput,
+                  // validator: (_validateInput) {
+                  //   if (_validateInput == null || _validateInput.isEmpty) {
+                  //     return 'Please enter email or mobile number';
+                  //   }
+                  //   final emailRegex = RegExp(
+                  //       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
+                  //   final mobileRegex = RegExp(r'^\+?[1-9]\d{1,14}$');
+                  //   if (!emailRegex.hasMatch(_validateInput) &&
+                  //       !mobileRegex.hasMatch(_validateInput)) {
+                  //     return 'Please enter a valid email or mobile number';
+                  //   }
+                  //   return null;
+                  // }),
+              ),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
@@ -109,7 +111,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => VerificationScreen(
-                                verificationId: 'verificationId',
+                                verificationId: 'verificationId', phoneNumber: '',
                               ),
                             ),
                           );
