@@ -6,3 +6,12 @@ abstract class NotificationEvent extends Equatable {
 }
 
 class FetchNotifications extends NotificationEvent {}
+
+class DeleteNotification extends NotificationEvent {
+  final int index;
+
+  DeleteNotification(this.index);
+
+  @override
+  List<Object> get props => [index];
+}

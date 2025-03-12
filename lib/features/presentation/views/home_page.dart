@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/features/data/repository/notification_repository_impl.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_state.dart';
-import 'package:news_app/features/presentation/blocs/notification/notification_bloc.dart';
 import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
 import 'package:news_app/features/presentation/views/bookmark_page.dart';
 import 'package:news_app/features/presentation/views/explore_page.dart';

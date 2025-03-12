@@ -39,6 +39,7 @@ dependencies:
   firebase_ui_auth: ^1.16.1
   flutter_clean_architecture: ^6.0.1
   injectable: ^2.5.0
+  cached_network_image: ^3.4.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

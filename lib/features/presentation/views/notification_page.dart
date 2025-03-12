@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class NotificationPage extends StatefulWidget {
   @override
@@ -94,17 +95,25 @@ class _NotificationPageState extends State<NotificationPage> {
                       margin: EdgeInsets.symmetric(vertical: 8.0),
                       elevation: 2,
                       child: ListTile(
-                        leading: notification.urlToImage.isNotEmpty &&
-                                notification.urlToImage != ''
-                            ? CircleAvatar(
-                                backgroundImage:
-                                    NetworkImage(notification.urlToImage),
-                                radius: 24,
-                              )
-                            : CircleAvatar(
-                                radius: 24,
-                                child: const Icon(Icons.article),
-                              ),
+                        leading: CircleAvatar(
+                          radius: 24,
+                          backgroundColor: AppColors.backgroundColor, 
+                          child: ClipOval(
+                            child: CachedNetworkImage(
+                              imageUrl: notification.urlToImage.isNotEmpty &&
+                                      notification.urlToImage != ''
+                                  ? notification.urlToImage
+                                  : '', 
+                              fit: BoxFit.cover,
+                              width: 48, 
+                              height: 48,
+                              placeholder: (context, url) =>
+                                  CircularProgressIndicator(),
+                              errorWidget: (context, url, error) =>
+                                  Icon(Icons.article, size: 24),
+                            ),
+                          ),
+                        ),
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -119,13 +128,11 @@ class _NotificationPageState extends State<NotificationPage> {
                             ),
                             PopupMenuButton(
                               onSelected: (value) {
-                                print("Selected: $value");
-                              },
+                                  if (value == "delete") {
+                                    context.read<NotificationBloc>().add(DeleteNotification(index));
+                                  }
+                                },
                               itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: "mark_read",
-                                  child: Text("Mark as Read"),
-                                ),
                                 PopupMenuItem(
                                   value: "delete",
                                   child: Text("Delete"),
