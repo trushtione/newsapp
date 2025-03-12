@@ -1,5 +1,5 @@
 import 'package:news_app/export.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+
 
 class NotificationPage extends StatefulWidget {
   @override

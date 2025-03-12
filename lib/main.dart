@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -25,12 +26,16 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => AuthBloc()),
         BlocProvider(create: (context) => CountryBloc()..add(FetchCountries())),
         BlocProvider(
-          lazy: false,
+            lazy: false,
             create: (context) =>
                 NotificationBloc(notificationRepository: notificationRepository)
                   ..add(FetchNotifications())),
         BlocProvider(
-          create: (context) => NotificationBloc(notificationRepository: notificationRepository)),
+            create: (context) => NotificationBloc(
+                notificationRepository: notificationRepository)),
+        BlocProvider(
+            create: (context) =>
+                AuthVerificationBloc(authRepository: AuthRepository())),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

@@ -1,11 +1,6 @@
 
-import 'dart:developer' as developer;
 import 'package:news_app/export.dart';
-import 'package:news_app/features/data/repository/auth_repository_impl.dart';
 import 'dart:async';
-
-
-
 class VerificationScreen extends StatefulWidget {
   final String verificationId;
   final String phoneNumber;
@@ -20,7 +15,6 @@ class _VerificationScreenState extends State<VerificationScreen> {
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
   int _timer = 60;
   late Timer _countdownTimer;
-  bool _isVerifyButtonVisible = true;
 
   @override
   void initState() {
@@ -53,12 +47,12 @@ class _VerificationScreenState extends State<VerificationScreen> {
     });
   }
   void _verifyCode(BuildContext context) {
-    final code = _controllers.map((controller) => controller.text).join();
-    context.read<VerificationBloc>().add(VerifyCode(widget.verificationId, code));
+    final String finalCode = _controllers.map((e) => e.text).join();
+    context.read<AuthVerificationBloc>().add(VerifyCode(widget.verificationId, finalCode));
   }
 
   void _resendCode(BuildContext context) {
-    context.read<VerificationBloc>().add(ResendCode(widget.phoneNumber));
+    context.read<AuthVerificationBloc>().add(ResendCode(widget.phoneNumber));
   }
 
   void _onOtpEntered(int index, String value) {
@@ -73,15 +67,13 @@ class _VerificationScreenState extends State<VerificationScreen> {
     }
 
     setState(() {
-      _isVerifyButtonVisible =
-          _controllers.every((controller) => controller.text.isNotEmpty);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => VerificationBloc(authRepository: AuthRepository()),
+      create: (context) => AuthVerificationBloc(authRepository: AuthRepository()),
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
@@ -94,22 +86,22 @@ class _VerificationScreenState extends State<VerificationScreen> {
           backgroundColor: AppColors.backgroundColor,
           elevation: 0,
         ),
-        body: BlocListener<VerificationBloc, VerificationState>(
+        body: BlocListener<AuthVerificationBloc, AuthVerificationState>(
           listener: (context, state) {
-            if (state is VerificationSuccess) {
+            if (state is AuthVerificationSuccess) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => LoginScreen(),
                 ),
               );
-            } else if (state is VerificationFailure) {
+            } else if (state is AuthVerificationFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.error)),
               );
             }
           },
-          child: BlocBuilder<VerificationBloc, VerificationState>(
+          child: BlocBuilder<AuthVerificationBloc, AuthVerificationState>(
             builder: (context, state) {
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -169,7 +161,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                       ),
                     ),
                     const Spacer(),
-                    if (state is VerificationLoading)
+                    if (state is AuthVerificationLoading)
                       CircularProgressIndicator()
                     else
                       CustomButton(
