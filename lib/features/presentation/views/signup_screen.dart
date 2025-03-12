@@ -1,9 +1,5 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/country/country_bloc.dart';
-import 'package:news_app/features/presentation/blocs/country/country_event.dart';
-import 'package:news_app/features/presentation/blocs/signup/signup_event.dart';
-import 'package:news_app/features/presentation/blocs/signup/signup_bloc.dart';
-import 'package:news_app/features/presentation/blocs/signup/signup_state.dart';
+
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -29,10 +25,10 @@ class _SignUpScreenState extends State<SignupScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: BlocProvider(
-        create: (context) => SignupBloc(auth: FirebaseAuth.instance),
-        child: BlocListener<SignupBloc, SignupState>(
+        create: (context) => AuthBloc(),
+        child: BlocListener<AuthBloc, AuthState>(
           listener: (context, state) {
-            if (state is SignupSuccess) {
+            if (state is AuthSuccess) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -42,12 +38,12 @@ class _SignUpScreenState extends State<SignupScreen> {
                   ),
                 ),
               );
-            } else if (state is SignupFailure) {
+            } else if (state is AuthFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text("Signup failed: ${state.error}")));
             }
           },
-          child: BlocBuilder<SignupBloc, SignupState>(
+          child: BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
               return Center(
                 child: SingleChildScrollView(
@@ -198,7 +194,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
                               debugPrint("Signup button pressed");
-                              BlocProvider.of<SignupBloc>(context)
+                              BlocProvider.of<AuthBloc>(context)
                                   .add(SignupButtonPressed(
                                 email: _usernameController.text.trim(),
                                 password: _passwordController.text.trim(),

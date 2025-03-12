@@ -1,7 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/login/login_bloc.dart';
-import 'package:news_app/features/presentation/blocs/login/login_event.dart';
-import 'package:news_app/features/presentation/blocs/login/login_state.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,14 +28,14 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: BlocListener<LoginBloc, LoginState>(
+      body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is LoginSuccess) {
+          if (state is AuthSuccess) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => Homepage()),
             );
-          } else if (state is LoginFailure) {
+          } else if (state is AuthFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.error)),
             );
@@ -194,7 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: 'Login',
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          context.read<LoginBloc>().add(
+                          context.read<AuthBloc>().add(
                                 LoginSubmitted(
                                   email: _usernameController.text.trim(),
                                   password: _passwordController.text.trim(),
