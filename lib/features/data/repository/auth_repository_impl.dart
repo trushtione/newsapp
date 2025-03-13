@@ -11,9 +11,9 @@ class AuthRepository {
 
   Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
 
-  Future<void> logout() async {
-    await _firebaseAuth.signOut();
-  }
+  // Future<void> logout() async {
+  //   await _firebaseAuth.signOut();
+  // }
 
   Future<void> verifyPhoneNumber(
     String phoneNumber, {

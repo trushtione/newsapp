@@ -1,9 +1,5 @@
-import 'package:bloc/bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:news_app/features/data/repository/auth_repository_impl.dart';
-import 'package:news_app/features/presentation/blocs/auth_verification/auth_verification_event.dart';
-import 'package:news_app/features/presentation/blocs/auth_verification/auth_verification_state.dart';
 
+import 'package:news_app/export.dart';
 class AuthVerificationBloc extends Bloc<AuthVerificationEvent, AuthVerificationState> {
   final FirebaseAuth _firebaseAuth;
   final AuthRepository authRepository;

@@ -1,4 +1,7 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
+import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_event.dart';
+import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_state.dart';
 
 class ChooseTopicsScreen extends StatefulWidget {
   @override
@@ -6,124 +9,104 @@ class ChooseTopicsScreen extends StatefulWidget {
 }
 
 class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
-  final List<String> topics = [
-    "National",
-    "International",
-    "Sport",
-    "Lifestyle",
-    "Business",
-    "Health",
-    "Fashion",
-    "Technology",
-    "Science",
-    "Art",
-    "Politics"
-  ];
-
-  String? selectedTopic;
-  String searchQuery = "";
-  List<String> filteredTopics = [];
   TextEditingController searchController = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-    filteredTopics = List.from(topics);
-  }
-
-  void selectTopic(String topic) {
-    setState(() {
-      if (selectedTopic == topic) {
-        selectedTopic = null;
-      } else {
-        selectedTopic = topic;
-      }
-    });
-  }
-
-  void updateSearchQuery(String query) {
-    final filtered = topics.where((topic) {
-      return topic.toLowerCase().contains(query.toLowerCase());
-    }).toList();
-
-    setState(() {
-      filteredTopics = filtered;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.backgroundColor,
-        title: Text('Choose your Topics'),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
-      body: Column(
-        children: [
-          CustomSearchBar(
-            controller: searchController,
-            onChanged: updateSearchQuery,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: SingleChildScrollView(
-                child: Wrap(
-                  spacing: 8.0,
-                  runSpacing: 8.0,
-                  children: filteredTopics.map((topic) {
-                    final isSelected = selectedTopic == topic;
-                    return GestureDetector(
-                      onTap: () => selectTopic(topic),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            vertical: 12.0, horizontal: 16.0),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppColors.primaryColor
-                              : AppColors.backgroundColor,
-                          borderRadius: BorderRadius.circular(8.0),
-                          border: Border.all(
-                            color: AppColors.primaryColor,
-                          ),
-                        ),
-                        child: Text(
-                          topic,
-                          style: TextStyle(
-                            color: isSelected ? AppColors.backgroundColor : AppColors.primaryColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
+    return BlocProvider(
+      create: (context) => ChooseTopicsBloc(),
+      child: BlocBuilder<ChooseTopicsBloc, ChooseTopicsState>(
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: AppColors.backgroundColor,
+            appBar: AppBar(
+              leading: IconButton(
+                icon: Icon(Icons.arrow_back),
+                onPressed: () => Navigator.of(context).pop(),
               ),
+              title: Text('Choose your Topics'),
             ),
-          ),
-          SizedBox(
-            height: 20,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: CustomButton(
-                text: "Next",
-                onPressed: () {
-                  print('Selected topic: $selectedTopic');
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => NewsSourceScreen(),
+            body: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0, vertical: 10.0),
+                  child: CustomSearchBar(
+                    controller: searchController,
+                    onChanged: (query) {
+                      context.read<ChooseTopicsBloc>().add(SearchTopics(query));
+                    },
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: SingleChildScrollView(
+                      child: Wrap(
+                        spacing: 8.0,
+                        runSpacing: 8.0,
+                        children: state.filteredTopics.map((topic) {
+                          final isSelected = state.selectedTopics.contains(topic);
+                          return GestureDetector(
+                            onTap: () {
+                              context
+                                  .read<ChooseTopicsBloc>()
+                                  .add(SelectTopic(topic));
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12.0, horizontal: 16.0),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? AppColors.primaryColor
+                                    : AppColors.backgroundColor,
+                                borderRadius: BorderRadius.circular(8.0),
+                                border: Border.all(
+                                  color: AppColors.primaryColor,
+                                ),
+                              ),
+                              child: Text(
+                                topic,
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? AppColors.backgroundColor
+                                      : AppColors.primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
                     ),
-                  );
-                }),
-          )
-        ],
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: BlocBuilder<ChooseTopicsBloc, ChooseTopicsState>(
+                    builder: (context, state) {
+                      return CustomButton(
+                        text: "Next",
+                        onPressed: () {
+                          print('Selected topic: ${state.selectedTopics}');
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => NewsSourceScreen(),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                )
+              ],
+            ),
+          );
+        },
       ),
     );
   }

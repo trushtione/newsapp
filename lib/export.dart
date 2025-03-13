@@ -88,3 +88,4 @@ export 'package:news_app/features/presentation/blocs/auth_verification/auth_veri
 export 'package:news_app/features/presentation/blocs/auth_verification/auth_verification_event.dart';
 export 'package:news_app/features/presentation/blocs/auth_verification/auth_verification_state.dart';
 export 'package:news_app/features/data/repository/auth_repository_impl.dart';
+

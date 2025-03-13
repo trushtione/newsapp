@@ -1,5 +1,5 @@
 import 'package:news_app/export.dart';
-
+import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -36,12 +36,14 @@ class MyApp extends StatelessWidget {
         BlocProvider(
             create: (context) =>
                 AuthVerificationBloc(authRepository: AuthRepository())),
+        BlocProvider(
+            create: (context) => ChooseTopicsBloc()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: ForgotPasswordScreen(),
+        home: ChooseTopicsScreen(),
       ),
     );
   }

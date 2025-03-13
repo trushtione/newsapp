@@ -18,7 +18,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     final emailRegex =
         RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-    final mobileRegex = RegExp(r'^\+?[1-9]\d{1,14}$');
+    final mobileRegex = RegExp(r'^\+\d{1,14}$');
 
     if (!emailRegex.hasMatch(value) && !mobileRegex.hasMatch(value)) {
       return 'Please enter a valid email or mobile number';
@@ -121,7 +121,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           String input = _controller.text.trim();
                           final emailRegex = RegExp(
                               r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-                          final mobileRegex = RegExp(r'^\+?[1-9]\d{1,14}$');
+                          final mobileRegex = RegExp(r'^\+\d{1,14}$');
 
                           if (mobileRegex.hasMatch(input)) {
                             context
