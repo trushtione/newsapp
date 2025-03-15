@@ -19,7 +19,7 @@ export 'package:news_app/features/presentation/views/congratulations_screen.dart
 export 'package:news_app/features/presentation/views/select_country_screen.dart';
 export 'package:news_app/features/presentation/views/choosetopics_screen.dart';
 export 'package:news_app/features/presentation/views/fillprofile_screen.dart';
-export 'package:news_app/features/presentation/views/newssource_screen.dart';
+export 'package:news_app/features/presentation/views/news_source_screen.dart';
 export 'package:news_app/features/presentation/views/onboarding_screen.dart';
 export 'package:news_app/features/presentation/views/bookmark_page.dart';
 export 'package:news_app/features/presentation/views/explore_page.dart';
