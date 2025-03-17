@@ -8,26 +8,6 @@ class NewsSourceScreen extends StatefulWidget {
 
 class _NewsSourceScreenState extends State<NewsSourceScreen> {
   final TextEditingController _searchController = TextEditingController();
-  // final List<Map<String, dynamic>> _newsSources = [
-  //   {'name': 'CNBC', 'icon': 'assets/cnbc.png', 'isFollowing': false},
-  //   {'name': 'VICE', 'icon': 'assets/vice.png', 'isFollowing': false},
-  //   {'name': 'Vox', 'icon': 'assets/vox.png', 'isFollowing': false},
-  //   {'name': 'BBC News', 'icon': 'assets/bbc.png', 'isFollowing': false},
-  //   {'name': 'SCMP', 'icon': 'assets/scmp.png', 'isFollowing': false},
-  //   {'name': 'CNN', 'icon': 'assets/cnn.png', 'isFollowing': false},
-  //   {'name': 'MSN', 'icon': 'assets/msn.png', 'isFollowing': false},
-  //   {'name': 'CNET', 'icon': 'assets/cnet.png', 'isFollowing': false},
-  //   {'name': 'USA Today', 'icon': 'assets/usa_today.png', 'isFollowing': false},
-  //   {'name': 'TIME', 'icon': 'assets/time.png', 'isFollowing': false},
-  //   {'name': 'Buzzfeed', 'icon': 'assets/buzzfeed.png', 'isFollowing': false},
-  //   {
-  //     'name': 'Daily Mail',
-  //     'icon': 'assets/daily_mail.png',
-  //     'isFollowing': false
-  //   },
-  // ];
-
-  // List<Map<String, dynamic>> _filteredNewsSources = [];
 
   @override
   void initState() {
@@ -37,22 +17,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
           .read<NewsSourceBloc>()
           .add(FilterNewsSources(_searchController.text));
     });
-    // _filteredNewsSources = _newsSources;
-
-    // _searchController.addListener(() {
-    //   filterNewsSources();
-    // });
   }
-
-  // void filterNewsSources() {
-  //   setState(() {
-  //     _filteredNewsSources = _newsSources
-  //         .where((source) => source['name']
-  //             .toLowerCase()
-  //             .contains(_searchController.text.toLowerCase()))
-  //         .toList();
-  //   });
-  // }
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,6 @@
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news_sources/news_source_bloc.dart';
-import 'package:news_app/features/presentation/blocs/profile/profile_bloc.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -49,7 +48,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: FillProfileScreen(),
+        home: SignupScreen(),
       ),
     );
   }

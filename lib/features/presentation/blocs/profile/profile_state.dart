@@ -2,36 +2,56 @@ import 'dart:io';
 import 'package:equatable/equatable.dart';
 
 class ProfileState extends Equatable {
+  final File? profileImage;
   final String username;
   final String fullName;
   final String email;
   final String phone;
-  final File? profileImage;
+  final bool isSubmitting;
+  final String? errorMessage;
 
-  const ProfileState({
+  ProfileState({
+    this.profileImage,
     this.username = '',
     this.fullName = '',
     this.email = '',
     this.phone = '',
-    this.profileImage,
+    this.isSubmitting = false,
+    this.errorMessage,
   });
 
   ProfileState copyWith({
+    File? profileImage,
     String? username,
     String? fullName,
     String? email,
     String? phone,
-    File? profileImage,
+    bool? isSubmitting,
+    String? errorMessage,
   }) {
     return ProfileState(
+      profileImage: profileImage ?? this.profileImage,
       username: username ?? this.username,
       fullName: fullName ?? this.fullName,
       email: email ?? this.email,
       phone: phone ?? this.phone,
-      profileImage: profileImage ?? this.profileImage,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 
   @override
-  List<Object?> get props => [username, fullName, email, phone, profileImage];
+  List<Object?> get props => [profileImage, username, fullName, email, phone, isSubmitting, errorMessage];
+}
+
+class ProfileSubmitting extends ProfileState {
+  ProfileSubmitting() : super(isSubmitting: true);
+}
+
+class ProfileSubmitSuccess extends ProfileState {}
+
+class ProfileSubmitFailure extends ProfileState {
+  final String errorMessage;
+
+  ProfileSubmitFailure({required this.errorMessage}) : super(errorMessage: errorMessage);
 }

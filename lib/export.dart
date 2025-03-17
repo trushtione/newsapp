@@ -89,3 +89,8 @@ export 'package:news_app/features/presentation/blocs/auth_verification/auth_veri
 export 'package:news_app/features/presentation/blocs/auth_verification/auth_verification_state.dart';
 export 'package:news_app/features/data/repository/auth_repository_impl.dart';
 
+
+export 'package:cloud_firestore/cloud_firestore.dart';
+export 'package:firebase_storage/firebase_storage.dart';
+export 'package:news_app/features/presentation/blocs/profile/profile_bloc.dart';
+export 'package:news_app/features/presentation/blocs/profile/profile_state.dart';
