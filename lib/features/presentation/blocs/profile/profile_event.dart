@@ -52,3 +52,4 @@ class PhoneChanged extends ProfileEvent {
 }
 
 class SubmitProfile extends ProfileEvent {}
+class LoadProfile extends ProfileEvent {}

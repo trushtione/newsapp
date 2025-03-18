@@ -20,6 +20,14 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
     super.initState();
     _loadUserProfile();
   }
+    @override
+  void dispose() {
+    _usernameController.dispose();
+    _fullNameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
 
   void _loadUserProfile() async {
     User? user = FirebaseAuth.instance.currentUser;
@@ -29,14 +37,10 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
     }
 
     try {
-      DocumentReference userRef =
-          FirebaseFirestore.instance.collection('users').doc(user.uid);
-
-      DocumentSnapshot userData = await userRef.get();
-
+      DocumentSnapshot userData = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
       if (!userData.exists) {
         print('Creating new user profile');
-        await userRef.set({
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
           'username': '',
           'fullName': '',
           'email': user.email ?? '',
@@ -49,18 +53,18 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
       final data = userData.data() as Map<String, dynamic>;
 
       setState(() {
-        _usernameController.text = data['username']?.toString()?.trim() ?? '';
-        _fullNameController.text = data['fullName']?.toString()?.trim() ?? '';
-        _emailController.text = data['email']?.toString()?.trim() ?? '';
-        _phoneController.text = data['phone']?.toString()?.trim() ?? '';
+        _usernameController.text = data['username']?.toString().trim() ?? '';
+        _fullNameController.text = data['fullName']?.toString().trim() ?? '';
+        _emailController.text = data['email']?.toString().trim() ?? '';
+        _phoneController.text = data['phone']?.toString().trim() ?? '';
+
+      
+        if (data['profileImage'] != null && data['profileImage'].toString().isNotEmpty) {
+          _imageFile = File(data['profileImage']);
+        }
       });
-    } on FirebaseException catch (e) {
-      print('Firestore error: ${e.code} - ${e.message}');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading profile: ${e.code}')),
-      );
     } catch (e) {
-      print('General error: $e');
+      print('Error loading profile: $e');
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Error loading profile')),
       );
@@ -80,11 +84,16 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
     try {
       User? user = FirebaseAuth.instance.currentUser;
       if (user == null) return null;
+
       String filePath = 'profile_images/${user.uid}.jpg';
-      UploadTask uploadTask =
-          FirebaseStorage.instance.ref(filePath).putFile(imageFile);
-      TaskSnapshot snapshot = await uploadTask;
-      return await snapshot.ref.getDownloadURL();
+      UploadTask uploadTask = FirebaseStorage.instance.ref(filePath).putFile(imageFile);
+
+      TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
+      if (snapshot.state == TaskState.success) {
+        return await snapshot.ref.getDownloadURL();
+      } else {
+        throw Exception("Upload failed");
+      }
     } catch (e) {
       print("Image upload failed: $e");
       return null;
