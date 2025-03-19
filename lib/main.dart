@@ -1,6 +1,6 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
-import 'package:news_app/features/presentation/blocs/news_sources/news_source_bloc.dart';
+
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -37,18 +37,17 @@ class MyApp extends StatelessWidget {
         BlocProvider(
             create: (context) =>
                 AuthVerificationBloc(authRepository: AuthRepository())),
+        BlocProvider(create: (context) => ChooseTopicsBloc()),
         BlocProvider(
-            create: (context) => ChooseTopicsBloc()),
-            BlocProvider(
-      create: (context) => NewsSourceBloc()..add(LoadNewsSources())),
-      BlocProvider(
-        create: (context) => ProfileBloc()),
+            create: (context) => NewsSourceBloc()..add(LoadNewsSources())),
+        BlocProvider(create: (context) => ProfileBloc()),
+        BlocProvider(create: (context) => SearchBloc(SearchRepository())),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: SignupScreen(),
+        home: SearchByNewsPage(),
       ),
     );
   }

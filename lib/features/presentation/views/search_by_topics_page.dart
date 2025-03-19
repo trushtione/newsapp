@@ -1,87 +1,32 @@
 import 'package:news_app/export.dart';
-
-class SearchByTopicsPage extends StatefulWidget {
+import 'package:news_app/features/data/repository/search_repo.dart';
+import 'package:news_app/features/presentation/blocs/search/search_event.dart';
+class SearchByTopicsPage extends StatelessWidget {
   const SearchByTopicsPage({super.key});
 
   @override
-  State<SearchByTopicsPage> createState() => _SearchByTopicsPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) =>
+          SearchBloc(SearchRepository())..add(LoadTopics()),
+      child: SearchByTopicsView(),
+    );
+  }
 }
 
-class _SearchByTopicsPageState extends State<SearchByTopicsPage> {
-  final TextEditingController _searchController = TextEditingController();
-  List<Map<String, dynamic>> filteredTopics = [];
-  final List<Map<String, dynamic>> topics = [
-    {
-      "title": "Health",
-      "description": "View the latest health news...",
-      "image": "assets/health.png"
-    },
-    {
-      "title": "Technology",
-      "description": "The latest tech news...",
-      "image": "assets/technology.png"
-    },
-    {
-      "title": "Art",
-      "description": "The Art Newspaper...",
-      "image": "assets/art.png"
-    },
-    {
-      "title": "Politics",
-      "description": "Opinion and analysis...",
-      "image": "assets/politics.png"
-    },
-    {
-      "title": "Sport",
-      "description": "Sports news and live coverage...",
-      "image": "assets/sport.png"
-    },
-    {
-      "title": "Travel",
-      "description": "The latest travel news...",
-      "image": "assets/travel.png"
-    },
-    {
-      "title": "Money",
-      "description": "Breaking financial news...",
-      "image": "assets/money.png"
-    },
-  ];
+class SearchByTopicsView extends StatefulWidget {
+  @override
+  State<SearchByTopicsView> createState() => _SearchByTopicsViewState();
+}
 
-  Map<String, bool> savedStates = {};
+class _SearchByTopicsViewState extends State<SearchByTopicsView> {
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _loadSavedStates();
-    filteredTopics = List.from(topics);
-    _searchController.addListener(() => _filterTopics(_searchController.text));
-  }
-
-  Future<void> _loadSavedStates() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      for (var topic in topics) {
-        savedStates[topic["title"]] = prefs.getBool(topic["title"]) ?? false;
-      }
-    });
-  }
-
-  Future<void> toggleSave(String title) async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      savedStates[title] = !(savedStates[title] ?? false);
-      prefs.setBool(title, savedStates[title]!);
-    });
-  }
-
-  void _filterTopics(String query) {
-    String query = _searchController.text.toLowerCase();
-    setState(() {
-      filteredTopics = topics
-          .where((topic) => topic["title"].toLowerCase().contains(query))
-          .toList();
-    });
+    _searchController.addListener(
+        () => context.read<SearchBloc>().add(SearchTopics(_searchController.text)));
   }
 
   @override
@@ -97,82 +42,71 @@ class _SearchByTopicsPageState extends State<SearchByTopicsPage> {
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
         title: CustomSearchBar(
-            controller: _searchController, onChanged: _filterTopics),
+            controller: _searchController,
+            onChanged: (query) => context.read<SearchBloc>().add(SearchTopics(query))),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => SearchByNewsPage()));
-                  },
-                  child: Text("News",
-                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
+      body: BlocBuilder<SearchBloc, SearchState>(
+        builder: (context, state) {
+          if (state is SearchLoading && state.isLoading) {
+            return Center(child: CircularProgressIndicator());
+          }
+          if (state is SearchTopicsLoaded) { 
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildTab(context, "News", SearchByNewsPage()),
+                    SizedBox(width: 20),
+                    _buildTab(context, "Topics", SearchByTopicsPage()),
+                    SizedBox(width: 20),
+                    _buildTab(context, "Author", SearchByAuthorPage()),
+                  ],
                 ),
-                SizedBox(width: 20),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => SearchByTopicsPage()));
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: state.filteredTopics.length,
+                  itemBuilder: (context, index) {
+                    String title = state.filteredTopics[index]["title"];
+                    return ListTile(
+                      leading: Image.asset(state.filteredTopics[index]["image"],
+                          width: 70, height: 70, fit: BoxFit.cover),
+                      title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+                      subtitle: Text(state.filteredTopics[index]["description"]),
+                      trailing: ElevatedButton(
+                        onPressed: () => context.read<SearchBloc>().add(ToggleSaveTopic(title)),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: (state.savedStates[title] == true)
+                              ? AppColors.primaryColor
+                              : AppColors.backgroundColor,
+                          foregroundColor: (state.savedStates[title] == true)
+                              ? AppColors.backgroundColor
+                              : AppColors.primaryColor,
+                          side: BorderSide(color: AppColors.primaryColor),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                        ),
+                        child: Text(state.savedStates[title] == true ? "Saved" : "Save"),
+                      ),
+                    );
                   },
-                  child: Text("Topics",
-                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                 ),
-                SizedBox(width: 20),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => SearchByAuthorPage()));
-                  },
-                  child: Text("Author",
-                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: filteredTopics.length,
-              itemBuilder: (context, index) {
-                String title = filteredTopics[index]["title"];
-                return ListTile(
-                  leading: Image.asset(filteredTopics[index]["image"],
-                      width: 70, height: 70, fit: BoxFit.cover),
-                  title: Text(title,
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(filteredTopics[index]["description"]),
-                  trailing: ElevatedButton(
-                    onPressed: () => toggleSave(title),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: savedStates[title] == true
-                          ? AppColors.primaryColor
-                          : AppColors.backgroundColor,
-                      foregroundColor: savedStates[title] == true
-                          ? AppColors.backgroundColor
-                          : AppColors.primaryColor,
-                      side: BorderSide(color: AppColors.primaryColor),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6)),
-                    ),
-                    child: Text(savedStates[title] == true ? "Saved" : "Save"),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        }
+        return Center(child: Text("No data available"));
+        },
       ),
+    );
+  }
+
+  Widget _buildTab(BuildContext context, String label, Widget page) {
+    return GestureDetector(
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => page)),
+      child: Text(label, style: TextStyle(fontSize: 16, color: AppColors.textColor)),
     );
   }
 }

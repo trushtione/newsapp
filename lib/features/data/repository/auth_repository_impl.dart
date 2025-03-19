@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:news_app/export.dart';
 import 'package:injectable/injectable.dart';
 
 @singleton
@@ -10,10 +10,6 @@ class AuthRepository {
       : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
   Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
-
-  // Future<void> logout() async {
-  //   await _firebaseAuth.signOut();
-  // }
 
   Future<void> verifyPhoneNumber(
     String phoneNumber, {

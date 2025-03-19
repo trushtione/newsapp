@@ -1,7 +1,4 @@
-import 'package:news_app/features/data/model/news_article_model.dart';
-import 'package:news_app/features/domain/repository/bookmark_repository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
+import 'package:news_app/export.dart';
 
 class BookmarkRepositoryImpl implements BookmarkRepository {
   final String _bookmarkKey = 'bookmarks';

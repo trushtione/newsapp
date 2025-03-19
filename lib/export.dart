@@ -94,3 +94,13 @@ export 'package:cloud_firestore/cloud_firestore.dart';
 export 'package:firebase_storage/firebase_storage.dart';
 export 'package:news_app/features/presentation/blocs/profile/profile_bloc.dart';
 export 'package:news_app/features/presentation/blocs/profile/profile_state.dart';
+export 'package:news_app/features/data/model/news_article_model.dart';
+export 'package:news_app/features/domain/repository/bookmark_repository.dart';
+export 'package:news_app/features/domain/repository/explore_repository.dart';
+
+export 'package:news_app/features/domain/repository/news_repository.dart';
+export 'package:news_app/features/presentation/blocs/search/search_bloc.dart';
+export 'package:news_app/features/presentation/blocs/search/search_state.dart';
+export 'package:news_app/features/data/repository/search_repo.dart';
+export 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
+export 'package:news_app/features/presentation/blocs/news_sources/news_source_bloc.dart';

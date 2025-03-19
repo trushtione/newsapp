@@ -1,7 +1,6 @@
-import 'package:news_app/features/data/model/news_article_model.dart';
 import 'package:news_app/features/domain/repository/notification_repository.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
+import 'package:news_app/export.dart';
 
 class NotificationRepositoryImpl implements NotificationRepository {
   @override

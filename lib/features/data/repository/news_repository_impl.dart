@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
-import 'package:news_app/features/data/model/news_article_model.dart';
-import 'package:news_app/features/domain/repository/news_repository.dart';
+import 'package:news_app/export.dart';
+
 
 class NewsRepositoryImpl implements NewsRepository {
   final String apiKey = 'da2a7aea0ad0402a858f161a02d95372';
