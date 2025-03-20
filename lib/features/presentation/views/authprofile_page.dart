@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
-import 'package:http/http.dart' as http;
+import 'package:news_app/features/presentation/blocs/author/author_event.dart';
+import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
@@ -8,20 +9,11 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   bool isFollowing = false;
-
-  final String newsApiUrl =
-      'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
-  final String recentApiUrl =
-      'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
-
-  Future<List<dynamic>> fetchNews(String apiUrl) async {
-    final response = await http.get(Uri.parse(apiUrl));
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> data = json.decode(response.body);
-      return data['articles'];
-    } else {
-      throw Exception('Failed to load news');
-    }
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthorProfileBloc>().add(FetchAuthorNews());
+    context.read<AuthorProfileBloc>().add(FetchRecentNews());
   }
 
   @override
@@ -89,7 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       backgroundColor:
-                          isFollowing ? AppColors.primaryColor : AppColors.textColor,
+                          isFollowing ? AppColors.primaryColor : AppColors.backgroundColor,
                       side: BorderSide(
                         color: AppColors.primaryColor,
                       ),
@@ -153,8 +145,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     height: 400,
                     child: TabBarView(
                       children: [
-                        _buildNewsTab(newsApiUrl),
-                        _buildNewsTab(recentApiUrl),
+                        _buildNewsTab(FetchAuthorNews()),
+                        _buildNewsTab(FetchRecentNews()),
                       ],
                     ),
                   ),
@@ -183,52 +175,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildNewsTab(String apiUrl) {
-    return FutureBuilder<List<dynamic>>(
-      future: fetchNews(apiUrl),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
-        } else if (snapshot.hasError) {
-          return Center(child: Text('Failed to load news'));
-        } else if (snapshot.hasData) {
-          final articles = snapshot.data!;
+  Widget _buildNewsTab(AuthorProfileEvent event) {
+    return BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+      builder: (context, state) {
+        if (state is AuthorProfileLoading) return Center(child: CircularProgressIndicator());
+        if (state is AuthorProfileError) return Center(child: Text('Failed to load news: ${state.message}'));
+        if (state is AuthorProfileLoaded) {
           return ListView.builder(
-            itemCount: articles.length,
+            itemCount: state.articles.length,
             itemBuilder: (context, index) {
-              final article = articles[index];
-              return ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: article['urlToImage'] != null
-                    ? ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.network(
-                          article['urlToImage'],
-                          width: 60,
-                          height: 60,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : Container(
-                        width: 60,
-                        height: 60,
-                        color: AppColors.lightGrey,
-                        child: Icon(Icons.image, color: AppColors.backgroundColor),
-                      ),
-                title: Text(
-                  article['title'] ?? 'No Title',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                subtitle: Text(article['source']['name'] ?? 'Unknown Source'),
-                trailing: Icon(Icons.more_vert),
-              );
+              final article = state.articles[index];
+              return ListTile(leading: article['urlToImage'] != null
+                  ? Image.network(article['urlToImage'], width: 80, height: 80, fit: BoxFit.cover)
+                  : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+              title: Text(article['title'] ?? 'No Title'),
+            );
+
             },
           );
-        } else {
-          return Center(child: Text('No articles available'));
         }
+        return Center(child: Text('No articles available'));
       },
     );
   }

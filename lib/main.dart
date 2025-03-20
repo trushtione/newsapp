@@ -42,12 +42,13 @@ class MyApp extends StatelessWidget {
             create: (context) => NewsSourceBloc()..add(LoadNewsSources())),
         BlocProvider(create: (context) => ProfileBloc()),
         BlocProvider(create: (context) => SearchBloc(SearchRepository())),
+        BlocProvider(create: (context) => AuthorProfileBloc(AuthorProfileRepository())),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: SearchByNewsPage(),
+        home: ProfileScreen(),
       ),
     );
   }

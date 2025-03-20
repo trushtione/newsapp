@@ -104,3 +104,5 @@ export 'package:news_app/features/presentation/blocs/search/search_state.dart';
 export 'package:news_app/features/data/repository/search_repo.dart';
 export 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
 export 'package:news_app/features/presentation/blocs/news_sources/news_source_bloc.dart';
+export 'package:news_app/features/data/repository/author_repository.dart';
+export 'package:news_app/features/presentation/blocs/author/author_bloc.dart';
