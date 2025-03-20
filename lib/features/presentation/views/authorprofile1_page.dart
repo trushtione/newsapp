@@ -1,4 +1,6 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/blocs/author/author_event.dart';
+import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 
 class AuthorProfilePage extends StatefulWidget {
   @override
@@ -6,27 +8,25 @@ class AuthorProfilePage extends StatefulWidget {
 }
 
 class _AuthorProfilePageState extends State<AuthorProfilePage> {
-  final String newsApiUrl =
-      'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
-  final String recentApiUrl =
-      'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
-
+  bool isFollowing = false;
   @override
   void initState() {
     super.initState();
-    context.read<RemoteArticleBloc>().add(FetchNews(newsApiUrl));
+    context.read<AuthorProfileBloc>().add(FetchAuthorNews());
+    context.read<AuthorProfileBloc>().add(FetchRecentNews());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: AppColors.backgroundColor,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
+        title: Text("Profile"),
         actions: [
           IconButton(
             icon: Image.asset('assets/setting.png',
@@ -41,11 +41,92 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24),
+        padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildProfileHeader(),
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 40,
+                  backgroundImage: AssetImage('assets/author.png'),
+                ),
+                SizedBox(width: 16),
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildStat("2156", "Followers"),
+                      _buildStat("560K", "Following"),
+                      _buildStat("23", "News"),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16),
+            Text(
+              "Wilson Franci",
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+              style: TextStyle(fontSize: 14, color: AppColors.textColor),
+            ),
+            SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: AppColors.primaryColor, 
+                      side: BorderSide(
+                        color: AppColors.primaryColor,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () {},
+                    child: Text(
+                      "Website",
+                      style: TextStyle(
+                        color: AppColors.backgroundColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: AppColors.primaryColor, 
+                      side: BorderSide(
+                        color: AppColors.primaryColor,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const EditprofilePage()));
+                    },
+                    child: Text(
+                      "EditProfile",
+                      style: TextStyle(
+                        color: AppColors.backgroundColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             SizedBox(height: 16),
             DefaultTabController(
               length: 2,
@@ -65,8 +146,8 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                     height: 400,
                     child: TabBarView(
                       children: [
-                        _buildNewsTab(newsApiUrl),
-                        _buildNewsTab(recentApiUrl),
+                        _buildNewsTab(FetchAuthorNews()),
+                        _buildNewsTab(FetchRecentNews()),
                       ],
                     ),
                   ),
@@ -88,75 +169,46 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
     );
   }
 
-  Widget _buildProfileHeader() {
-    return Row(
+  Widget _buildStat(String count, String label) {
+    return Column(
       children: [
-        CircleAvatar(
-            radius: 40, backgroundImage: AssetImage('assets/Profile.png')),
-        SizedBox(width: 16),
-        Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildStat("2156", "Followers"),
-              _buildStat("560K", "Following"),
-              _buildStat("23", "News"),
-            ],
-          ),
+        Text(
+          count,
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+        SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(fontSize: 14, color: AppColors.lightGrey),
         ),
       ],
     );
   }
 
-  Widget _buildStat(String count, String label) {
-    return Column(
-      children: [
-        Text(count,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        SizedBox(height: 4),
-        Text(label, style: TextStyle(fontSize: 14, color: AppColors.subTextColor)),
-      ],
-    );
-  }
-
-  Widget _buildNewsTab(String apiUrl) {
-    return BlocBuilder<RemoteArticleBloc, RemoteArticleState>(
+  Widget _buildNewsTab(AuthorProfileEvent event) {
+    return BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
       builder: (context, state) {
-        if (state is NewsLoading) {
+        if (state is AuthorProfileLoading)
           return Center(child: CircularProgressIndicator());
-        } else if (state is NewsError) {
-          return Center(child: Text(state.message));
-        } else if (state is NewsLoaded) {
-          final articles = state.articles;
+        if (state is AuthorProfileError)
+          return Center(child: Text('Failed to load news: ${state.message}'));
+        if (state is AuthorProfileLoaded) {
           return ListView.builder(
-            itemCount: articles.length,
+            itemCount: state.articles.length,
             itemBuilder: (context, index) {
-              final article = articles[index];
+              final article = state.articles[index];
               return ListTile(
-                contentPadding: EdgeInsets.zero,
                 leading: article['urlToImage'] != null
-                    ? ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.network(article['urlToImage'],
-                            width: 60, height: 60, fit: BoxFit.cover),
-                      )
-                    : Container(
-                        width: 60,
-                        height: 60,
-                        color: AppColors.lightGrey,
-                        child: Icon(Icons.image, color: AppColors.backgroundColor)),
-                title: Text(article['title'] ?? 'No Title',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis),
-                subtitle: Text(article['source']['name'] ?? 'Unknown Source'),
-                trailing: Icon(Icons.more_vert),
+                    ? Image.network(article['urlToImage'],
+                        width: 80, height: 80, fit: BoxFit.cover)
+                    : Icon(Icons.image_not_supported,
+                        size: 50, color: Colors.grey),
+                title: Text(article['title'] ?? 'No Title'),
               );
             },
           );
-        } else {
-          return Center(child: Text('No articles available'));
         }
+        return Center(child: Text('No articles available'));
       },
     );
   }

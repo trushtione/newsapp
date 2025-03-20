@@ -29,7 +29,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
-              print("Selected: $value");
+              if (value == "Settings") {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SettingsPage()),
+                );
+              } else if (value == "Help") {
+                print("Help selected");
+              }
             },
             itemBuilder: (context) => [
               PopupMenuItem(value: "Settings", child: Text("Settings")),
@@ -71,8 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             SizedBox(height: 8),
             Text(
               "is an operational business division of the British Broadcasting Corporation responsible for the gathering and broadcasting of news and current affairs.",
-              style:
-                  TextStyle(fontSize: 14, color: AppColors.textColor),
+              style: TextStyle(fontSize: 14, color: AppColors.textColor),
             ),
             SizedBox(height: 16),
             Row(
@@ -80,8 +86,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor:
-                          isFollowing ? AppColors.primaryColor : AppColors.backgroundColor,
+                      backgroundColor: isFollowing
+                          ? AppColors.primaryColor
+                          : AppColors.backgroundColor,
                       side: BorderSide(
                         color: AppColors.primaryColor,
                       ),
@@ -97,7 +104,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Text(
                       isFollowing ? "Following" : "Follow",
                       style: TextStyle(
-                        color: isFollowing ? AppColors.backgroundColor : AppColors.primaryColor,
+                        color: isFollowing
+                            ? AppColors.backgroundColor
+                            : AppColors.primaryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -178,19 +187,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildNewsTab(AuthorProfileEvent event) {
     return BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
       builder: (context, state) {
-        if (state is AuthorProfileLoading) return Center(child: CircularProgressIndicator());
-        if (state is AuthorProfileError) return Center(child: Text('Failed to load news: ${state.message}'));
+        if (state is AuthorProfileLoading)
+          return Center(child: CircularProgressIndicator());
+        if (state is AuthorProfileError)
+          return Center(child: Text('Failed to load news: ${state.message}'));
         if (state is AuthorProfileLoaded) {
           return ListView.builder(
             itemCount: state.articles.length,
             itemBuilder: (context, index) {
               final article = state.articles[index];
-              return ListTile(leading: article['urlToImage'] != null
-                  ? Image.network(article['urlToImage'], width: 80, height: 80, fit: BoxFit.cover)
-                  : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
-              title: Text(article['title'] ?? 'No Title'),
-            );
-
+              return ListTile(
+                leading: article['urlToImage'] != null
+                    ? Image.network(article['urlToImage'],
+                        width: 80, height: 80, fit: BoxFit.cover)
+                    : Icon(Icons.image_not_supported,
+                        size: 50, color: Colors.grey),
+                title: Text(article['title'] ?? 'No Title'),
+              );
             },
           );
         }
