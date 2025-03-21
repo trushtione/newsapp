@@ -19,41 +19,6 @@ class _CommentsPageState extends State<CommentsPage> {
     context.read<CommentsBloc>().add(LoadComments());
   }
 
-  // final List<Map<String, dynamic>> comments = [
-  //   {
-  //     'name': 'Wilson Franci',
-  //     'comment':
-  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-  //     'likes': 125,
-  //     'replies': 2,
-  //     'image': 'assets/c1.png',
-  //   },
-  //   {
-  //     'name': 'Marley Botosh',
-  //     'comment':
-  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-  //     'likes': 12,
-  //     'replies': 2,
-  //     'image': 'assets/c2.png',
-  //   },
-  //   {
-  //     'name': 'Alfonso Septimus',
-  //     'comment':
-  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-  //     'likes': 14000,
-  //     'replies': 58,
-  //     'image': 'assets/c3.png',
-  //   },
-  //   {
-  //     'name': 'Omar Herwitz',
-  //     'comment':
-  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-  //     'likes': 16,
-  //     'replies': 0,
-  //     'image': 'assets/c4.png',
-  //   },
-  // ];
-
   void _activateReplyBox(String name) {
     setState(() {
       _isReplying = true;
@@ -79,6 +44,9 @@ class _CommentsPageState extends State<CommentsPage> {
           Expanded(
             child: BlocBuilder<CommentsBloc, CommentsState>(
               builder: (context, state) {
+                if (state is CommentsLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
                 if (state is CommentsLoaded) {
                   return ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -92,7 +60,10 @@ class _CommentsPageState extends State<CommentsPage> {
                     },
                   );
                 }
-                return const Center(child: CircularProgressIndicator());
+                if (state is CommentsError) {
+                  return Center(child: Text(state.error));
+                }
+                return const Center(child: Text("No comments yet."));
               },
             ),
           ),
@@ -115,13 +86,14 @@ class _CommentsPageState extends State<CommentsPage> {
                     ),
                   ),
                 ),
-               const SizedBox(width: 8),
+                const SizedBox(width: 8),
                 IconButton(
                   icon: Image.asset('assets/send_icon.png'),
                   onPressed: () {
                     if (_commentController.text.isNotEmpty) {
                       context.read<CommentsBloc>().add(
-                            AddComment(_commentController.text, replyingTo: _isReplying ? _replyingTo : null),
+                            AddComment(_commentController.text,
+                                replyingTo: _isReplying ? _replyingTo : null),
                           );
                     }
                     setState(() {
@@ -158,7 +130,7 @@ class CommentTile extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 20,
-                backgroundImage: AssetImage(comment['image']),
+                backgroundImage: AssetImage(comment['image'] ?? 'assets/default.jpg'),
               ),
               const SizedBox(width: 12),
               Text(
@@ -178,25 +150,26 @@ class CommentTile extends StatelessWidget {
             padding: const EdgeInsets.only(left: 40.0),
             child: Row(
               children: [
-                const Icon(Icons.favorite, size: 16, color: AppColors.pinkColor),
+                const Icon(Icons.favorite,
+                    size: 16, color: AppColors.pinkColor),
                 const SizedBox(width: 4),
                 Text("${comment['likes']}",
                     style: TextStyle(color: AppColors.lightGrey)),
                 const SizedBox(width: 16),
                 TextButton(
                   onPressed: onReplyTap,
-                  child:
-                      const Text("Reply", style: TextStyle(color: AppColors.primaryColor)),
+                  child: const Text("Reply",
+                      style: TextStyle(color: AppColors.primaryColor)),
                 ),
               ],
             ),
           ),
-          if (comment['replies'] > 0)
+          if (comment['replyingTo'] != null && comment['replyingTo'].isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(left: 40.0, top: 4.0),
               child: Text(
-                "See more (${comment['replies']})",
-                style: const TextStyle(color: AppColors.primaryColor),
+                "Replying to ${comment['replyingTo']}",
+                style: const TextStyle(color: Colors.blueGrey),
               ),
             ),
           const Divider(),

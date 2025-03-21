@@ -7,6 +7,8 @@ abstract class CommentsState extends Equatable {
 
 class CommentsInitial extends CommentsState {}
 
+class CommentsLoading extends CommentsState {}
+
 class CommentsLoaded extends CommentsState {
   final List<Map<String, dynamic>> comments;
 
@@ -14,4 +16,13 @@ class CommentsLoaded extends CommentsState {
 
   @override
   List<Object?> get props => [comments];
+}
+
+class CommentsError extends CommentsState {
+  final String error;
+
+  CommentsError(this.error);
+
+  @override
+  List<Object?> get props => [error];
 }
