@@ -1,4 +1,7 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
+import 'package:news_app/features/presentation/blocs/comment/comments_event.dart';
+import 'package:news_app/features/presentation/blocs/comment/comments_state.dart';
 
 class CommentsPage extends StatefulWidget {
   @override
@@ -10,40 +13,46 @@ class _CommentsPageState extends State<CommentsPage> {
   bool _isReplying = false;
   String _replyingTo = "";
 
-  final List<Map<String, dynamic>> comments = [
-    {
-      'name': 'Wilson Franci',
-      'comment':
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-      'likes': 125,
-      'replies': 2,
-      'image': 'assets/c1.png',
-    },
-    {
-      'name': 'Marley Botosh',
-      'comment':
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-      'likes': 12,
-      'replies': 2,
-      'image': 'assets/c2.png',
-    },
-    {
-      'name': 'Alfonso Septimus',
-      'comment':
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-      'likes': 14000,
-      'replies': 58,
-      'image': 'assets/c3.png',
-    },
-    {
-      'name': 'Omar Herwitz',
-      'comment':
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-      'likes': 16,
-      'replies': 0,
-      'image': 'assets/c4.png',
-    },
-  ];
+  @override
+  void initState() {
+    super.initState();
+    context.read<CommentsBloc>().add(LoadComments());
+  }
+
+  // final List<Map<String, dynamic>> comments = [
+  //   {
+  //     'name': 'Wilson Franci',
+  //     'comment':
+  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+  //     'likes': 125,
+  //     'replies': 2,
+  //     'image': 'assets/c1.png',
+  //   },
+  //   {
+  //     'name': 'Marley Botosh',
+  //     'comment':
+  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+  //     'likes': 12,
+  //     'replies': 2,
+  //     'image': 'assets/c2.png',
+  //   },
+  //   {
+  //     'name': 'Alfonso Septimus',
+  //     'comment':
+  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+  //     'likes': 14000,
+  //     'replies': 58,
+  //     'image': 'assets/c3.png',
+  //   },
+  //   {
+  //     'name': 'Omar Herwitz',
+  //     'comment':
+  //         'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+  //     'likes': 16,
+  //     'replies': 0,
+  //     'image': 'assets/c4.png',
+  //   },
+  // ];
 
   void _activateReplyBox(String name) {
     setState(() {
@@ -68,15 +77,22 @@ class _CommentsPageState extends State<CommentsPage> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              itemCount: comments.length,
-              itemBuilder: (context, index) {
-                final comment = comments[index];
-                return CommentTile(
-                  comment: comment,
-                  onReplyTap: () => _activateReplyBox(comment['name']),
-                );
+            child: BlocBuilder<CommentsBloc, CommentsState>(
+              builder: (context, state) {
+                if (state is CommentsLoaded) {
+                  return ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    itemCount: state.comments.length,
+                    itemBuilder: (context, index) {
+                      final comment = state.comments[index];
+                      return CommentTile(
+                        comment: comment,
+                        onReplyTap: () => _activateReplyBox(comment['name']),
+                      );
+                    },
+                  );
+                }
+                return const Center(child: CircularProgressIndicator());
               },
             ),
           ),
@@ -99,10 +115,15 @@ class _CommentsPageState extends State<CommentsPage> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+               const SizedBox(width: 8),
                 IconButton(
                   icon: Image.asset('assets/send_icon.png'),
                   onPressed: () {
+                    if (_commentController.text.isNotEmpty) {
+                      context.read<CommentsBloc>().add(
+                            AddComment(_commentController.text, replyingTo: _isReplying ? _replyingTo : null),
+                          );
+                    }
                     setState(() {
                       _isReplying = false;
                       _replyingTo = "";
