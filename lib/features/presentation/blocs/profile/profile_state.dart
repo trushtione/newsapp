@@ -7,6 +7,8 @@ class ProfileState extends Equatable {
   final String fullName;
   final String email;
   final String phone;
+  final String bio;
+  final String website;
   final bool isSubmitting;
   final String? errorMessage;
 
@@ -16,6 +18,8 @@ class ProfileState extends Equatable {
     this.fullName = '',
     this.email = '',
     this.phone = '',
+    this.bio = '',
+    this.website = '',
     this.isSubmitting = false,
     this.errorMessage,
   });
@@ -26,6 +30,8 @@ class ProfileState extends Equatable {
     String? fullName,
     String? email,
     String? phone,
+    String? bio,
+    String? website,
     bool? isSubmitting,
     String? errorMessage,
   }) {
@@ -35,13 +41,15 @@ class ProfileState extends Equatable {
       fullName: fullName ?? this.fullName,
       email: email ?? this.email,
       phone: phone ?? this.phone,
+      bio: bio ?? this.bio,
+      website: website ?? this.website,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 
   @override
-  List<Object?> get props => [profileImage, username, fullName, email, phone, isSubmitting, errorMessage];
+  List<Object?> get props => [profileImage, username, fullName, email, phone,bio,website, isSubmitting, errorMessage];
 }
 
 class ProfileSubmitting extends ProfileState {

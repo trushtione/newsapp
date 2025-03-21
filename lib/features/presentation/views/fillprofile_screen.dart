@@ -13,6 +13,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _bioController = TextEditingController();
+  final TextEditingController _websiteController = TextEditingController();
   File? _imageFile;
 
   @override
@@ -26,6 +28,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
     _fullNameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _bioController.dispose();
+    _websiteController.dispose();
     super.dispose();
   }
 
@@ -46,6 +50,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           'email': user.email ?? '',
           'phone': '',
           'profileImage': '',
+          'bio': '',
+          'website': '',
         });
         return;
       }
@@ -57,6 +63,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         _fullNameController.text = data['fullName']?.toString().trim() ?? '';
         _emailController.text = data['email']?.toString().trim() ?? '';
         _phoneController.text = data['phone']?.toString().trim() ?? '';
+        _bioController.text = data['bio']?.toString().trim() ?? '';
+        _websiteController.text = data['website']?.toString().trim() ?? '';
 
       
         if (data['profileImage'] != null && data['profileImage'].toString().isNotEmpty) {
@@ -115,6 +123,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           'email': _emailController.text,
           'phone': _phoneController.text,
           'profileImage': imageUrl ?? '',
+          'bio': _bioController.text,
+          'website': _websiteController.text,
         }, SetOptions(merge: true));
 
         Navigator.push(
@@ -220,6 +230,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
               _buildTextField("Full Name", _fullNameController, validator: _validateFullName),
               _buildTextField("Email Address", _emailController, validator: _validateEmail),
               _buildTextField("Phone Number", _phoneController, validator: _validatePhoneNumber),
+              _buildTextField("Bio", _bioController,validator: _validateBio),
+              _buildTextField("Website", _websiteController, validator: _validateWebsite),
             ],
           ),
         ),
@@ -279,6 +291,14 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   String? _validatePhoneNumber(String? value) {
     if (value == null || value.trim().isEmpty) return "Phone Number cannot be empty";
     if (!RegExp(r"^\d{10}$").hasMatch(value)) return "Enter a valid 10-digit phone number";
+    return null;
+  }
+  String? _validateBio(String? value) {
+    if (value == null || value.trim().isEmpty) return "Bio cannot be empty";
+    return null;
+  }
+  String? _validateWebsite(String? value) {
+    if (value == null || value.trim().isEmpty) return "Website cannot be empty";
     return null;
   }
 }

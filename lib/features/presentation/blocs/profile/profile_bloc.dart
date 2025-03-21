@@ -20,7 +20,14 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       yield state.copyWith(email: event.email);
     } else if (event is PhoneChanged) {
       yield state.copyWith(phone: event.phone);
-    } else if (event is SubmitProfile) {
+    } 
+    else if (event is BioChanged) {
+      yield state.copyWith(bio: event.bio);
+    }
+    else if (event is WebsiteChanged) {
+      yield state.copyWith(website: event.website);
+    }
+    else if (event is SubmitProfile) {
       yield ProfileSubmitting();
       try {
         await FirebaseFirestore.instance
@@ -31,6 +38,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           'fullName': state.fullName,
           'email': state.email,
           'phone': state.phone,
+          'bio': state.bio,
+          'website': state.website,
         });
         yield ProfileSubmitSuccess();
       } catch (e) {

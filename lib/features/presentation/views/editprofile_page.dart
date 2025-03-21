@@ -9,16 +9,19 @@ class EditprofilePage extends StatefulWidget {
 
 class _EditProfilePageState extends State<EditprofilePage> {
   final _formKey = GlobalKey<FormState>();
-  File? _profileImage;
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _bioController = TextEditingController();
   final TextEditingController _websiteController = TextEditingController();
+  File? _imageFile;
 
-  final ImagePicker _picker = ImagePicker();
-  final String emailPattern = r'^[^@]+@[^@]+\.[^@]+$';
+  @override
+  void initState() {
+    super.initState();
+    _loadUserProfile();
+  }
 
   @override
   void dispose() {
@@ -30,301 +33,289 @@ class _EditProfilePageState extends State<EditprofilePage> {
     _websiteController.dispose();
     super.dispose();
   }
+
+  void _loadUserProfile() async {
+    User? user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      print('User not authenticated');
+      return;
+    }
+
+    try {
+      DocumentSnapshot userData = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
+      if (!userData.exists) {
+        print('Creating new user profile');
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          'username': '',
+          'fullName': '',
+          'email': user.email ?? '',
+          'phone': '',
+          'profileImage': '',
+          'bio': '',
+          'website': '',
+        });
+        return;
+      }
+
+      final data = userData.data() as Map<String, dynamic>;
+
+      setState(() {
+        _usernameController.text = data['username']?.toString().trim() ?? '';
+        _fullNameController.text = data['fullName']?.toString().trim() ?? '';
+        _emailController.text = data['email']?.toString().trim() ?? '';
+        _phoneController.text = data['phone']?.toString().trim() ?? '';
+        _bioController.text = data['bio']?.toString().trim() ?? '';
+        _websiteController.text = data['website']?.toString().trim() ?? '';
+
+        if (data['profileImage'] != null &&
+            data['profileImage'].toString().isNotEmpty) {
+          _imageFile = File(data['profileImage']);
+        }
+      });
+    } catch (e) {
+      print('Error loading profile: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Error loading profile')),
+      );
+    }
+  }
+
   Future<void> _pickImage(ImageSource source) async {
-    final pickedFile = await _picker.pickImage(source: source);
+    final pickedFile = await ImagePicker().pickImage(source: source);
     if (pickedFile != null) {
       setState(() {
-        _profileImage = File(pickedFile.path);
+        _imageFile = File(pickedFile.path);
       });
     }
   }
 
-  void _saveProfile() {
+  Future<String?> _uploadImage(File imageFile) async {
+    try {
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user == null) return null;
+
+      String filePath = 'profile_images/${user.uid}.jpg';
+      UploadTask uploadTask =
+          FirebaseStorage.instance.ref(filePath).putFile(imageFile);
+
+      TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
+      if (snapshot.state == TaskState.success) {
+        return await snapshot.ref.getDownloadURL();
+      } else {
+        throw Exception("Upload failed");
+      }
+    } catch (e) {
+      print("Image upload failed: $e");
+      return null;
+    }
+  }
+
+  void _submitProfile() async {
     if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile saved successfully')),
-      );
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => AuthorProfilePage()),
-      );
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        String? imageUrl;
+        if (_imageFile != null) {
+          imageUrl = await _uploadImage(_imageFile!);
+        }
+
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          'username': _usernameController.text,
+          'fullName': _fullNameController.text,
+          'email': user.email ?? '',
+          'phone': _phoneController.text,
+          'profileImage': imageUrl ?? '',
+          'bio': _bioController.text,
+          'website': _websiteController.text,
+        }, SetOptions(merge: true));
+
+        Navigator.push(context,
+            MaterialPageRoute(builder: (context) => AuthorProfilePage()));
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:AppColors.backgroundColor,
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
+        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: AppColors.textColor),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
+          onPressed: () => Navigator.pop(context),
         ),
-        centerTitle: true,
-        title: const Text(
-          'Edit Profile',
-          style: TextStyle(color: AppColors.textColor),
-        ),
+        title: const Text('EditprofilePage',
+            style: TextStyle(
+              color: AppColors.textColor,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            )),
         actions: [
           IconButton(
             icon: const Icon(Icons.check, color: AppColors.textColor),
-            onPressed: _saveProfile,
+            onPressed: _submitProfile,
           ),
         ],
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Stack(
-                    children: [
-                      CircleAvatar(
-                        radius: 50,
-                        backgroundImage: _profileImage == null
-                            ? AssetImage('assets/Profile.png')
-                            : FileImage(_profileImage!) as ImageProvider,
-                        backgroundColor: AppColors.lightGrey,
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: GestureDetector(
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              builder: (context) => BottomSheet(
-                                onClosing: () {},
-                                builder: (context) {
-                                  return Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        ListTile(
-                                          leading: const Icon(Icons.camera_alt),
-                                          title: const Text('Take a Photo'),
-                                          onTap: () {
-                                            _pickImage(ImageSource.camera);
-                                            Navigator.pop(context);
-                                          },
-                                        ),
-                                        ListTile(
-                                          leading:
-                                              const Icon(Icons.photo_album),
-                                          title:
-                                              const Text('Choose from Gallery'),
-                                          onTap: () {
-                                            _pickImage(ImageSource.gallery);
-                                            Navigator.pop(context);
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                            );
-                          },
-                          child: Container(
-                            height: 30,
-                            width: 30,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryColor,
-                              shape: BoxShape.circle,
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Stack(
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: _imageFile != null
+                          ? FileImage(_imageFile!)
+                          : AssetImage('assets/Profile.png') as ImageProvider,
+                      backgroundColor: AppColors.lightGrey,
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (context) => BottomSheet(
+                              onClosing: () {},
+                              builder: (context) {
+                                return Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      ListTile(
+                                        leading: const Icon(Icons.camera_alt),
+                                        title: const Text('Take a Photo'),
+                                        onTap: () {
+                                          _pickImage(ImageSource.camera);
+                                          Navigator.pop(context);
+                                        },
+                                      ),
+                                      ListTile(
+                                        leading: const Icon(Icons.photo_album),
+                                        title:
+                                            const Text('Choose from Gallery'),
+                                        onTap: () {
+                                          _pickImage(ImageSource.gallery);
+                                          Navigator.pop(context);
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
                             ),
-                            child: const Icon(
-                              Icons.camera_alt,
-                              color: AppColors.backgroundColor,
-                              size: 18,
-                            ),
+                          );
+                        },
+                        child: Container(
+                          height: 30,
+                          width: 30,
+                          decoration: const BoxDecoration(
+                            color: AppColors.primaryColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.camera_alt,
+                            color: AppColors.backgroundColor,
+                            size: 18,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Row(
-                  children: [
-                    const Text(
-                      "Username",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textColor,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
                     ),
                   ],
                 ),
-                CustomTextField(
-                    controller: _usernameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "Username cannot be empty";
-                      } else if (!RegExp(emailPattern).hasMatch(value)) {
-                        return "Invalid email address";
-                      }
-                      return null;
-                    }),
-                Row(
-                  children: [
-                    const Text(
-                      "Full Name",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.black,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
-                    ),
-                  ],
-                ),
-                CustomTextField(
-                  controller: _fullNameController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Full Name cannot be empty';
-                    }
-                    return null;
-                  },
-                ),
-                Row(
-                  children: [
-                    const Text(
-                      "Email Address",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textColor,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
-                    ),
-                  ],
-                ),
-                CustomTextField(
-                  controller: _emailController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Email Address cannot be empty';
-                    }
-                    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                      return 'Please enter a valid email address';
-                    }
-                    return null;
-                  },
-                ),
-                Row(
-                  children: [
-                    const Text(
-                      "Phone Number",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.black,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
-                    ),
-                  ],
-                ),
-                CustomTextField(
-                  controller: _phoneController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Phone Number cannot be empty';
-                    }
-                    if (!RegExp(r'^\d{10}$').hasMatch(value)) {
-                      return 'Phone Number must be exactly 10 digits';
-                    }
-                    return null;
-                  },
-                ),
-                Row(
-                  children: [
-                    const Text(
-                      "Bio",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textColor,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
-                    ),
-                  ],
-                ),
-                CustomTextField(
-                  controller: _bioController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Bio cannot be empty';
-                    }
-                    return null;
-                  },
-                ),
-                Row(
-                  children: [
-                    const Text(
-                      "Website",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textColor,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.errorColor,
-                      ),
-                    ),
-                  ],
-                ),
-                CustomTextField(
-                  controller: _websiteController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Website cannot be empty';
-                    }
-                    return null;
-                  },
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 20),
+              _buildTextField("Username", _usernameController,
+                  validator: _validateUsername),
+              _buildTextField("Full Name", _fullNameController,
+                  validator: _validateFullName),
+              _buildTextField("Email Address", _emailController,
+                  validator: _validateEmail),
+              _buildTextField("Phone Number", _phoneController,
+                  validator: _validatePhoneNumber),
+              _buildTextField("Bio", _bioController, validator: _validateBio),
+              _buildTextField("Website", _websiteController,
+                  validator: _validateWebsite),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildTextField(String label, TextEditingController controller,
+      {bool isRequired = true, String? Function(String?)? validator}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(label,
+                style: TextStyle(fontSize: 16, color: AppColors.textColor)),
+            if (isRequired) ...[
+              const SizedBox(width: 4),
+              Text('*', style: TextStyle(color: Colors.red, fontSize: 16)),
+            ]
+          ],
+        ),
+        CustomTextField(
+          controller: controller,
+          validator: validator,
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+
+  String? _validateUsername(String? value) {
+    if (value == null || value.trim().isEmpty)
+      return "Username cannot be empty";
+    if (value.length < 3) return "Username must be at least 3 characters";
+    return null;
+  }
+
+  String? _validateFullName(String? value) {
+    if (value == null || value.trim().isEmpty)
+      return "Full Name cannot be empty";
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
+      return "Only letters and spaces allowed";
+    return null;
+  }
+
+  String? _validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) return "Email cannot be empty";
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+        .hasMatch(value)) return "Enter a valid email";
+    return null;
+  }
+
+  String? _validatePhoneNumber(String? value) {
+    if (value == null || value.trim().isEmpty)
+      return "Phone Number cannot be empty";
+    if (!RegExp(r"^\d{10}$").hasMatch(value))
+      return "Enter a valid 10-digit phone number";
+    return null;
+  }
+
+  String? _validateBio(String? value) {
+    if (value == null || value.trim().isEmpty) return "Bio cannot be empty";
+    return null;
+  }
+
+  String? _validateWebsite(String? value) {
+    if (value == null || value.trim().isEmpty) return "Website cannot be empty";
+    return null;
   }
 }

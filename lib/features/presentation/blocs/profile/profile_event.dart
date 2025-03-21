@@ -50,6 +50,23 @@ class PhoneChanged extends ProfileEvent {
   @override
   List<Object?> get props => [phone];
 }
+class BioChanged extends ProfileEvent {
+  final String bio;
+
+  BioChanged(this.bio);
+
+  @override
+  List<Object?> get props => [bio];
+}
+class WebsiteChanged extends ProfileEvent {
+  final String website;
+
+  WebsiteChanged(this.website);
+
+  @override
+  List<Object?> get props => [website];
+}
+
 
 class SubmitProfile extends ProfileEvent {}
 class LoadProfile extends ProfileEvent {}
