@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
+import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/details/details_bloc.dart';
 
 void main() async {
@@ -47,12 +48,13 @@ class MyApp extends StatelessWidget {
             create: (context) => AuthorProfileBloc(AuthorProfileRepository())),
         BlocProvider(create: (context) => CommentsBloc()),
         BlocProvider(create: (context) => DetailsBloc()),
+        BlocProvider(create: (context) => CreateNewsBloc()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: NewsScreen(),
+        home: CreateNewsPage(),
       ),
     );
   }
