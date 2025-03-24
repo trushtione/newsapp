@@ -1,6 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
-import 'package:news_app/features/data/model/news_article_model.dart';
 import 'package:news_app/features/domain/repository/news_repository.dart';
 import 'news_event.dart';
 import 'news_state.dart';

@@ -47,5 +47,26 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+<key>CFBundleURLTypes</key>
+<array>
+    <dict>
+        <key>CFBundleTypeRole</key>
+        <string>Editor</string>
+        <key>CFBundleURLSchemes</key>
+        <array>
+            <string>com.googleusercontent.apps.603167576956-arbkb0n4ed875pjiaap24h265uc04gds</string>
+        </array>
+    </dict>
+</array>
+
+<key>LSApplicationQueriesSchemes</key>
+<array>
+    <string>google</string>
+    <string>googlechrome</string>
+</array>
+
+<key>GIDClientID</key>
+<string>603167576956-arbkb0n4ed875pjiaap24h265uc04gds.apps.googleusercontent.com</string>
+
 </dict>
 </plist>

@@ -29,3 +29,6 @@ class SignupButtonPressed extends AuthEvent {
   @override
   List<Object> get props => [email, password];
 }
+class GoogleSignInRequested extends AuthEvent {}
+
+

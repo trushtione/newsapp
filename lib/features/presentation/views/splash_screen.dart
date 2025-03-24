@@ -23,8 +23,10 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: Center(
-        child: Image.asset('assets/frame.png'),
+      body: SafeArea( 
+        child: Center(
+          child: Image.asset('assets/frame.png'),
+        ),
       ),
     );
   }

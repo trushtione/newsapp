@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: AppColors.backgroundColor,
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is AuthSuccess) {
+          if (state is AuthSuccess || state is AuthGoogleSuccess) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => Homepage()),
@@ -244,7 +244,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context
+                                .read<AuthBloc>()
+                                .add(GoogleSignInRequested());
+                          },
                           style: ElevatedButton.styleFrom(
                             fixedSize: Size(172, 48),
                             backgroundColor: AppColors.lightGrey,

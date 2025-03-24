@@ -46,17 +46,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            flex: 3,
-            child: Image.asset(
-              imagePaths[currentIndex],
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
+      body: SafeArea( 
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              flex: 3,
+              child: Image.asset(
+                imagePaths[currentIndex],
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              ),
             ),
-          ),
           Expanded(
             flex: 2,
             child: Container(
@@ -162,6 +164,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 }

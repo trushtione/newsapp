@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/features/data/model/select_country_model.dart';
 import 'package:news_app/features/presentation/blocs/country/country_event.dart';
 import 'package:news_app/features/presentation/blocs/country/country_state.dart';
-import 'package:news_app/features/presentation/views/select_country_screen.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 

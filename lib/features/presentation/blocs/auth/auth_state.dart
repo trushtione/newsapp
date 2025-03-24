@@ -12,6 +12,14 @@ class AuthSuccess extends AuthState {}
 class AuthFailure extends AuthState {
   final String error;
   AuthFailure(this.error);
+  
   @override
   List<Object> get props => [error];
+}
+class AuthGoogleSuccess extends AuthState {
+  final User user;
+  AuthGoogleSuccess(this.user);
+  
+  @override
+  List<Object> get props => [user];
 }
