@@ -53,6 +53,7 @@ class _HomePageState extends State<Homepage> {
       appBar: _selectedIndex != 0
           ? null
           : AppBar(
+            leading:null,
               backgroundColor: AppColors.backgroundColor,
               elevation: 0,
               title: Row(

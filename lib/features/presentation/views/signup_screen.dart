@@ -243,7 +243,11 @@ class _SignUpScreenState extends State<SignupScreen> {
                               ),
                             ),
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                            context
+                                .read<AuthBloc>()
+                                .add(GoogleSignInRequested());
+                          },
                               style: ElevatedButton.styleFrom(
                                 fixedSize: Size(172, 48),
                                 backgroundColor: AppColors.lightGrey,
