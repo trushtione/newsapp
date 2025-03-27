@@ -89,12 +89,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
         body: BlocListener<AuthVerificationBloc, AuthVerificationState>(
           listener: (context, state) {
             if (state is AuthVerificationSuccess) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => LoginScreen(),
-                ),
-              );
+              Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
             } else if (state is AuthVerificationFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.error)),

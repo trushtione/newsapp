@@ -35,12 +35,7 @@ class _SettingsPageState extends State<SettingsPage> {
               title: const Text('Notification'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => NotificationPage(),
-                  ),
-                );
+                Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
               },
             ),
             ListTile(

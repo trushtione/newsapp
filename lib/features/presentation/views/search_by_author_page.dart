@@ -40,8 +40,7 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) => SearchByNewsPage()));
+                    Navigator.pushReplacementNamed(context, RoutesName.searchByNewsPage);
                   },
                   child: Text("News",
                       style: TextStyle(fontSize: 16, color: AppColors.textColor)),
@@ -49,8 +48,7 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
                 SizedBox(width: 20),
                 GestureDetector(
                   onTap: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) => SearchByTopicsPage()));
+                    Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
                   },
                   child: Text("Topics",
                       style: TextStyle(fontSize: 16, color: AppColors.textColor)),

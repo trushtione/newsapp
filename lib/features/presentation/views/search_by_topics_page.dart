@@ -1,5 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/data/repository/search_repo.dart';
 import 'package:news_app/features/presentation/blocs/search/search_event.dart';
 class SearchByTopicsPage extends StatelessWidget {
   const SearchByTopicsPage({super.key});

@@ -1,5 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/news_sources/news_source_bloc.dart';
 
 class NewsSourceScreen extends StatefulWidget {
   @override
@@ -147,12 +146,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
             child: CustomButton(
                 text: "Next",
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => FillProfileScreen(),
-                    ),
-                  );
+                  Navigator.pushReplacementNamed(context, RoutesName.fillProfileScreen);
                 }),
           )
         ],

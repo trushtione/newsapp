@@ -127,8 +127,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           'website': _websiteController.text,
         }, SetOptions(merge: true));
 
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Homepage()));
+       Navigator.pushReplacementNamed(context, RoutesName.homepage);
       }
     }
   }

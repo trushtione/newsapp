@@ -91,14 +91,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 BlocConsumer<AuthVerificationBloc, AuthVerificationState>(
                   listener: (context, state) {
                     if (state is AuthVerificationCodeSent) {
-                      Navigator.push(
+                      Navigator.pushNamed(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => VerificationScreen(
-                            verificationId: state.verificationId,
-                            phoneNumber: _controller.text.toString(),
-                          ),
-                        ),
+                        RoutesName.verificationScreen,
+                        arguments: {
+                          'verificationId': state.verificationId,
+                          'phoneNumber': _controller.text.toString(),
+                        },
                       );
                     } else if (state is AuthVerificationSuccess) {
                       ScaffoldMessenger.of(context).showSnackBar(

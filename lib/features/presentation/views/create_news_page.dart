@@ -186,12 +186,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 ElevatedButton(
                   onPressed: state.isPublishButtonEnabled
                       ? () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AuthorProfilePage(),
-                            ),
-                          );
+                          Navigator.pushReplacementNamed(context, RoutesName.authorProfilePage);
                         }
                       : null,
                   style: ElevatedButton.styleFrom(

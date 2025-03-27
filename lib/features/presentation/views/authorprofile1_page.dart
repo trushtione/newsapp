@@ -32,10 +32,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             icon: Image.asset('assets/setting.png',
                 width: 25, height: 25, fit: BoxFit.cover),
             onPressed: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const SettingsPage()));
+              Navigator.pushReplacementNamed(context, RoutesName.settingsPage);
             },
           ),
         ],
@@ -111,10 +108,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                       ),
                     ),
                     onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const EditprofilePage()));
+                      Navigator.pushReplacementNamed(context, RoutesName.editprofilePage);
                     },
                     child: Text(
                       "EditProfile",
@@ -159,8 +153,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const CreateNewsPage()));
+          Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);
         },
         backgroundColor: Theme.of(context).primaryColorDark,
         child: Icon(Icons.add, color: AppColors.backgroundColor),

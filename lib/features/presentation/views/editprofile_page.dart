@@ -132,8 +132,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
           'website': _websiteController.text,
         }, SetOptions(merge: true));
 
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => AuthorProfilePage()));
+        Navigator.pushReplacementNamed(context, RoutesName.authorProfilePage);
       }
     }
   }

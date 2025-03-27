@@ -61,17 +61,11 @@ class _SearchByNewsPageState extends State<SearchByNewsPage> {
                         }),
                         SizedBox(width: 20),
                         _buildTab('Topics', () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => SearchByTopicsPage()));
+                          Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
                         }),
                         SizedBox(width: 20),
                         _buildTab('Author', () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => SearchByAuthorPage()));
+                          Navigator.pushReplacementNamed(context, RoutesName.searchByAuthorPage);
                         }),
                       ],
                     ),

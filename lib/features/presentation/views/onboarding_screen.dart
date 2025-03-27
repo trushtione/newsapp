@@ -1,6 +1,8 @@
 import 'package:news_app/export.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
 }
@@ -25,10 +27,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       if (currentIndex < imagePaths.length - 1) {
         currentIndex++;
       } else {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => SignupScreen()),
-        );
+        Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
         print("Get Started clicked");
       }
     });

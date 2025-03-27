@@ -1,3 +1,4 @@
+import 'package:news_app/config/routes/routes.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
@@ -54,7 +55,8 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        home: SplashScreen(),
+        initialRoute: RoutesName.splashScreen, 
+        onGenerateRoute: Routes.generateRoute,
       ),
     );
   }

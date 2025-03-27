@@ -3,6 +3,7 @@ import 'package:news_app/export.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
+  
 
   @override
   _SignUpScreenState createState() => _SignUpScreenState();
@@ -29,15 +30,8 @@ class _SignUpScreenState extends State<SignupScreen> {
         child: BlocListener<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is AuthSuccess) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => BlocProvider(
-                    create: (context) => CountryBloc()..add(FetchCountries()),
-                    child: SelectCountryScreen(),
-                  ),
-                ),
-              );
+              Navigator.pushNamed(context, RoutesName.selectCountryScreen);
+
             } else if (state is AuthFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text("Signup failed: ${state.error}")));
@@ -285,11 +279,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                             const Text("Already have an account? "),
                             GestureDetector(
                               onTap: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            const LoginScreen()));
+                                Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
                               },
                               child: const Text(
                                 "Login",

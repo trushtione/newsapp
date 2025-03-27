@@ -1,9 +1,8 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/country/country_bloc.dart';
-import 'package:news_app/features/presentation/blocs/country/country_event.dart';
-import 'package:news_app/features/presentation/blocs/country/country_state.dart';
 
 class SelectCountryScreen extends StatefulWidget {
+  const SelectCountryScreen({super.key});
+
   @override
   _SelectCountryScreenState createState() => _SelectCountryScreenState();
 }
@@ -83,12 +82,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                 text: 'Next',
                 onPressed: () {
                   print('Selected country: ${searchController.text}');
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => ChooseTopicsScreen(),
-                    ),
-                  );
+                  Navigator.pushReplacementNamed(context, RoutesName.chooseTopicsScreen);
                 }),
           )
         ],

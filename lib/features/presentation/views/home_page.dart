@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
@@ -8,8 +9,6 @@ import 'package:news_app/features/presentation/blocs/news/news_state.dart';
 import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
 import 'package:news_app/features/presentation/views/bookmark_page.dart';
 import 'package:news_app/features/presentation/views/explore_page.dart';
-import 'package:news_app/features/presentation/views/notification_page.dart';
-import 'package:news_app/features/presentation/views/trending_page.dart';
 
 class Homepage extends StatefulWidget {
   @override
@@ -65,12 +64,7 @@ class _HomePageState extends State<Homepage> {
                   Spacer(),
                   IconButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => NotificationPage()
-                        ),
-                      );
+                      Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
                     },
                     icon: Image.asset(
                       'assets/notification_icon.png',
@@ -119,12 +113,7 @@ class _HomePageState extends State<Homepage> {
                               ),
                               TextButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => TrendingNewsPage(),
-                                    ),
-                                  );
+                                  Navigator.pushReplacementNamed(context, RoutesName.trendingNewsPage);
                                 },
                                 child: Text('See All'),
                               ),
@@ -186,12 +175,7 @@ class _HomePageState extends State<Homepage> {
                               ),
                               TextButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => NotificationPage(),
-                                    ),
-                                  );
+                                  Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
                                 },
                                 child: Text('See All'),
                               ),

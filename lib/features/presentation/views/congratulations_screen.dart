@@ -23,12 +23,7 @@ class CongratulationsScreen extends StatelessWidget {
               CustomButton(
                   text: "Go to Homepage",
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const LoginScreen(),
-                      ),
-                    );
+                    Navigator.pushReplacementNamed(context, RoutesName.homepage);
                   }),
               const SizedBox(height: 40),
             ],

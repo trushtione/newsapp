@@ -169,12 +169,7 @@ class NewsScreen extends StatelessWidget {
                     IconButton(
                       icon: Image.asset('assets/comment_icon.png'),
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => CommentsPage(),
-                          ),
-                        );
+                        Navigator.pushReplacementNamed(context, RoutesName.commentsPage);
                       },
                     ),
                     Text('1k'),
@@ -183,10 +178,7 @@ class NewsScreen extends StatelessWidget {
                 IconButton(
                   icon: Image.asset('assets/bookmark_icon.png'),
                   onPressed: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => BookmarkPage()));
+                    Navigator.pushReplacementNamed(context, RoutesName.bookmarkPage);
                   },
                 ),
               ],

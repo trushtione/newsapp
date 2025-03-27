@@ -30,10 +30,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           PopupMenuButton<String>(
             onSelected: (value) {
               if (value == "Settings") {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SettingsPage()),
-                );
+                Navigator.pushReplacementNamed(context, RoutesName.settingsPage);
               } else if (value == "Help") {
                 print("Help selected");
               }

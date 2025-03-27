@@ -2,6 +2,7 @@ import 'package:news_app/export.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+  
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -31,10 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthSuccess || state is AuthGoogleSuccess) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => Homepage()),
-            );
+            Navigator.pushReplacementNamed(context, RoutesName.homepage);
           } else if (state is AuthFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.error)),
@@ -172,12 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         TextButton(
                           onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ForgotPasswordScreen(),
-                              ),
-                            );
+                            Navigator.pushReplacementNamed(context, RoutesName.forgotPasswordScreen);
                           },
                           child: const Text(
                             "Forgot the password?",
@@ -287,12 +280,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text("don’t have an account? "),
                           GestureDetector(
                             onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const SignupScreen(),
-                                ),
-                              );
+                              Navigator.pushReplacementNamed(context, RoutesName.signupScreen);
                             },
                             child: const Text(
                               "Sign Up",

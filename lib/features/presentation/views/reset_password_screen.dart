@@ -137,12 +137,7 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                 text: "Submit",
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => CongratulationsScreen(),
-                      ),
-                    );
+                    Navigator.pushReplacementNamed(context, RoutesName.congratulationsScreen);
                   }
                 })
           ],

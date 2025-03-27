@@ -1,5 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_bloc.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_event.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_state.dart';
 
@@ -92,12 +91,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                         text: "Next",
                         onPressed: () {
                           print('Selected topic: ${state.selectedTopics}');
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => NewsSourceScreen(),
-                            ),
-                          );
+                          Navigator.pushReplacementNamed(context, RoutesName.newsSourceScreen);
                         },
                       );
                     },
