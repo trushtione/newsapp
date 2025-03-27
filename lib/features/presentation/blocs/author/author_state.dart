@@ -12,7 +12,7 @@ class AuthorProfileLoading extends AuthorProfileState {}
 class AuthorProfileLoaded extends AuthorProfileState {
   final List<dynamic> articles;
 
-  AuthorProfileLoaded(this.articles);
+  AuthorProfileLoaded(this.articles,);
 
   @override
   List<Object> get props => [articles];
