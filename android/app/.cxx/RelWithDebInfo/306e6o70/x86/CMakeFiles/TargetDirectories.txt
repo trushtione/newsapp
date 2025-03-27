@@ -1,0 +1,2 @@
+/Users/trushtivekariya/StudioProjects/my_news_app/android/app/.cxx/RelWithDebInfo/306e6o70/x86/CMakeFiles/edit_cache.dir
+/Users/trushtivekariya/StudioProjects/my_news_app/android/app/.cxx/RelWithDebInfo/306e6o70/x86/CMakeFiles/rebuild_cache.dir

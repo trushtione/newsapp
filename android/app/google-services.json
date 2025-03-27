@@ -12,7 +12,20 @@
           "package_name": "com.example.news_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "603167576956-flup4f7h4vkdbr9pgl45qbhgu2thnaqp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.news_app",
+            "certificate_hash": "6666addcdd8b731bd8365b1f909ce0ec593786d8"
+          }
+        },
+        {
+          "client_id": "603167576956-kq7dgbsds0u887f8n64eb4kohg5195ih.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBS3f4Mmt_mqO3qLcPjTyUhfcMa-xVgKn4"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "603167576956-kq7dgbsds0u887f8n64eb4kohg5195ih.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "603167576956-arbkb0n4ed875pjiaap24h265uc04gds.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ios"
+              }
+            }
+          ]
         }
       }
     }

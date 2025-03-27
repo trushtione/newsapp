@@ -5,7 +5,7 @@ export 'package:flutter_bloc/flutter_bloc.dart';
 export 'package:very_good_analysis/very_good_analysis.dart';
 export 'package:firebase_auth/firebase_auth.dart';
 export 'package:firebase_core/firebase_core.dart';
-export 'package:news_app/features/presentation/auth/firebase_options.dart';
+export 'package:news_app/firebase_options.dart';
 export 'package:news_app/features/presentation/views/home_page.dart';
 export 'package:news_app/features/presentation/auth/auth.dart';
 export 'package:news_app/features/presentation/Widgets/widget_tree.dart';

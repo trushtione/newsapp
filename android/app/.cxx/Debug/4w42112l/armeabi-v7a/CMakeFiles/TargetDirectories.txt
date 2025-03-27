@@ -1,0 +1,2 @@
+/Users/trushtivekariya/StudioProjects/my_news_app/android/app/.cxx/Debug/4w42112l/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/trushtivekariya/StudioProjects/my_news_app/android/app/.cxx/Debug/4w42112l/armeabi-v7a/CMakeFiles/rebuild_cache.dir
