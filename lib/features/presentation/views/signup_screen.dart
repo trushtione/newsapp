@@ -23,7 +23,12 @@ class _SignUpScreenState extends State<SignupScreen> {
   bool _isConfirmPasswordVisible = false;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent, 
+    statusBarIconBrightness: Brightness.dark, 
+  ));
+
+  return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: BlocProvider(
         create: (context) => AuthBloc(),

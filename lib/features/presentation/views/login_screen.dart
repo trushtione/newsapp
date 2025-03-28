@@ -2,7 +2,6 @@ import 'package:news_app/export.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-  
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -27,6 +26,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+    ));
+
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: BlocListener<AuthBloc, AuthState>(
@@ -170,7 +174,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         TextButton(
                           onPressed: () {
-                            Navigator.pushReplacementNamed(context, RoutesName.forgotPasswordScreen);
+                            Navigator.pushReplacementNamed(
+                                context, RoutesName.forgotPasswordScreen);
                           },
                           child: const Text(
                             "Forgot the password?",
@@ -280,7 +285,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text("don’t have an account? "),
                           GestureDetector(
                             onTap: () {
-                              Navigator.pushReplacementNamed(context, RoutesName.signupScreen);
+                              Navigator.pushReplacementNamed(
+                                  context, RoutesName.signupScreen);
                             },
                             child: const Text(
                               "Sign Up",
