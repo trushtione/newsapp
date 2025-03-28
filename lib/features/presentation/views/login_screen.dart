@@ -154,11 +154,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
                     ),
-                    const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Checkbox(
                               value: isRememberMeChecked,
@@ -168,8 +169,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                 });
                               },
                               activeColor: AppColors.primaryColor,
+                              materialTapTargetSize: MaterialTapTargetSize
+                                  .shrinkWrap, 
+                              visualDensity: VisualDensity(
+                                  horizontal: -4, vertical: -4),
                             ),
-                            const Text("Remember me"),
+                            Text(
+                              "Remember me",
+                              style: TextStyle(fontSize: 14),
+                            ),
                           ],
                         ),
                         TextButton(
@@ -177,7 +185,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.pushReplacementNamed(
                                 context, RoutesName.forgotPasswordScreen);
                           },
-                          child: const Text(
+                          style: TextButton.styleFrom(padding: EdgeInsets.zero), 
+                          child: Text(
                             "Forgot the password?",
                             style: TextStyle(color: AppColors.primaryColor),
                           ),
