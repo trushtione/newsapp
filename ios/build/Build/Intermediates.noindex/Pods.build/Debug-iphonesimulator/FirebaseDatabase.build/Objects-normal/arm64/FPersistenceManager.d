@@ -1,0 +1,34 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/FirebaseDatabase.build/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FPersistenceManager.m \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FPersistenceManager.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Core/FQuerySpec.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Core/FQueryParams.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Core/Utilities/FPath.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/FIndex.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Core/FRepoInfo.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Core/View/FCacheNode.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FCachePolicy.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FStorageEngine.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Snapshot/FCompoundWrite.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Snapshot/FNode.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Api/Private/FTypedefs_Private.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FirebaseCoreInternal.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/FirebaseCore.build/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRAppInternal.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRComponent.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRComponentContainer.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRComponentType.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRHeartbeatLogger.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRLibrary.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseCore/Extension/FIRLogger.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/FClock.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FLevelDBStorageEngine.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FPruneForest.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FTrackedQuery.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Persistence/FTrackedQueryManager.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Snapshot/FIndexedNode.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/FNamedNode.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Utilities/FUtilities.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDatabase/FirebaseDatabase/Sources/Utilities/FParsedUrl.h

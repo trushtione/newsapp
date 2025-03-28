@@ -1,0 +1,40 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/gRPC-Core/src/core/lib/gprpp/uuid_v4.cc \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/Target\ Support\ Files/gRPC-Core/gRPC-Core-prefix.pch \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/gRPC-Core/src/core/lib/gprpp/uuid_v4.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/gRPC-Core/include/grpc/support/port_platform.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/str_format.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/attributes.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/config.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/options.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/policy_checks.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/nullability.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/nullability_impl.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/meta/type_traits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/arg.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/optimization.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/int128.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/macros.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/port.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/int128_have_intrinsic.inc \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/has_absl_stringify.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/string_view.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/throw_delegate.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/extension.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/output.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/bind.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/container/inlined_vector.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/algorithm/algorithm.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/container/internal/inlined_vector.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/container/internal/compressed_tuple.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/utility/utility.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/inline_variable.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/identity.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/invoke.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/memory/memory.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/types/span.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/types/internal/span.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/checker.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/constexpr_parser.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/const_init.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/str_format/parser.h

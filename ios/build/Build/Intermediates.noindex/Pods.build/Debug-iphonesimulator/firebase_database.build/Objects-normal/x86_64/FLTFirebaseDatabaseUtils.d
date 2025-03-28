@@ -1,0 +1,10 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/FirebaseDatabase.build/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/firebase_database.build/module.modulemap \
+  /Users/trushtivekariya/.pub-cache/hosted/pub.dev/firebase_database-11.3.4/ios/firebase_database/Sources/firebase_database/FLTFirebaseDatabaseUtils.m \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/Target\ Support\ Files/firebase_database/firebase_database-prefix.pch \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UIKit.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/.pub-cache/hosted/pub.dev/firebase_database-11.3.4/ios/firebase_database/Sources/firebase_database/include/FLTFirebaseDatabaseUtils.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/firebase_core.build/module.modulemap \
+  /Users/trushtivekariya/.pub-cache/hosted/pub.dev/firebase_core-3.12.1/ios/firebase_core/Sources/firebase_core/include/firebase_core/FLTFirebasePlugin.h

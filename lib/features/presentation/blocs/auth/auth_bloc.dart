@@ -81,7 +81,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final User? user = userCredential.user;
 
     if (user != null) {
-      emit(AuthGoogleSuccess(user));
+      if (user.displayName == null || user.displayName!.isEmpty) {
+        emit(AuthProfileIncomplete(user)); 
+      } else {
+        emit(AuthGoogleSuccess(user));
+      }
     } else {
       emit(AuthFailure("Google sign-in failed. Try again."));
     }
@@ -89,5 +93,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthFailure("Google sign-in error: ${e.toString()}"));
   }
 }
-
 }
+
+

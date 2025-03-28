@@ -1,0 +1,34 @@
+moduledependenciestarget: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FirebaseFirestoreInternal-umbrella.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.2.sdk/System/Library/Frameworks/UIKit.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.2.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRAggregateField.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRAggregateQuery.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRAggregateSource.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRAggregateQuerySnapshot.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRCollectionReference.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRQuery.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFirestoreSource.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRListenerRegistration.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRSnapshotListenOptions.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRDocumentChange.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRDocumentReference.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRDocumentSnapshot.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FirebaseFirestore.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFieldPath.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFieldValue.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFilter.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFirestore.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFirestoreErrors.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRFirestoreSettings.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRGeoPoint.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRLoadBundleTask.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRLocalCacheSettings.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRQuerySnapshot.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRSnapshotMetadata.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRTransaction.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRTransactionOptions.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRWriteBatch.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRPersistentCacheIndexManager.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/FirebaseFirestoreInternal/FirebaseFirestoreInternal.framework/Headers/FIRVectorValue.h

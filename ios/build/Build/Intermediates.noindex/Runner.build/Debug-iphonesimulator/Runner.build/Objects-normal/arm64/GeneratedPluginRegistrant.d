@@ -1,0 +1,28 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/desktop_webview_auth/desktop_webview_auth.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/path_provider_foundation/path_provider_foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/shared_preferences_foundation/shared_preferences_foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/url_launcher_ios/url_launcher_ios.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Runner/GeneratedPluginRegistrant.m \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Runner/GeneratedPluginRegistrant.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/Flutter.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/cloud_firestore/cloud_firestore.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/cloud_firestore/cloud_firestore.framework/Headers/FLTFirebaseFirestorePlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_core/firebase_core.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/desktop_webview_auth/desktop_webview_auth.framework/Headers/DesktopWebviewAuthPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_auth/firebase_auth.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_auth/firebase_auth.framework/Headers/FLTFirebaseAuthPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_core/firebase_core.framework/Headers/FLTFirebaseCorePlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_database/firebase_database.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_database/firebase_database.framework/Headers/FLTFirebaseDatabasePlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_dynamic_links/firebase_dynamic_links.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_dynamic_links/firebase_dynamic_links.framework/Headers/FLTFirebaseDynamicLinksPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_storage/firebase_storage.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/firebase_storage/firebase_storage.framework/Headers/FLTFirebaseStoragePlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/flutter_native_splash/flutter_native_splash.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/flutter_native_splash/flutter_native_splash.framework/Headers/FlutterNativeSplashPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/google_sign_in_ios/google_sign_in_ios.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/google_sign_in_ios/google_sign_in_ios.framework/Headers/FLTGoogleSignInPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/image_picker_ios/image_picker_ios.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/image_picker_ios/image_picker_ios.framework/Headers/FLTImagePickerPlugin.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/sqflite_darwin/sqflite_darwin.framework/Modules/module.modulemap

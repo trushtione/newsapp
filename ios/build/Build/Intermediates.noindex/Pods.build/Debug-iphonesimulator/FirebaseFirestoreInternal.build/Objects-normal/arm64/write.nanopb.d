@@ -1,0 +1,36 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/firestore/v1/write.nanopb.cc \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/firestore/v1/write.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/nanopb/pb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/firestore/v1/bloom_filter.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/firestore/v1/common.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/protobuf/timestamp.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/firestore/v1/document.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/protobuf/struct.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/Protos/nanopb/google/type/latlng.nanopb.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/nanopb/pretty_printing.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/str_cat.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/attributes.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/config.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/options.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/policy_checks.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/nullability.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/nullability_impl.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/meta/type_traits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/port.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/optimization.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/has_absl_stringify.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/string_view.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/throw_delegate.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/macros.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/resize_uninitialized.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/internal/stringify_sink.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/strings/numbers.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/endian.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/casts.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/identity.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/base/internal/unaligned_access.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/bits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/internal/bits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/int128.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Products/Debug-iphonesimulator/abseil/absl.framework/Headers/numeric/int128_have_intrinsic.inc

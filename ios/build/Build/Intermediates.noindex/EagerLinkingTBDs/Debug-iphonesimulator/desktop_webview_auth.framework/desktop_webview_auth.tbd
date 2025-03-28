@@ -1,0 +1,56 @@
+{
+  "main_library": {
+    "exported_symbols": [
+      {
+        "data": {
+          "global": [
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCMn",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCN",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginC8register4withySo07FlutterH9Registrar_p_tFZ",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCACycfc",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCfD",
+            "_desktop_webview_authVersionNumber",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginC6handle_6resultySo17FlutterMethodCallC_yypSgctF",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCACycfC",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginCMa",
+            "_$s20desktop_webview_auth29SwiftDesktopWebviewAuthPluginC6handle_6resultySo17FlutterMethodCallC_yypSgctFTq",
+            "_desktop_webview_authVersionString"
+          ],
+          "objc_class": [
+            "_TtC20desktop_webview_auth29SwiftDesktopWebviewAuthPlugin",
+            "DesktopWebviewAuthPlugin",
+            "PodsDummy_desktop_webview_auth"
+          ]
+        }
+      }
+    ],
+    "flags": [
+      {
+        "attributes": [
+          "not_app_extension_safe"
+        ]
+      }
+    ],
+    "install_names": [
+      {
+        "name": "@rpath/desktop_webview_auth.framework/desktop_webview_auth"
+      }
+    ],
+    "swift_abi": [
+      {
+        "abi": 7
+      }
+    ],
+    "target_info": [
+      {
+        "min_deployment": "14",
+        "target": "x86_64-ios-simulator"
+      },
+      {
+        "min_deployment": "14",
+        "target": "arm64-ios-simulator"
+      }
+    ]
+  },
+  "tapi_tbd_version": 5
+}

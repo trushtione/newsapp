@@ -1,0 +1,18 @@
+{
+  "" : {
+    "diagnostics" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/desktop_webview_auth-master.dia",
+    "emit-module-dependencies" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/desktop_webview_auth-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/desktop_webview_auth-master-emit-module.dia",
+    "swift-dependencies" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/desktop_webview_auth-master.swiftdeps"
+  },
+  "/Users/trushtivekariya/.pub-cache/hosted/pub.dev/desktop_webview_auth-0.0.15/ios/Classes/SwiftDesktopWebviewAuthPlugin.swift" : {
+    "const-values" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.swiftconstvalues",
+    "dependencies" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.d",
+    "diagnostics" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.dia",
+    "index-unit-output-path" : "/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.o",
+    "llvm-bc" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.bc",
+    "object" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.o",
+    "swift-dependencies" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin.swiftdeps",
+    "swiftmodule" : "/Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/desktop_webview_auth.build/Objects-normal/arm64/SwiftDesktopWebviewAuthPlugin~partial.swiftmodule"
+  }
+}

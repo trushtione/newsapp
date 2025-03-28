@@ -1,0 +1,39 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/seed_sequences.cc \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/Target\ Support\ Files/abseil/abseil-prefix.pch \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/seed_sequences.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/config.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/options.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/policy_checks.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/internal/salted_seed_seq.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/container/inlined_vector.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/algorithm/algorithm.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/internal/throw_delegate.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/macros.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/attributes.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/optimization.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/port.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/container/internal/inlined_vector.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/container/internal/compressed_tuple.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/utility/utility.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/internal/inline_variable.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/internal/identity.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/internal/invoke.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/meta/type_traits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/memory/memory.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/types/span.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/nullability.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/base/internal/nullability_impl.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/types/internal/span.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/internal/seed_material.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/internal/fast_uniform_bits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/internal/traits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/numeric/bits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/numeric/internal/bits.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/numeric/int128.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/numeric/int128_have_intrinsic.inc \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/types/optional.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/types/bad_optional_access.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/types/internal/optional.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/seed_gen_exception.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/abseil/absl/random/internal/pool_urbg.h

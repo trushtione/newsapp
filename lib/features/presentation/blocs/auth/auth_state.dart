@@ -23,3 +23,8 @@ class AuthGoogleSuccess extends AuthState {
   @override
   List<Object> get props => [user];
 }
+class AuthProfileIncomplete extends AuthState {
+  final User user;
+  AuthProfileIncomplete(this.user);
+}
+

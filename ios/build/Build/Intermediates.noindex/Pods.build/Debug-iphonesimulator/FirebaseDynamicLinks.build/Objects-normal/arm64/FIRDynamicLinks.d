@@ -1,0 +1,31 @@
+dependencies: \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/FirebaseDynamicLinks.build/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDynamicLinks.m \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/usr/include/TargetConditionals.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Public/FirebaseDynamicLinks/FIRDynamicLinks.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Public/FirebaseDynamicLinks/FIRDynamicLink.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Public/FirebaseDynamicLinks/FIRDynamicLinksCommon.h \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UIKit.framework/Modules/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FirebaseCoreInternal.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/build/Build/Intermediates.noindex/Pods.build/Debug-iphonesimulator/FirebaseCore.build/module.modulemap \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRAppInternal.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRComponent.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRComponentContainer.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRComponentType.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRHeartbeatLogger.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRLibrary.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseCore/Extension/FIRLogger.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDLScionLogging.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/Interop/Analytics/Public/FIRAnalyticsInterop.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FDLURLComponents/FDLURLComponents+Private.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Public/FirebaseDynamicLinks/FDLURLComponents.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDLRetrievalProcessFactory.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDLRetrievalProcessProtocols.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDLRetrievalProcessResult.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDynamicLink+Private.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDynamicLinkNetworking.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDynamicLinks+FirstParty.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/FIRDynamicLinks+Private.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Logging/FDLLogging.h \
+  /Users/trushtivekariya/StudioProjects/my_news_app/ios/Pods/FirebaseDynamicLinks/FirebaseDynamicLinks/Sources/Utilities/FDLUtilities.h

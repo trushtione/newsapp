@@ -34,7 +34,7 @@ class _SignUpScreenState extends State<SignupScreen> {
         create: (context) => AuthBloc(),
         child: BlocListener<AuthBloc, AuthState>(
           listener: (context, state) {
-            if (state is AuthSuccess) {
+            if (state is AuthSuccess|| state is AuthGoogleSuccess) {
               Navigator.pushNamed(context, RoutesName.selectCountryScreen);
 
             } else if (state is AuthFailure) {
