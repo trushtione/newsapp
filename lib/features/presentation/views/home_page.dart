@@ -27,6 +27,7 @@ class _HomePageState extends State<Homepage> {
     _isMounted = true;
     BlocProvider.of<NewsBloc>(context).add(FetchTrendingNews());
   }
+
   @override
   void dispose() {
     _isMounted = false;
@@ -34,6 +35,7 @@ class _HomePageState extends State<Homepage> {
     searchController.dispose();
     super.dispose();
   }
+
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
@@ -52,177 +54,204 @@ class _HomePageState extends State<Homepage> {
       appBar: _selectedIndex != 0
           ? null
           : AppBar(
-            leading:null,
               backgroundColor: AppColors.backgroundColor,
-              elevation: 0,
-              title: Row(
-                children: [
-                  Image.asset(
-                    'assets/kabar.png',
-                    height: 30,
-                  ),
-                  Spacer(),
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
-                    },
-                    icon: Image.asset(
-                      'assets/notification_icon.png',
-                      height: 50,
+              title: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/kabar.png',
+                      height: 35,
                     ),
-                  ),
-                ],
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacementNamed(
+                            context, RoutesName.notificationPage);
+                      },
+                      child: Image.asset(
+                        'assets/notification_icon.png',
+                        height: 50,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-      body: PageView(
-        controller: _pageController, 
-        onPageChanged: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-      children: [
-       Column(
-        children: [
-          CustomSearchBar(
-            controller: searchController,
-            onChanged: (query) {},
-          ),
-          Expanded(
-            child: BlocBuilder<NewsBloc, NewsState>(
-              builder: (context, state) {
-                if (!_isMounted) return SizedBox(); 
-                if (state is NewsLoading) {
-                  return Center(child: CircularProgressIndicator());
-                } else if (state is NewsLoaded) {
-                  return SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: PageView(
+          controller: _pageController,
+          onPageChanged: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+          },
+          children: [
+            Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
+                  child: CustomSearchBar(
+                    controller: searchController,
+                    onChanged: (query) {},
+                  ),
+                ),
+                Expanded(
+                  child: BlocBuilder<NewsBloc, NewsState>(
+                    builder: (context, state) {
+                      if (!_isMounted) return SizedBox();
+                      if (state is NewsLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (state is NewsLoaded) {
+                        return SingleChildScrollView(
+                          child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                'Trending News',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pushReplacementNamed(context, RoutesName.trendingNewsPage);
-                                },
-                                child: Text('See All'),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 200,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: state.trendingNews.length,
-                            itemBuilder: (context, index) {
-                              final article = state.trendingNews[index];
-                              return Container(
-                                width: 300,
-                                margin: EdgeInsets.all(8.0),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    article.urlToImage != null
-                                      ? Image.network(
-                                            article.urlToImage,
-                                            height: 120,
-                                            width: double.infinity,
-                                            fit: BoxFit.cover,
-                                            errorBuilder: (context, error, stackTrace) {
-                                            return Icon(Icons.error);
-                                            },
-                                          )
-                                        : Container(
-                                            height: 120, color: Colors.grey),
-                                    SizedBox(height: 8),
                                     Text(
-                                      article.title,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                      'Trending News',
                                       style: TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 20,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pushReplacementNamed(context,
+                                            RoutesName.trendingNewsPage);
+                                      },
+                                      child: Text('See All'),
+                                    ),
                                   ],
                                 ),
-                              );
-                            },
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Latest News',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+                              ),
+                              SizedBox(
+                                height: 180,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                  child: ListView.builder(
+                                    padding: const EdgeInsets.only(right: 16.0), 
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: state.trendingNews.length,
+                                    itemBuilder: (context, index) {
+                                      final article = state.trendingNews[index];
+                                      return Container(
+                                        margin: EdgeInsets.only(right: 16),
+                                        width: 280,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              child: Image.network(
+                                                article.urlToImage,
+                                                height: 120,
+                                                width: double.infinity,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(top: 8),
+                                              child: Text(
+                                                article.title,
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Latest News',
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pushReplacementNamed(context,
+                                            RoutesName.notificationPage);
+                                      },
+                                      child: Text('See All'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              ListView.builder(
+                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                shrinkWrap: true,
+                                physics: ScrollPhysics(),
+                                itemCount: state.latestNews.length,
+                                itemBuilder: (context, index) {
+                                  final article = state.latestNews[index];
+                                  return Padding(
+                                    padding:
+                                        const EdgeInsets.only(bottom: 16.0),
+                                    child: ListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      title: Text(article.title),
+                                      subtitle: Text(article.description ?? ''),
+                                      leading: article.urlToImage != null
+                                          ? SizedBox(
+                                              width: 100,
+                                              child: Image.network(
+                                                article.urlToImage,
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (context, error,
+                                                    stackTrace) {
+                                                  return Icon(Icons.error);
+                                                },
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                  );
                                 },
-                                child: Text('See All'),
                               ),
                             ],
                           ),
-                        ),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: ScrollPhysics(),
-                          itemCount: state.latestNews.length,
-                          itemBuilder: (context, index) {
-                            final article = state.latestNews[index];
-                            return ListTile(
-                              title: Text(article.title),
-                              subtitle: Text(article.description ?? ''),
-                              leading: article.urlToImage != null
-                                  ? SizedBox(
-                                      width: 100,
-                                      child: Image.network(
-                                        article.urlToImage,
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stackTrace) {
-                                          return Icon(Icons.error);
-                                        },
-                                      ),
-                                    )
-                                  : null,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  );
-                } else if (state is NewsError) {
-                  return Center(child: Text('Error: ${state.message}'));
-                }
-                return Center(child: Text('No data available'));
-              },
+                        );
+                      } else if (state is NewsError) {
+                        return Center(child: Text('Error: ${state.message}'));
+                      }
+                      return Center(child: Text('No data available'));
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
-          ExplorePage(),
-          BookmarkPage(), 
-          AuthorProfilePage(),
-      ],
+            ExplorePage(),
+            BookmarkPage(),
+            AuthorProfilePage(),
+          ],
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: AppColors.backgroundColor,
