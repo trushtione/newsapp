@@ -52,11 +52,20 @@ class _NotificationPageState extends State<NotificationPage> {
           ),
         ),
         actions: [
-          IconButton(
-            icon: Icon(Icons.more_vert, color: AppColors.textColor),
-            onPressed: () {
-              print("Three-dot menu ");
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == "mark_all_read") {
+                print("Mark all as read clicked");
+              } else if (value == "clear_all") {
+                print("Clear all clicked");
+                context.read<NotificationBloc>().add(ClearAllNotifications());
+              }
             },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: "mark_all_read", child: Text("Mark all as read")),
+              PopupMenuItem(value: "clear_all", child: Text("Clear all")),
+            ],
+            icon: Icon(Icons.more_vert, color: AppColors.textColor),
           ),
         ],
       ),
@@ -66,7 +75,7 @@ class _NotificationPageState extends State<NotificationPage> {
             return Center(child: CircularProgressIndicator());
           } else if (state is NotificationLoaded) {
             return ListView.builder(
-              padding: EdgeInsets.all(16.0),
+              padding: EdgeInsets.symmetric(horizontal: 24.0),
               physics: AlwaysScrollableScrollPhysics(),
               itemCount: state.notifications.length,
               itemBuilder: (context, index) {
@@ -94,6 +103,7 @@ class _NotificationPageState extends State<NotificationPage> {
                     Card(
                       margin: EdgeInsets.symmetric(vertical: 8.0),
                       elevation: 2,
+                      color: AppColors.backgroundColor, 
                       child: ListTile(
                         leading: CircleAvatar(
                           radius: 24,

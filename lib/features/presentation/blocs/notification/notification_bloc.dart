@@ -1,6 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/features/data/repository/notification_repository_impl.dart';
-import 'package:news_app/features/data/model/news_article_model.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final NotificationRepositoryImpl notificationRepository;
@@ -8,6 +6,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   NotificationBloc({required this.notificationRepository}) : super(NotificationLoading()) {
     on<FetchNotifications>(_fetchNotifications);
     on<DeleteNotification>(_deleteNotification);
+    on<ClearAllNotifications>(_clearAllNotifications);
     }
     
     Future<void> _fetchNotifications(
@@ -29,6 +28,10 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         emit(NotificationLoaded(updatedNotifications));
       }
     }
+    void _clearAllNotifications(
+      ClearAllNotifications event, Emitter<NotificationState> emit) {
+    emit(NotificationLoaded([]));
+  }
   }
 
   

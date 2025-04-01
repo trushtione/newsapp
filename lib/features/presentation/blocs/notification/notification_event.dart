@@ -15,3 +15,4 @@ class DeleteNotification extends NotificationEvent {
   @override
   List<Object> get props => [index];
 }
+class ClearAllNotifications extends NotificationEvent {}
