@@ -54,6 +54,7 @@ class _HomePageState extends State<Homepage> {
       appBar: _selectedIndex != 0
           ? null
           : AppBar(
+            automaticallyImplyLeading: false, 
               backgroundColor: AppColors.backgroundColor,
               title: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),

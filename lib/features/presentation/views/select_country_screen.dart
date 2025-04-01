@@ -38,9 +38,12 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
       ),
       body: Column(
         children: [
-          CustomSearchBar(
-            controller: searchController,
-            onChanged: filterCountries,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: CustomSearchBar(
+              controller: searchController,
+              onChanged: filterCountries,
+            ),
           ),
           Expanded(
             child: BlocBuilder<CountryBloc, CountryState>(
@@ -50,32 +53,35 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                 } else if (state is CountryError) {
                   return Center(child: Text('Error: ${state.message}'));
                 } else if (state is CountryLoaded) {
-                  return ListView.builder(
-                    itemCount: state.countries.length,
-                    itemBuilder: (context, index) {
-                      final country = state.countries[index];
-                      return ListTile(
-                        leading: Image.network(
-                          country.flagUrl,
-                          width: 32,
-                          height: 32,
-                        ),
-                        title: Text(
-                          country.name,
-                          style: TextStyle(
-                            color: _selectedCountry == country.name
-                                ? Colors.white
-                                : Colors.black,
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: ListView.builder(
+                      itemCount: state.countries.length,
+                      itemBuilder: (context, index) {
+                        final country = state.countries[index];
+                        return ListTile(
+                          leading: Image.network(
+                            country.flagUrl,
+                            width: 32,
+                            height: 32,
                           ),
-                        ),
-                        tileColor: _selectedCountry == country.name
-                            ? Colors.blue
-                            : Colors.transparent,
-                        onTap: () {
-                          selectCountry(country.name);
-                        },
-                      );
-                    },
+                          title: Text(
+                            country.name,
+                            style: TextStyle(
+                              color: _selectedCountry == country.name
+                                  ? Colors.white
+                                  : Colors.black,
+                            ),
+                          ),
+                          tileColor: _selectedCountry == country.name
+                              ? Colors.blue
+                              : Colors.transparent,
+                          onTap: () {
+                            selectCountry(country.name);
+                          },
+                        );
+                      },
+                    ),
                   );
                 }else {
                   return Center(child: Text('No countries found'));

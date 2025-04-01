@@ -23,6 +23,9 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.backgroundColor,
+        centerTitle: true,
         title: Row(
           children: [
             IconButton(
@@ -32,36 +35,26 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
               },
             ),
             SizedBox(width: 8),
-            Text('Choose your News Sources'),
+            Text('Choose your News Sources',
+                style: TextStyle(color: AppColors.textColor, fontWeight: FontWeight.bold)),
           ],
         ),
-        backgroundColor: AppColors.backgroundColor,
         foregroundColor: AppColors.textColor,
       ),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.lightGrey,
-                borderRadius: BorderRadius.circular(8.0),
-              ),
-              child: TextField(
+            
+              child: CustomSearchBar(
                 controller: _searchController,
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  suffixIcon: Icon(Icons.search, color: AppColors.textColor),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
-                    borderSide: BorderSide(color: AppColors.lightGrey),
-                  ),
-                  filled: true,
-                  fillColor: AppColors.backgroundColor,
-                ),
-              ),
+                onChanged: (value) {
+                  context
+                      .read<NewsSourceBloc>()
+                      .add(FilterNewsSources(value));
+                },
             ),
-          ),
+            ),
           Expanded(
             child: BlocBuilder<NewsSourceBloc, NewsSourceState>(
               builder: (context, state) {
