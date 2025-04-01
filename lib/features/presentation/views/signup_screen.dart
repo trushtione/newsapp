@@ -14,7 +14,7 @@ class _SignUpScreenState extends State<SignupScreen> {
   final String passwordPattern =
       r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
 
-  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _emailidController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
@@ -73,7 +73,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                         Row(
                           children: [
                             const Text(
-                              "Username",
+                              "EmailId",
                               style: TextStyle(
                                 fontSize: 16,
                                 color: AppColors.textColor,
@@ -89,10 +89,10 @@ class _SignUpScreenState extends State<SignupScreen> {
                           ],
                         ),
                         CustomTextField(
-                            controller: _usernameController,
+                            controller: _emailidController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Username cannot be empty";
+                                return "EmailId cannot be empty";
                               } else if (!RegExp(emailPattern)
                                   .hasMatch(value)) {
                                 return "Invalid email address";
@@ -195,7 +195,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                               debugPrint("Signup button pressed");
                               BlocProvider.of<AuthBloc>(context)
                                   .add(SignupButtonPressed(
-                                email: _usernameController.text.trim(),
+                                email: _emailidController.text.trim(),
                                 password: _passwordController.text.trim(),
                               ));
                             }

@@ -8,7 +8,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _usernameController = TextEditingController();
+  final _emailidController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool isPasswordVisible = false;
@@ -19,7 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   @override
   void dispose() {
-    _usernameController.dispose();
+    _emailidController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -85,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Row(
                       children: [
                         const Text(
-                          "Username",
+                          "EmailId",
                           style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textColor,
@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 5),
                     CustomTextField(
-                        controller: _usernameController,
+                        controller: _emailidController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return "Username cannot be empty";
@@ -200,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (_formKey.currentState!.validate()) {
                           context.read<AuthBloc>().add(
                                 LoginSubmitted(
-                                  email: _usernameController.text.trim(),
+                                  email: _emailidController.text.trim(),
                                   password: _passwordController.text.trim(),
                                 ),
                               );
