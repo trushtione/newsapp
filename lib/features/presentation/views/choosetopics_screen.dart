@@ -19,17 +19,23 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
           return Scaffold(
             backgroundColor: AppColors.backgroundColor,
             appBar: AppBar(
+              backgroundColor: AppColors.backgroundColor,
               leading: IconButton(
                 icon: Icon(Icons.arrow_back),
                 onPressed: () => Navigator.of(context).pop(),
               ),
-              title: Text('Choose your Topics'),
+              title: Text('Choose your Topics',
+                style: TextStyle(
+                  color: AppColors.textColor,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
             body: Column(
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 10.0),
+                      horizontal: 24.0),
                   child: CustomSearchBar(
                     controller: searchController,
                     onChanged: (query) {
@@ -39,7 +45,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: SingleChildScrollView(
                       child: Wrap(
                         spacing: 8.0,
@@ -54,7 +60,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                             },
                             child: Container(
                               padding: EdgeInsets.symmetric(
-                                  vertical: 12.0, horizontal: 16.0),
+                                  vertical: 12.0, horizontal: 24.0),
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? AppColors.primaryColor
