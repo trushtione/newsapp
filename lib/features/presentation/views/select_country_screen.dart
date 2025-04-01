@@ -9,6 +9,7 @@ class SelectCountryScreen extends StatefulWidget {
 
 class _SelectCountryScreenState extends State<SelectCountryScreen> {
   final TextEditingController searchController = TextEditingController();
+   String? _selectedCountry;
 
   @override
   void initState() {
@@ -21,7 +22,10 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
   }
 
   void selectCountry(String countryName) {
-    searchController.text = countryName;
+     setState(() {
+      _selectedCountry = countryName;
+      searchController.text = countryName;
+    });
   }
 
   @override
@@ -31,10 +35,6 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
         title: Text('Select your Country'),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
       ),
       body: Column(
         children: [
@@ -60,7 +60,17 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                           width: 32,
                           height: 32,
                         ),
-                        title: Text(country.name),
+                        title: Text(
+                          country.name,
+                          style: TextStyle(
+                            color: _selectedCountry == country.name
+                                ? Colors.white
+                                : Colors.black,
+                          ),
+                        ),
+                        tileColor: _selectedCountry == country.name
+                            ? Colors.blue
+                            : Colors.transparent,
                         onTap: () {
                           selectCountry(country.name);
                         },
