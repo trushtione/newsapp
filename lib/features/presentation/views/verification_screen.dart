@@ -1,10 +1,10 @@
-
 import 'package:news_app/export.dart';
 import 'dart:async';
+
 class VerificationScreen extends StatefulWidget {
   final String verificationId;
   final String phoneNumber;
-  VerificationScreen({required this.verificationId,required this.phoneNumber});
+  VerificationScreen({required this.verificationId, required this.phoneNumber});
   @override
   _VerificationScreenState createState() => _VerificationScreenState();
 }
@@ -46,9 +46,12 @@ class _VerificationScreenState extends State<VerificationScreen> {
       }
     });
   }
+
   void _verifyCode(BuildContext context) {
     final String finalCode = _controllers.map((e) => e.text).join();
-    context.read<AuthVerificationBloc>().add(VerifyCode(widget.verificationId, finalCode));
+    context
+        .read<AuthVerificationBloc>()
+        .add(VerifyCode(widget.verificationId, finalCode));
   }
 
   void _resendCode(BuildContext context) {
@@ -66,14 +69,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
       FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
     }
 
-    setState(() {
-    });
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AuthVerificationBloc(authRepository: AuthRepository()),
+      create: (context) =>
+          AuthVerificationBloc(authRepository: AuthRepository()),
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
@@ -106,7 +109,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     const SizedBox(height: 20),
                     const Text(
                       "OTP Verification",
-                      style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 10),
                     Text(
@@ -120,20 +124,17 @@ class _VerificationScreenState extends State<VerificationScreen> {
                       children: List.generate(4, (index) {
                         return SizedBox(
                           width: 50,
-                          child: TextField(
-                            controller: _controllers[index],
-                            focusNode: _focusNodes[index],
-                            maxLength: 1,
-                            keyboardType: TextInputType.number,
-                            textAlign: TextAlign.center,
-                            decoration: InputDecoration(
-                              counterText: "",
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            onChanged: (value) => _onOtpEntered(index, value),
-                          ),
+                          child: CustomTextField(
+                              controller: _controllers[index],
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Please enter a OTP";
+                                }
+                                return null;
+                              },
+                               onChanged: (value) => _onOtpEntered(index, value), 
+                              keyboardType: TextInputType.number,
+                              obscureText: true),
                         );
                       }),
                     ),
@@ -145,13 +146,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
                             }
                           : null,
                       child: Text(
-                        _timer > 0
-                            ? "Resend code in $_timer s"
-                            : "Resend Code",
+                        _timer > 0 ? "Resend code in $_timer s" : "Resend Code",
                         style: TextStyle(
                           fontSize: 16,
-                          color: _timer == 0 ? AppColors.primaryColor : AppColors.errorColor,
-                          decoration: _timer == 0 ? TextDecoration.underline : null,
+                          color: _timer == 0
+                              ? AppColors.primaryColor
+                              : AppColors.errorColor,
+                          decoration:
+                              _timer == 0 ? TextDecoration.underline : null,
                         ),
                       ),
                     ),

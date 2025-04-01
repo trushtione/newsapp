@@ -4,15 +4,19 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   
   final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
   final bool obscureText;
   final Widget? suffixIcon;
+  final TextInputType keyboardType; 
 
   const CustomTextField({
     Key? key,
     required this.controller,
     this.validator,
+    this.onChanged,
     this.obscureText = false,
     this.suffixIcon,  
+    this.keyboardType = TextInputType.text,
   }) : super(key: key);
 
   @override
@@ -20,6 +24,8 @@ class CustomTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
+      onChanged: onChanged,
+      keyboardType: keyboardType,
       decoration: InputDecoration(
         labelStyle: TextStyle(color: AppColors.textColor),
         hintStyle: TextStyle(color: AppColors.subTextColor),

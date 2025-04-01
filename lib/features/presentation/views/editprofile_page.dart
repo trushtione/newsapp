@@ -243,7 +243,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
               _buildTextField("Email Address", _emailController,
                   validator: _validateEmail),
               _buildTextField("Phone Number", _phoneController,
-                  validator: _validatePhoneNumber),
+                  validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
               _buildTextField("Bio", _bioController, validator: _validateBio),
               _buildTextField("Website", _websiteController,
                   validator: _validateWebsite),
@@ -255,7 +255,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
   }
 
   Widget _buildTextField(String label, TextEditingController controller,
-      {bool isRequired = true, String? Function(String?)? validator}) {
+      {bool isRequired = true, String? Function(String?)? validator, TextInputType keyboardType = TextInputType.text}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -272,6 +272,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
         CustomTextField(
           controller: controller,
           validator: validator,
+          keyboardType: keyboardType,
         ),
         const SizedBox(height: 16),
       ],

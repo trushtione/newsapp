@@ -55,7 +55,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute: RoutesName.newsSourceScreen, 
+        initialRoute: RoutesName.verificationScreen,
         onGenerateRoute: Routes.generateRoute,
       ),
     );

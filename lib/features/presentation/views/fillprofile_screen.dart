@@ -228,7 +228,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
               _buildTextField("Username", _usernameController, validator: _validateUsername),
               _buildTextField("Full Name", _fullNameController, validator: _validateFullName),
               _buildTextField("Email Address", _emailController, validator: _validateEmail),
-              _buildTextField("Phone Number", _phoneController, validator: _validatePhoneNumber),
+              _buildTextField("Phone Number", _phoneController, validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
               _buildTextField("Bio", _bioController,validator: _validateBio),
               _buildTextField("Website", _websiteController, validator: _validateWebsite),
             ],
@@ -246,7 +246,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   Widget _buildTextField(String label, TextEditingController controller,
-      {bool isRequired = true, String? Function(String?)? validator}) {
+      {bool isRequired = true, String? Function(String?)? validator, TextInputType keyboardType = TextInputType.text})
+       {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -263,6 +264,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         CustomTextField(
           controller: controller,
           validator: validator,
+          keyboardType: keyboardType, 
         ),
         const SizedBox(height: 16),
       ],
