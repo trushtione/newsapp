@@ -21,27 +21,33 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      onChanged: onChanged,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        labelStyle: TextStyle(color: AppColors.textColor),
-        hintStyle: TextStyle(color: AppColors.subTextColor),
-        suffixIcon: suffixIcon,
-        border: const OutlineInputBorder(),
-        focusedBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.primaryColor, width: 1.5),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: TextFormField(
+        controller: controller,
+        obscureText: obscureText,
+        onChanged: onChanged,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          labelStyle: TextStyle(color: AppColors.textColor),
+          hintStyle: TextStyle(color: AppColors.subTextColor),
+          suffixIcon: suffixIcon,
+          border: const OutlineInputBorder(),
+          focusedBorder: const OutlineInputBorder(
+            borderSide: BorderSide(color: AppColors.primaryColor, width: 1.5),
+          ),
+          errorBorder: const OutlineInputBorder(
+            borderSide: BorderSide(
+                color: AppColors.errorColor, width: 1.5),
+          ),
+          filled: true,
+          fillColor: AppColors.backgroundColor,
         ),
-        errorBorder: const OutlineInputBorder(
-          borderSide: BorderSide(
-              color: AppColors.errorColor, width: 1.5),
-        ),
-        filled: true,
-        fillColor: AppColors.backgroundColor,
+        validator: validator, 
       ),
-      validator: validator, 
     );
   }
 }
