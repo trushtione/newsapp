@@ -29,7 +29,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             icon: Image.asset('assets/setting.png',
                 width: 25, height: 25, fit: BoxFit.cover),
             onPressed: () {
-              Navigator.pushReplacementNamed(context, RoutesName.settingsPage);
+              Navigator.pushNamed(context, RoutesName.settingsPage);
             },
           ),
         ],
@@ -105,7 +105,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                       ),
                     ),
                     onPressed: () {
-                      Navigator.pushReplacementNamed(context, RoutesName.editprofilePage);
+                      Navigator.pushNamed(context, RoutesName.editprofilePage);
                     },
                     child: Text(
                       "EditProfile",
