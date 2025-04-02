@@ -107,3 +107,16 @@ export 'package:news_app/features/presentation/blocs/author/author_bloc.dart';
 
 export 'package:news_app/config/routes/routes_name.dart';
 export 'package:flutter/services.dart';
+
+
+export 'package:flutter/material.dart';
+export 'package:flutter_bloc/flutter_bloc.dart';
+export 'package:news_app/config/routes/routes_name.dart';
+export 'package:news_app/features/domain/entities/colors.dart';
+export 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
+export 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
+export 'package:news_app/features/presentation/blocs/news/news_event.dart';
+
+export 'package:news_app/features/presentation/views/authorprofile1_page.dart';
+export 'package:news_app/features/presentation/views/bookmark_page.dart';
+export 'package:news_app/features/presentation/views/explore_page.dart';
