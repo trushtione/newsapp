@@ -14,7 +14,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.light(),
+     theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: Scaffold(
@@ -31,7 +31,7 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(16.0),
           children: [
             ListTile(
-              leading: Image.asset('assets/notification.png'),
+              leading: Image.asset('assets/notification.png',color: isDarkMode ? Colors.white : Colors.black,),
               title: const Text('Notification'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
@@ -39,19 +39,19 @@ class _SettingsPageState extends State<SettingsPage> {
               },
             ),
             ListTile(
-              leading: Image.asset('assets/security.png'),
+              leading: Image.asset('assets/security.png',color: isDarkMode ? Colors.white : Colors.black,),
               title: const Text('Security'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {},
             ),
             ListTile(
-              leading: Image.asset('assets/help.png'),
+              leading: Image.asset('assets/help.png',color: isDarkMode ? Colors.white : Colors.black,),
               title: const Text('Help'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {},
             ),
             SwitchListTile(
-              secondary: Image.asset('assets/darkmode.png'),
+              secondary: Image.asset('assets/darkmode.png',color: isDarkMode ? Colors.white : Colors.black,),
               title: const Text('Dark Mode'),
               value: isDarkMode,
               onChanged: (bool value) {
@@ -66,7 +66,7 @@ class _SettingsPageState extends State<SettingsPage> {
               },
             ),
             ListTile(
-              leading: Image.asset('assets/logout.png'),
+              leading: Image.asset('assets/logout.png',color: isDarkMode ? Colors.white : Colors.black,),
               title: const Text('Logout'),
               onTap: () {},
             ),
