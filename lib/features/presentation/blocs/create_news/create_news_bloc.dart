@@ -17,5 +17,13 @@ class CreateNewsBloc extends Bloc<CreateNewsEvent, CreateNewsState> {
 
     on<PublishNews>((event, emit) {
     });
+    on<UpdateFormFields>((event, emit) {
+      emit(state.copyWith(
+        title: event.title ?? state.title,
+        content: event.content ?? state.content,
+        coverPhotoPath: event.coverPhotoPath ?? state.coverPhotoPath,
+      ));
+    });
   }
-}
+  }
+
