@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
-import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
-
+import 'package:news_app/export.dart';
 
 class BookmarkPage extends StatelessWidget {
   @override
@@ -16,6 +11,8 @@ class BookmarkPage extends StatelessWidget {
 }
 
 class BookmarkView extends StatelessWidget {
+  final TextEditingController searchController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,18 +34,15 @@ class BookmarkView extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: TextField(
-              onChanged: (query) =>
-                  context.read<BookmarkBloc>().add(SearchBookmarkedNews(query)),
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: Colors.grey.shade200,
-                hintText: "Search",
-                prefixIcon: const Icon(Icons.search, color: Colors.black),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+            child: CustomSearchBar(
+              controller: searchController,
+              onChanged: (query) {
+                if (query.isEmpty) {
+                  context.read<BookmarkBloc>().add(FetchBookmarkedNews());
+                } else {
+                  context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+                }
+              },
             ),
           ),
           Expanded(
@@ -67,7 +61,8 @@ class BookmarkView extends StatelessWidget {
                 } else if (state is BookmarkError) {
                   return Center(
                     child: Text(state.message,
-                        style: const TextStyle(fontSize: 18, color: Colors.red)),
+                        style:
+                            const TextStyle(fontSize: 18, color: Colors.red)),
                   );
                 }
                 return const Center(child: Text("No bookmarks available"));

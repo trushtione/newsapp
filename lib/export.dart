@@ -120,3 +120,6 @@ export 'package:news_app/features/presentation/blocs/news/news_event.dart';
 export 'package:news_app/features/presentation/views/authorprofile1_page.dart';
 export 'package:news_app/features/presentation/views/bookmark_page.dart';
 export 'package:news_app/features/presentation/views/explore_page.dart';
+export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
+export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
+export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
