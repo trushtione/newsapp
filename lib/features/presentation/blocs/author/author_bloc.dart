@@ -5,17 +5,21 @@ import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 
 class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
   final AuthorProfileRepository repository;
+  List<dynamic> authorNews = []; 
+  List<dynamic> recentNews = [];
+  
 
   AuthorProfileBloc(this.repository) : super(AuthorProfileInitial()) {
     on<FetchAuthorNews>(_onFetchAuthorNews);
     on<FetchRecentNews>(_onFetchRecentNews);
+    on<FetchAuthorAndRecentNews>(_onFetchAuthorAndRecentNews);
   }
 
   void _onFetchAuthorNews(FetchAuthorNews event, Emitter<AuthorProfileState> emit) async {
     emit(AuthorProfileLoading());
     try {
-      final articles = await repository.fetchAuthorNews();
-      emit(AuthorProfileLoaded(articles));
+      authorNews = await repository.fetchAuthorNews();
+      emit(AuthorProfileLoaded(authorNews, recentNews));
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }
@@ -24,8 +28,18 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
   void _onFetchRecentNews(FetchRecentNews event, Emitter<AuthorProfileState> emit) async {
     emit(AuthorProfileLoading());
     try {
-      final articles = await repository.fetchRecentNews();
-      emit(AuthorProfileLoaded(articles));
+      recentNews = await repository.fetchRecentNews(); 
+      emit(AuthorProfileLoaded(authorNews, recentNews));
+    } catch (e) {
+      emit(AuthorProfileError(e.toString()));
+    }
+  }
+   void _onFetchAuthorAndRecentNews(FetchAuthorAndRecentNews event, Emitter<AuthorProfileState> emit) async {
+    emit(AuthorProfileLoading());
+    try {
+      final fetchedAuthorNews = await repository.fetchAuthorNews();
+      final fetchedRecentNews = await repository.fetchRecentNews();
+      emit(AuthorProfileLoaded(fetchedAuthorNews, fetchedRecentNews));
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }

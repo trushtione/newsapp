@@ -12,8 +12,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<AuthorProfileBloc>().add(FetchAuthorNews());
-    context.read<AuthorProfileBloc>().add(FetchRecentNews());
+    context.read<AuthorProfileBloc>().add(FetchAuthorAndRecentNews());
   }
 
   @override
@@ -149,11 +148,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   SizedBox(
                     height: 400,
-                    child: TabBarView(
-                      children: [
-                        _buildNewsTab(FetchAuthorNews()),
-                        _buildNewsTab(FetchRecentNews()),
-                      ],
+                    child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                      builder: (context, state) {
+                        if (state is AuthorProfileLoading) {
+                          return Center(child: CircularProgressIndicator());
+                        } else if (state is AuthorProfileError) {
+                          return Center(
+                              child:
+                                  Text('Failed to load news: ${state.message}'));
+                        } else if (state is AuthorProfileLoaded) {
+                          return TabBarView(
+                            children: [
+                              _buildNewsTab(state.authorNews),
+                              _buildNewsTab(state.recentNews),
+                            ],
+                          );
+                        }
+                        return Center(child: Text('No articles available'));
+                      },
                     ),
                   ),
                 ],
@@ -181,18 +193,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildNewsTab(AuthorProfileEvent event) {
+  Widget _buildNewsTab(List<dynamic> articles) {
     return BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
       builder: (context, state) {
         if (state is AuthorProfileLoading)
           return Center(child: CircularProgressIndicator());
         if (state is AuthorProfileError)
           return Center(child: Text('Failed to load news: ${state.message}'));
-        if (state is AuthorProfileLoaded) {
+        if (articles.isNotEmpty) {
           return ListView.builder(
-            itemCount: state.articles.length,
+            itemCount: articles.length,
             itemBuilder: (context, index) {
-              final article = state.articles[index];
+              final article = articles[index];
               return ListTile(
                 leading: article['urlToImage'] != null
                     ? Image.network(article['urlToImage'],

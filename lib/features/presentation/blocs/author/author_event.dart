@@ -8,3 +8,4 @@ abstract class AuthorProfileEvent extends Equatable {
 class FetchAuthorNews extends AuthorProfileEvent {}
 
 class FetchRecentNews extends AuthorProfileEvent {}
+class FetchAuthorAndRecentNews extends AuthorProfileEvent {}

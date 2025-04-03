@@ -12,8 +12,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
   @override
   void initState() {
     super.initState();
-    context.read<AuthorProfileBloc>().add(FetchAuthorNews());
-    context.read<AuthorProfileBloc>().add(FetchRecentNews());
+    context.read<AuthorProfileBloc>().add(FetchAuthorAndRecentNews());
   }
 
   @override
@@ -135,11 +134,24 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                   ),
                   SizedBox(
                     height: 400,
-                    child: TabBarView(
-                      children: [
-                        _buildNewsTab(FetchAuthorNews()),
-                        _buildNewsTab(FetchRecentNews()),
-                      ],
+                    child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                      builder: (context, state) {
+                        if (state is AuthorProfileLoading) {
+                          return Center(child: CircularProgressIndicator());
+                        } else if (state is AuthorProfileError) {
+                          return Center(
+                              child:
+                                  Text('Failed to load news: ${state.message}'));
+                        } else if (state is AuthorProfileLoaded) {
+                          return TabBarView(
+                            children: [
+                              _buildNewsTab(state.authorNews),
+                              _buildNewsTab(state.recentNews),
+                            ],
+                          );
+                        }
+                        return Center(child: Text('No articles available'));
+                      },
                     ),
                   ),
                 ],
@@ -175,31 +187,25 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
     );
   }
 
-  Widget _buildNewsTab(AuthorProfileEvent event) {
-    return BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-      builder: (context, state) {
-        if (state is AuthorProfileLoading)
-          return Center(child: CircularProgressIndicator());
-        if (state is AuthorProfileError)
-          return Center(child: Text('Failed to load news: ${state.message}'));
-        if (state is AuthorProfileLoaded) {
-          return ListView.builder(
-            itemCount: state.articles.length,
-            itemBuilder: (context, index) {
-              final article = state.articles[index];
-              return ListTile(
-                leading: article['urlToImage'] != null
-                    ? Image.network(article['urlToImage'],
-                        width: 80, height: 80, fit: BoxFit.cover)
-                    : Icon(Icons.image_not_supported,
-                        size: 50, color: Colors.grey),
-                title: Text(article['title'] ?? 'No Title'),
-              );
-            },
-          );
-        }
-        return Center(child: Text('No articles available'));
+  Widget _buildNewsTab(List<dynamic> articles) {
+  if (articles.isNotEmpty) {
+    return ListView.builder(
+      key: PageStorageKey<String>('newsList'),
+      itemCount: articles.length,
+      itemBuilder: (context, index) {
+        final article = articles[index];
+        return ListTile(
+          key: ValueKey(article['id'] ?? index), 
+          leading: article['urlToImage'] != null
+              ? Image.network(article['urlToImage'],
+                  width: 80, height: 80, fit: BoxFit.cover)
+              : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+          title: Text(article['title'] ?? 'No Title'),
+        );
       },
     );
   }
+  return Center(child: Text('No articles available'));
+}
+
 }
