@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
 
+
 class Routes {
   static Route<dynamic> generateRoute(RouteSettings settings)
  {
@@ -58,6 +59,8 @@ class Routes {
         return MaterialPageRoute(builder: (_) => TrendingNewsPage());
       case RoutesName.verificationScreen:
         return MaterialPageRoute(builder: (_) => VerificationScreen(verificationId: '', phoneNumber: '',));
+      case RoutesName.latestNewsPage:
+        return MaterialPageRoute(builder: (_) => LatestNewsPage(latestNews: []));
      
       default:
         return MaterialPageRoute(

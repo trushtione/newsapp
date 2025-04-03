@@ -27,6 +27,7 @@ class NewsArticle {
   final String urlToImage;
   final String publishedAt;
   final NewsSource source;
+  final String? category;
 
   NewsArticle({
     required this.title,
@@ -35,6 +36,7 @@ class NewsArticle {
     required this.urlToImage,
     required this.publishedAt,
     required this.source,
+    required this.category,
   });
 
   factory NewsArticle.fromJson(Map<String, dynamic> json) {
@@ -44,7 +46,7 @@ class NewsArticle {
       url: json['url']?.toString() ?? '',
       urlToImage: json['urlToImage']?.toString() ?? '',
       publishedAt: json['publishedAt']?.toString() ?? '',
-      source: NewsSource.fromJson(json['source'] ?? {}),
+      source: NewsSource.fromJson(json['source'] ?? {}), category: '',
     );
   }
 

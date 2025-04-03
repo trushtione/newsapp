@@ -123,3 +123,6 @@ export 'package:news_app/features/presentation/views/explore_page.dart';
 export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_bloc.dart';
 export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
 export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
+
+
+export 'package:news_app/features/presentation/views/latest_news_page.dart';

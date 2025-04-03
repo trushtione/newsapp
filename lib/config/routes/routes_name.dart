@@ -28,4 +28,5 @@ class RoutesName {
   static const String settingsPage = 'settings_page';
   static const String trendingNewsPage = 'trending_news_page';
   static const String verificationScreen = 'verification_screen';
+  static const String latestNewsPage = 'latest_news_page';
 }
