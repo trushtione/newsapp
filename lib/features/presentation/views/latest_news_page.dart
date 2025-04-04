@@ -11,7 +11,7 @@ class LatestNewsPage extends StatefulWidget {
 
 class _LatestNewsPageState extends State<LatestNewsPage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<String> categories = ['All', 'Sports', 'Politics', 'Business', 'Health', 'Travel', 'Science','tech','money'];
+  final List<String> categories = ['All', 'Sports', 'Politics', 'Business', 'Health', 'Travel', 'Science', 'Tech', 'Money'];
 
   @override
   void initState() {
@@ -34,40 +34,52 @@ class _LatestNewsPageState extends State<LatestNewsPage> with SingleTickerProvid
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-    appBar: AppBar(
-      automaticallyImplyLeading: false,
-      backgroundColor: AppColors.backgroundColor,
-      centerTitle: false,
-      title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0), 
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              'Latest',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.backgroundColor,
+        centerTitle: false,
+        title: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: Text(
+            'Latest News',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textColor,
             ),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context); 
-              },
-              child: const Text(
-                'See Less',
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 24.0),
+            child: TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(
+                'See less',
                 style: TextStyle(
-                  color: AppColors.textColor,
+                  color: AppColors.textColor
                 ),
               ),
             ),
-          ],
-        ),
-      ),
-        bottom: TabBar(
-          controller: _tabController,
-          isScrollable: true,
-          indicatorColor: AppColors.primaryColor,
-          labelColor: AppColors.primaryColor,
-          unselectedLabelColor: AppColors.darkGrey,
-          tabs: categories.map((category) => Tab(text: category)).toList(),
+          ),
+        ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(50.0),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TabBar(
+                controller: _tabController,
+                isScrollable: true,
+                indicatorColor: AppColors.primaryColor,
+                labelColor: AppColors.primaryColor,
+                unselectedLabelColor: AppColors.darkGrey,
+                labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                tabs: categories.map((category) => Tab(text: category)).toList(),
+              ),
+            ),
+          ),
         ),
       ),
       body: Padding(
@@ -77,28 +89,72 @@ class _LatestNewsPageState extends State<LatestNewsPage> with SingleTickerProvid
           children: categories.map((category) {
             final filteredNews = _filterNews(category);
             return ListView.builder(
-              padding: EdgeInsets.all(16.0),
+              padding: const EdgeInsets.only(top: 16.0),
               itemCount: filteredNews.length,
               itemBuilder: (context, index) {
                 final article = filteredNews[index];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16.0),
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(article.title),
-                    subtitle: Text(article.description ?? ''),
-                    leading: article.urlToImage != null
-                        ? SizedBox(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (article.urlToImage != null)
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8.0),
+                          child: Image.network(
+                            article.urlToImage,
                             width: 100,
-                            child: Image.network(
-                              article.urlToImage,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Icon(Icons.error);
-                              },
+                            height: 80,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+                          ),
+                        ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              article.category?.toUpperCase() ?? '',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryColor,
+                              ),
                             ),
-                          )
-                        : null,
+                            const SizedBox(height: 4),
+                            Text(
+                              article.title,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                const Icon(Icons.public, size: 14, color: Colors.grey),
+                                const SizedBox(width: 4),
+                                Text(
+                                  article.source.name,
+                                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                                ),
+                                const SizedBox(width: 10),
+                                const Icon(Icons.access_time, size: 14, color: Colors.grey),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${article.publishedTime} ago',
+                                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 );
               },

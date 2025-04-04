@@ -136,7 +136,10 @@ class _HomePageState extends State<Homepage> {
                                               context,
                                               RoutesName.trendingNewsPage);
                                         },
-                                        child: Text('See All'),
+                                        child: Text(
+                                          'See All',
+                                          style: TextStyle(color: AppColors.textColor),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -212,7 +215,10 @@ class _HomePageState extends State<Homepage> {
                                               context,
                                               RoutesName.latestNewsPage);
                                         },
-                                        child: Text('See All'),
+                                        child: Text(
+                                          'See All',
+                                          style: TextStyle(color: AppColors.textColor),
+                                        ),
                                       ),
                                     ],
                                   ),
