@@ -1,0 +1,2 @@
+const String supabaseUrl = 'https://idsfrcrrdlnkuoirclpm.supabase.co';
+const String supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkc2ZyY3JyZGxua3VvaXJjbHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NTgxODIsImV4cCI6MjA1OTIzNDE4Mn0.SnXSDJQ7kZqTi7kZHJ8f77tR6tJb2hYnYA7r9K8IcC8';
