@@ -1,4 +1,14 @@
-import 'package:news_app/export.dart';
+import 'dart:io';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:news_app/config/routes/routes_name.dart';
+import 'package:news_app/features/domain/entities/colors.dart';
+import 'package:news_app/features/presentation/Widgets/custom_button.dart';
+import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
+import 'package:supabase/supabase.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FillProfileScreen extends StatefulWidget {
   const FillProfileScreen({Key? key}) : super(key: key);
@@ -16,13 +26,15 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   final TextEditingController _bioController = TextEditingController();
   final TextEditingController _websiteController = TextEditingController();
   File? _imageFile;
+  
 
   @override
   void initState() {
     super.initState();
     _loadUserProfile();
   }
-    @override
+
+  @override
   void dispose() {
     _usernameController.dispose();
     _fullNameController.dispose();
@@ -34,14 +46,18 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   void _loadUserProfile() async {
-    User? user = FirebaseAuth.instance.currentUser;
+    firebase_auth.User? user = firebase_auth.FirebaseAuth.instance.currentUser;
     if (user == null) {
       print('User not authenticated');
+      Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
       return;
     }
 
     try {
-      DocumentSnapshot userData = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+      DocumentSnapshot userData = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
       if (!userData.exists) {
         print('Creating new user profile');
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
@@ -66,8 +82,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         _bioController.text = data['bio']?.toString().trim() ?? '';
         _websiteController.text = data['website']?.toString().trim() ?? '';
 
-      
-        if (data['profileImage'] != null && data['profileImage'].toString().isNotEmpty) {
+        if (data['profileImage'] != null &&
+            data['profileImage'].toString().isNotEmpty) {
           _imageFile = File(data['profileImage']);
         }
       });
@@ -90,17 +106,24 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   Future<String?> _uploadImage(File imageFile) async {
     try {
-      User? user = FirebaseAuth.instance.currentUser;
+      firebase_auth.User? user =
+          firebase_auth.FirebaseAuth.instance.currentUser;
       if (user == null) return null;
 
-      String filePath = 'profile_images/${user.uid}.jpg';
-      UploadTask uploadTask = FirebaseStorage.instance.ref(filePath).putFile(imageFile);
+      final supabase = Supabase.instance.client;
+      String filePath = 'profile-images/${user.uid}.jpg';
+      final bytes = imageFile.readAsBytesSync();
+      final response = await supabase.storage
+          .from('profile-images')
+          .uploadBinary(
+              filePath, bytes,
+              fileOptions:
+                  const FileOptions(cacheControl: '3600', upsert: true));
 
-      TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
-      if (snapshot.state == TaskState.success) {
-        return await snapshot.ref.getDownloadURL();
+      if (response.isNotEmpty) {
+        return supabase.storage.from('profile-images').getPublicUrl(filePath);
       } else {
-        throw Exception("Upload failed");
+        throw Exception("Upload failed: Empty response");
       }
     } catch (e) {
       print("Image upload failed: $e");
@@ -110,24 +133,25 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   void _submitProfile() async {
     if (_formKey.currentState!.validate()) {
-      User? user = FirebaseAuth.instance.currentUser;
+      firebase_auth.User? user =
+          firebase_auth.FirebaseAuth.instance.currentUser;
       if (user != null) {
         String? imageUrl;
         if (_imageFile != null) {
-          imageUrl = await _uploadImage(_imageFile!);
-        }
+        imageUrl = await _uploadImage(_imageFile!);
+      }
 
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-          'username': _usernameController.text,
-          'fullName': _fullNameController.text,
-          'email': _emailController.text,
-          'phone': _phoneController.text,
+          'username': _usernameController.text.trim(),
+          'fullName': _fullNameController.text.trim(),
+          'email': _emailController.text.trim(),
+          'phone': _phoneController.text.trim(),
           'profileImage': imageUrl ?? '',
-          'bio': _bioController.text,
-          'website': _websiteController.text,
+          'bio': _bioController.text.trim(),
+          'website': _websiteController.text.trim(),
         }, SetOptions(merge: true));
 
-       Navigator.pushReplacementNamed(context, RoutesName.homepage);
+        Navigator.pushReplacementNamed(context, RoutesName.homepage);
       }
     }
   }
@@ -225,12 +249,18 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              _buildTextField("Username", _usernameController, validator: _validateUsername),
-              _buildTextField("Full Name", _fullNameController, validator: _validateFullName),
-              _buildTextField("Email Address", _emailController, validator: _validateEmail),
-              _buildTextField("Phone Number", _phoneController, validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
-              _buildTextField("Bio", _bioController,validator: _validateBio),
-              _buildTextField("Website", _websiteController, validator: _validateWebsite),
+              _buildTextField("Username", _usernameController,
+                  validator: _validateUsername),
+              _buildTextField("Full Name", _fullNameController,
+                  validator: _validateFullName),
+              _buildTextField("Email Address", _emailController,
+                  validator: _validateEmail),
+              _buildTextField("Phone Number", _phoneController,
+                  validator: _validatePhoneNumber,
+                  keyboardType: TextInputType.phone),
+              _buildTextField("Bio", _bioController, validator: _validateBio),
+              _buildTextField("Website", _websiteController,
+                  validator: _validateWebsite),
             ],
           ),
         ),
@@ -246,8 +276,9 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   Widget _buildTextField(String label, TextEditingController controller,
-      {bool isRequired = true, String? Function(String?)? validator, TextInputType keyboardType = TextInputType.text})
-       {
+      {bool isRequired = true,
+      String? Function(String?)? validator,
+      TextInputType keyboardType = TextInputType.text}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -264,7 +295,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         CustomTextField(
           controller: controller,
           validator: validator,
-          keyboardType: keyboardType, 
+          keyboardType: keyboardType,
         ),
         const SizedBox(height: 16),
       ],
@@ -272,33 +303,41 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   String? _validateUsername(String? value) {
-    if (value == null || value.trim().isEmpty) return "Username cannot be empty";
+    if (value == null || value.trim().isEmpty)
+      return "Username cannot be empty";
     if (value.length < 3) return "Username must be at least 3 characters";
     return null;
   }
 
   String? _validateFullName(String? value) {
-    if (value == null || value.trim().isEmpty) return "Full Name cannot be empty";
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return "Only letters and spaces allowed";
+    if (value == null || value.trim().isEmpty)
+      return "Full Name cannot be empty";
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
+      return "Only letters and spaces allowed";
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) return "Email cannot be empty";
     value = value.trim();
-    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value)) return "Enter a valid email";
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+        .hasMatch(value)) return "Enter a valid email";
     return null;
   }
 
   String? _validatePhoneNumber(String? value) {
-    if (value == null || value.trim().isEmpty) return "Phone Number cannot be empty";
-    if (!RegExp(r"^\d{10}$").hasMatch(value)) return "Enter a valid 10-digit phone number";
+    if (value == null || value.trim().isEmpty)
+      return "Phone Number cannot be empty";
+    if (!RegExp(r"^\d{10}$").hasMatch(value))
+      return "Enter a valid 10-digit phone number";
     return null;
   }
+
   String? _validateBio(String? value) {
     if (value == null || value.trim().isEmpty) return "Bio cannot be empty";
     return null;
   }
+
   String? _validateWebsite(String? value) {
     if (value == null || value.trim().isEmpty) return "Website cannot be empty";
     return null;
