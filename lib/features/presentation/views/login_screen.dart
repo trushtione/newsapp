@@ -90,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
         },
         child: LayoutBuilder(
           builder: (context, constraints) => Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 8.0),
             alignment: Alignment.center,
             child: SingleChildScrollView(
               child: Form(
