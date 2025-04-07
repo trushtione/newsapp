@@ -11,12 +11,49 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailidController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  final storage = FlutterSecureStorage();
   bool isPasswordVisible = false;
   bool isRememberMeChecked = false;
   final String passwordPattern =
       r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
   final String emailPattern =
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+
+      @override
+  void initState() {
+    super.initState();
+    _loadSavedCredentials();
+  }
+  Future<void> _loadSavedCredentials() async {
+    final savedEmail = await storage.read(key: 'email');
+    final savedPassword = await storage.read(key: 'password');
+    final remember = await storage.read(key: 'rememberMe');
+
+    if (savedEmail != null && savedPassword != null && remember == 'true') {
+      setState(() {
+        _emailidController.text = savedEmail;
+        _passwordController.text = savedPassword;
+        isRememberMeChecked = true;
+      });
+
+      context.read<AuthBloc>().add(
+            LoginSubmitted(
+              email: savedEmail,
+              password: savedPassword,
+            ),
+          );
+    }
+  }
+  Future<void> _saveCredentials(String email, String password) async {
+    await storage.write(key: 'email', value: email);
+    await storage.write(key: 'password', value: password);
+    await storage.write(key: 'rememberMe', value: isRememberMeChecked.toString());
+  }
+  Future<void> _clearCredentials() async {
+    await storage.delete(key: 'email');
+    await storage.delete(key: 'password');
+    await storage.delete(key: 'rememberMe');
+  }
   @override
   void dispose() {
     _emailidController.dispose();
@@ -34,8 +71,16 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
+        listener: (context, state) async {
           if (state is AuthSuccess || state is AuthGoogleSuccess) {
+            if (isRememberMeChecked) {
+              await _saveCredentials(
+                _emailidController.text.trim(),
+                _passwordController.text.trim(),
+              );
+            } else {
+              await _clearCredentials();
+            }
             Navigator.pushReplacementNamed(context, RoutesName.homepage);
           } else if (state is AuthFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -196,8 +241,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 20),
                     CustomButton(
                       text: 'Login',
-                      onPressed: () {
+                      onPressed: () async {
                         if (_formKey.currentState!.validate()) {
+                          final prefs = await SharedPreferences.getInstance();
+
+                          if (isRememberMeChecked) {
+                            await prefs.setBool('isRemembered', true);
+                            await prefs.setString(
+                                'email', _emailidController.text.trim());
+                            await prefs.setString(
+                                'password', _passwordController.text.trim());
+                          } else {
+                            await prefs.remove('isRemembered');
+                            await prefs.remove('email');
+                            await prefs.remove('password');
+                          }
+
                           context.read<AuthBloc>().add(
                                 LoginSubmitted(
                                   email: _emailidController.text.trim(),
