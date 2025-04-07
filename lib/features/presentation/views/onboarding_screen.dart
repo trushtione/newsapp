@@ -45,6 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
       body: SafeArea(
         top: false,
         child: Column(
@@ -118,7 +119,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       ? AppColors.primaryColor
                                       : AppColors.backgroundColor,
                                   side:
-                                      BorderSide(color: AppColors.subTextColor),
+                                      BorderSide(color: AppColors.backgroundColor),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(6),
                                   ),
@@ -129,7 +130,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   style: TextStyle(
                                     color: isBackSelected
                                         ? AppColors.backgroundColor
-                                        : AppColors.textColor,
+                                        : AppColors.lightGrey,
                                   ),
                                 ),
                               ),
