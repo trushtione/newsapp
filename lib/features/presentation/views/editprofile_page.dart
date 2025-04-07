@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:news_app/export.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class EditprofilePage extends StatefulWidget {
   const EditprofilePage({Key? key}) : super(key: key);
@@ -35,7 +37,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
   }
 
   void _loadUserProfile() async {
-    User? user = FirebaseAuth.instance.currentUser;
+    firebase_auth.User? user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       print('User not authenticated');
       return;
@@ -94,18 +96,24 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   Future<String?> _uploadImage(File imageFile) async {
     try {
-      User? user = FirebaseAuth.instance.currentUser;
+      firebase_auth.User? user =
+          firebase_auth.FirebaseAuth.instance.currentUser;
       if (user == null) return null;
 
-      String filePath = 'profile_images/${user.uid}.jpg';
-      UploadTask uploadTask =
-          FirebaseStorage.instance.ref(filePath).putFile(imageFile);
+      final supabase = Supabase.instance.client;
+      String filePath = 'profile-images/${user.uid}.jpg';
+      final bytes = imageFile.readAsBytesSync();
+      final response = await supabase.storage
+          .from('profile-images')
+          .uploadBinary(
+              filePath, bytes,
+              fileOptions:
+                  const FileOptions(cacheControl: '3600', upsert: true));
 
-      TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
-      if (snapshot.state == TaskState.success) {
-        return await snapshot.ref.getDownloadURL();
+      if (response.isNotEmpty) {
+        return supabase.storage.from('profile-images').getPublicUrl(filePath);
       } else {
-        throw Exception("Upload failed");
+        throw Exception("Upload failed: Empty response");
       }
     } catch (e) {
       print("Image upload failed: $e");
@@ -115,7 +123,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   void _submitProfile() async {
     if (_formKey.currentState!.validate()) {
-      User? user = FirebaseAuth.instance.currentUser;
+      firebase_auth.User? user = FirebaseAuth.instance.currentUser;
       if (user != null) {
         String? imageUrl;
         if (_imageFile != null) {
