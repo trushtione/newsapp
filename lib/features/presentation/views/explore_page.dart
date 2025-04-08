@@ -12,7 +12,6 @@ class ExplorePage extends StatefulWidget {
 }
 
 class _ExplorePageState extends State<ExplorePage> {
-  int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
   @override
@@ -38,104 +37,195 @@ class _ExplorePageState extends State<ExplorePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: AppColors.backgroundColor,
-        centerTitle: false,
-        title: const Text(
-          'Explore',
-          style: TextStyle(
-            color: AppColors.textColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 30,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(70),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 24, top: 24),
+          child: AppBar(
+            backgroundColor: AppColors.backgroundColor,
+            automaticallyImplyLeading: false,
+            centerTitle: false,
+            title: const Text(
+              'Explore',
+              style: TextStyle(
+                color: AppColors.textColor,
+                fontWeight: FontWeight.bold,
+                fontSize: 30,
+              ),
+            ),
           ),
         ),
       ),
-      body: BlocBuilder<ExploreBloc, ExploreState>(
-        builder: (context, state) {
-          if (state is ExploreLoading) {
-            return Center(child: CircularProgressIndicator());
-          } else if (state is ExploreLoaded) {
-            return SingleChildScrollView(
-              child: Column(
-                children: [
-                  _buildSectionHeader('Topics', () {}),
-                  _buildNewsList(state.topicNews, false),
-                  _buildSectionHeader('Popular Topics', () {}),
-                  _buildNewsList(state.popularTopicNews, false),
-                ],
-              ),
-            );
-          } else if (state is ExploreError) {
-            return Center(child: Text('Error: ${state.message}'));
-          }
-          return Center(child: Text('No data available'));
-        },
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+        child: BlocBuilder<ExploreBloc, ExploreState>(
+          builder: (context, state) {
+            if (state is ExploreLoading) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state is ExploreLoaded) {
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildSectionHeader('Topics'),
+                    _buildTopicList(state.topicList),
+                    _buildSectionHeader('Popular Topics'),
+                    _buildNewsList(state.popularTopicNews, false),
+                  ],
+                ),
+              );
+            } else if (state is ExploreError) {
+              return Center(child: Text('Error: ${state.message}'));
+            }
+            return Center(child: Text('No data available'));
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildSectionHeader(String title, VoidCallback onSeeAllPressed) {
+  Widget _buildSectionHeader(String title) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(
             title,
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          TextButton(
-            onPressed: onSeeAllPressed,
-            child: Text('See all', style: TextStyle(color: AppColors.primaryColor)),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildNewsList(List<NewsArticle> newsList, bool isTrending) {
-    return SizedBox(
-      height: isTrending ? 200 : 400,
+  Widget _buildTopicList(List<Map<String, dynamic>> topics) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16.0), 
+    child: Container(
+      height: 220, 
       child: ListView.builder(
-        scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
-        itemCount: newsList.length,
+        scrollDirection: Axis.vertical,
+        itemCount: topics.length,
         itemBuilder: (context, index) {
-          final news = newsList[index];
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Image.network(
-                  news.urlToImage.isNotEmpty ? news.urlToImage : 'https://via.placeholder.com/150',
-                  height: 120,
-                  width: 200,
+          final topic = topics[index];
+    
+          return StatefulBuilder(
+            builder: (context, setStateBtn) {
+              bool isSaved = topic['isSaved'] ?? false;
+    
+              return ListTile(
+                contentPadding: EdgeInsets.symmetric(horizontal: 0),
+                leading: Image.asset(
+                  topic['image'],
+                  width: 60,
+                  height: 60,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 120,
-                      width: 200,
-                      color: Colors.grey,
-                      child: Icon(Icons.error, color: Colors.red),
-                    );
-                  },
                 ),
-                SizedBox(height: 8),
-                Text(
-                  news.title,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                title: Text(
+                  topic['title'],
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text(
+                  topic['description'] ?? 'No description available',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                Text(
-                  news.source.name,
-                  style: TextStyle(fontSize: 12, color: AppColors.subTextColor),
+                trailing: OutlinedButton(
+                  onPressed: () {
+                    setStateBtn(() {
+                      topic['isSaved'] = !isSaved;
+                    });
+                  },
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: isSaved
+                        ? AppColors.primaryColor
+                        : AppColors.backgroundColor,
+                    side: BorderSide(color: AppColors.primaryColor),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                  child: Text(
+                    isSaved ? 'Saved' : 'Save',
+                    style: TextStyle(
+                      color: isSaved
+                          ? AppColors.backgroundColor
+                          : AppColors.primaryColor,
+                    ),
+                  ),
                 ),
-              ],
-            ),
+              );
+            },
           );
         },
+      ),
+    ),
+  );
+}
+
+
+  Widget _buildNewsList(List<NewsArticle> newsList, bool isTrending) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: SizedBox(
+        height: isTrending ? 200 : 400,
+        child: ListView.builder(
+          scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
+          itemCount: newsList.length,
+          itemBuilder: (context, index) {
+            final news = newsList[index];
+            final isTopic = news.urlToImage.startsWith('assets/');
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  isTopic
+                      ? Image.asset(
+                          news.urlToImage,
+                          height: 120,
+                          width: 200,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.network(
+                          news.urlToImage.isNotEmpty
+                              ? news.urlToImage
+                              : 'https://via.placeholder.com/150',
+                          height: 120,
+                          width: 200,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              height: 120,
+                              width: 200,
+                              color: Colors.grey,
+                              child: Icon(Icons.error, color: Colors.red),
+                            );
+                          },
+                        ),
+                  SizedBox(height: 8),
+                  Text(
+                    news.title,
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    news.source.name,
+                    style:
+                        TextStyle(fontSize: 12, color: AppColors.subTextColor),
+                  ),
+                  if (!isTopic && news.source.name.isNotEmpty)
+                    Text(
+                      news.source.name,
+                      style: TextStyle(
+                          fontSize: 12, color: AppColors.subTextColor),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -18,14 +18,14 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     try {
       print("Fetching news articles..."); 
 
-      List<NewsArticle> topics = [];
+      List<Map<String, dynamic>> topics = [];
       List<NewsArticle> popularTopics = [];
 
       try {
-        topics = await exploreRepository.fetchTopic();
-        print("Fetched ${topics.length} topic articles");
+        topics = exploreRepository.getTopics();
+        print("Fetched ${topics.length} static topics");
       } catch (e) {
-        print("Error fetching topics: $e");
+        print("Error fetching static topics: $e");
       }
 
       try {
@@ -38,7 +38,7 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
       if (topics.isEmpty && popularTopics.isEmpty) {
         emit(ExploreError("No news found."));
       } else {
-        emit(ExploreLoaded(topicNews: topics, popularTopicNews: popularTopics));
+        emit(ExploreLoaded(topicList: topics, popularTopicNews: popularTopics));
       }
     } catch (e) {
       print("Error fetching news: $e");

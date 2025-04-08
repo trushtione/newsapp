@@ -14,14 +14,15 @@ class ExploreLoading extends ExploreState {}
 
 class ExploreLoaded extends ExploreState {
 
-  final List<NewsArticle> topicNews;
+  final List<Map<String, dynamic>> topicList;
 
   final List<NewsArticle> popularTopicNews;
 
+  
 
-
-  ExploreLoaded({required this.topicNews, required this.popularTopicNews});
-
+  ExploreLoaded({required this.topicList, required this.popularTopicNews});
+  @override
+  List<Object> get props => [topicList, popularTopicNews];
 }
 class ExploreError extends ExploreState {
   final String message;

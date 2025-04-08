@@ -60,7 +60,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute: RoutesName.editprofilePage,
+        initialRoute: RoutesName.explorePage,
         onGenerateRoute: Routes.generateRoute,
       ),
     );
