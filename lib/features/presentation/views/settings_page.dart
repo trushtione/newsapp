@@ -8,13 +8,23 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  bool isDarkMode = true;
+  bool isDarkMode = false;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthLoggedOut) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            RoutesName.loginScreen,
+            (route) => false,
+          );
+        } 
+      },
+  child:  MaterialApp(
       debugShowCheckedModeBanner: false,
-     theme: ThemeData.light(),
+      theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: Scaffold(
@@ -31,27 +41,40 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(16.0),
           children: [
             ListTile(
-              leading: Image.asset('assets/notification.png',color: isDarkMode ? Colors.white : Colors.black,),
+              leading: Image.asset(
+                'assets/notification.png',
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
               title: const Text('Notification'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
-                Navigator.pushReplacementNamed(context, RoutesName.notificationPage);
+                Navigator.pushReplacementNamed(
+                    context, RoutesName.notificationPage);
               },
             ),
             ListTile(
-              leading: Image.asset('assets/security.png',color: isDarkMode ? Colors.white : Colors.black,),
+              leading: Image.asset(
+                'assets/security.png',
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
               title: const Text('Security'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {},
             ),
             ListTile(
-              leading: Image.asset('assets/help.png',color: isDarkMode ? Colors.white : Colors.black,),
+              leading: Image.asset(
+                'assets/help.png',
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
               title: const Text('Help'),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {},
             ),
             SwitchListTile(
-              secondary: Image.asset('assets/darkmode.png',color: isDarkMode ? Colors.white : Colors.black,),
+              secondary: Image.asset(
+                'assets/darkmode.png',
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
               title: const Text('Dark Mode'),
               value: isDarkMode,
               onChanged: (bool value) {
@@ -66,13 +89,19 @@ class _SettingsPageState extends State<SettingsPage> {
               },
             ),
             ListTile(
-              leading: Image.asset('assets/logout.png',color: isDarkMode ? Colors.white : Colors.black,),
+              leading: Image.asset(
+                'assets/logout.png',
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
               title: const Text('Logout'),
-              onTap: () {},
+              onTap: () {
+                context.read<AuthBloc>().add(AuthLogoutRequested());
+              },
             ),
           ],
         ),
       ),
+    ),
     );
   }
 }

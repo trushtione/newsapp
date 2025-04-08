@@ -27,4 +27,4 @@ class AuthProfileIncomplete extends AuthState {
   final User user;
   AuthProfileIncomplete(this.user);
 }
-
+class AuthLoggedOut extends AuthState {}

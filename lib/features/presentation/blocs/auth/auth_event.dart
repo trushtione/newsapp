@@ -30,5 +30,5 @@ class SignupButtonPressed extends AuthEvent {
   List<Object> get props => [email, password];
 }
 class GoogleSignInRequested extends AuthEvent {}
-
+class AuthLogoutRequested extends AuthEvent {}
 

@@ -10,6 +10,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<SignupSubmitted>(_onSignupSubmitted);
     on<SignupButtonPressed>(_onSignupButtonPressed);
     on<GoogleSignInRequested>(_onGoogleSignInRequested);
+    on<AuthLogoutRequested>(_onLogoutRequested);
   }
 
   Future<void> _onLoginSubmitted(
@@ -93,6 +94,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthFailure("Google sign-in error: ${e.toString()}"));
   }
 }
+Future<void> _onLogoutRequested(
+      AuthLogoutRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      await _auth.signOut(); 
+
+     
+      if (await _googleSignIn.isSignedIn()) {
+        await _googleSignIn.signOut();
+      }
+
+      emit(AuthLoggedOut()); 
+    } catch (e) {
+      emit(AuthFailure("Logout failed: ${e.toString()}"));
+    }
+  }
 }
 
 
