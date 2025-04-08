@@ -40,107 +40,109 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onPressed: () => Navigator.pop(context),
           ),
         ),
-        body: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Forgot\nPassword ?",
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textColor,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Forgot\nPassword ?",
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textColor,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  "Don’t worry! It happens. Please enter the",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: AppColors.textColor,
+                  const SizedBox(height: 10),
+                  const Text(
+                    "Don’t worry! It happens. Please enter the",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: AppColors.textColor,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  "address associated with your account.",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: AppColors.textColor,
+                  const SizedBox(height: 10),
+                  const Text(
+                    "address associated with your account.",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: AppColors.textColor,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 30),
-                const Text(
-                  "Email ID / Mobile number",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textColor,
+                  const SizedBox(height: 30),
+                  const Text(
+                    "Email ID / Mobile number",
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textColor,
+                    ),
                   ),
-                ),
-                CustomTextField(
-                  controller: _controller,
-                  validator: _validateInput,
-                ),
-                const Spacer(),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                ),
-                BlocConsumer<AuthVerificationBloc, AuthVerificationState>(
-                  listener: (context, state) {
-                    if (state is AuthVerificationCodeSent) {
-                      Navigator.pushNamed(
-                        context,
-                        RoutesName.verificationScreen,
-                        arguments: {
-                          'verificationId': state.verificationId,
-                          'phoneNumber': _controller.text.toString(),
+                  CustomTextField(
+                    controller: _controller,
+                    validator: _validateInput,
+                  ),
+                  const Spacer(),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                  ),
+                  BlocConsumer<AuthVerificationBloc, AuthVerificationState>(
+                    listener: (context, state) {
+                      if (state is AuthVerificationCodeSent) {
+                        Navigator.pushNamed(
+                          context,
+                          RoutesName.verificationScreen,
+                          arguments: {
+                            'verificationId': state.verificationId,
+                            'phoneNumber': _controller.text.toString(),
+                          },
+                        );
+                      } else if (state is AuthVerificationSuccess) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(state.message)),
+                        );
+                      } else if (state is AuthVerificationFailure) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(state.error)),
+                        );
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is AuthVerificationLoading) {
+                        return CircularProgressIndicator();
+                      }
+                      return CustomButton(
+                        text: "Submit",
+                        onPressed: () {
+                          if (_formKey.currentState?.validate() ?? false) {
+                            String input = _controller.text.trim();
+                            final emailRegex = RegExp(
+                                r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
+                            final mobileRegex = RegExp(r'^\+\d{1,14}$');
+          
+                            if (mobileRegex.hasMatch(input)) {
+                              context
+                                  .read<AuthVerificationBloc>()
+                                  .add(SendVerificationCode(input));
+                            } else if (emailRegex.hasMatch(input)) {
+                              context
+                                  .read<AuthVerificationBloc>()
+                                  .add(SendPasswordResetEmail(input));
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text("Invalid input")),
+                              );
+                            }
+                          }
                         },
                       );
-                    } else if (state is AuthVerificationSuccess) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.message)),
-                      );
-                    } else if (state is AuthVerificationFailure) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.error)),
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state is AuthVerificationLoading) {
-                      return CircularProgressIndicator();
-                    }
-                    return CustomButton(
-                      text: "Submit",
-                      onPressed: () {
-                        if (_formKey.currentState?.validate() ?? false) {
-                          String input = _controller.text.trim();
-                          final emailRegex = RegExp(
-                              r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-                          final mobileRegex = RegExp(r'^\+\d{1,14}$');
-
-                          if (mobileRegex.hasMatch(input)) {
-                            context
-                                .read<AuthVerificationBloc>()
-                                .add(SendVerificationCode(input));
-                          } else if (emailRegex.hasMatch(input)) {
-                            context
-                                .read<AuthVerificationBloc>()
-                                .add(SendPasswordResetEmail(input));
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Invalid input")),
-                            );
-                          }
-                        }
-                      },
-                    );
-                  },
-                ),
-              ],
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
