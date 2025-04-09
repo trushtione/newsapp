@@ -8,7 +8,7 @@ class CongratulationsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
         child: Center(
           child: Column(
             children: [
