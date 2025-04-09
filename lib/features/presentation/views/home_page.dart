@@ -132,7 +132,7 @@ class _HomePageState extends State<Homepage> {
                                       ),
                                       TextButton(
                                         onPressed: () {
-                                          Navigator.pushReplacementNamed(
+                                          Navigator.pushNamed(
                                               context,
                                               RoutesName.trendingNewsPage);
                                         },

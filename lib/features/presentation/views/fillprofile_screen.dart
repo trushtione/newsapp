@@ -7,7 +7,6 @@ import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/custom_button.dart';
 import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
-import 'package:supabase/supabase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FillProfileScreen extends StatefulWidget {
@@ -162,10 +161,12 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
-          onPressed: () => Navigator.pop(context),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16.0),
+          child: IconButton(
+            icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
+            onPressed: () => Navigator.pop(context),
+          ),
         ),
         title: const Text('Fill your Profile',
             style: TextStyle(
@@ -173,10 +174,11 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
               fontSize: 20,
               fontWeight: FontWeight.bold,
             )),
+            centerTitle: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
           child: Form(
             key: _formKey,
             child: Column(
@@ -203,7 +205,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                                 onClosing: () {},
                                 builder: (context) {
                                   return Padding(
-                                    padding: const EdgeInsets.all(16.0),
+                                    padding: const EdgeInsets.all(24.0),
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -269,7 +271,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
           child: CustomButton(
             text: 'Next',
             onPressed: _submitProfile,

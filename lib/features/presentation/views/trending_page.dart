@@ -12,8 +12,6 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
   final String apiUrl =
       "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372";
   List articles = [];
-  int _selectedIndex = 0;
-  final PageController _pageController = PageController();
 
   @override
   void initState() {
@@ -30,17 +28,6 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
     }
   }
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,18 +36,23 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
         backgroundColor: AppColors.backgroundColor,
         title: const Text("Trending",
             style: TextStyle(fontWeight: FontWeight.bold)),
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.textColor),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+        centerTitle: true,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16.0),
+          child: IconButton(
+            icon: Icon(Icons.arrow_back, color: AppColors.textColor),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
         ),
         actions: [
-          IconButton(
-              icon: const Icon(Icons.more_vert, color: AppColors.textColor),
-              onPressed: () {
-              })
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: IconButton(
+                icon: const Icon(Icons.more_vert, color: AppColors.textColor),
+                onPressed: () {}),
+          )
         ],
       ),
       body: articles.isEmpty
@@ -70,11 +62,11 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
               itemBuilder: (context, index) {
                 var article = articles[index];
                 return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
                   child: Card(
+                    color: AppColors.backgroundColor,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(6)),
                     elevation: 3,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,40 +115,6 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                 );
               },
             ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: AppColors.backgroundColor,
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/home.png', 0),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/explore.png', 1),
-            label: 'Explore',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/bookmark.png', 2),
-            label: 'Bookmark',
-          ),
-          BottomNavigationBarItem(
-            icon: _buildColoredIcon('assets/profile1.png', 3),
-            label: 'Profile',
-          ),
-        ],
-        selectedItemColor: AppColors.primaryColor,
-        unselectedItemColor: AppColors.subTextColor,
-      ),
-    );
-  }
-
-  Widget _buildColoredIcon(String assetPath, int index) {
-    return Image.asset(
-      assetPath,
-      height: 24,
-      color: _selectedIndex == index ? AppColors.primaryColor : AppColors.subTextColor,
     );
   }
 }

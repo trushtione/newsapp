@@ -21,19 +21,22 @@ class BookmarkView extends StatelessWidget {
         automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
         centerTitle: false,
-        title: const Text(
-          'Bookmark',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 30,
+        title: const Padding(
+          padding: EdgeInsets.only(left: 24.0),
+          child: Text(
+            'Bookmark',
+            style: TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              fontSize: 28,
+            ),
           ),
         ),
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+            padding: EdgeInsets.symmetric(horizontal: 24.0),
             child: CustomSearchBar(
               controller: searchController,
               onChanged: (query) {
@@ -52,7 +55,7 @@ class BookmarkView extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 } else if (state is BookmarkLoaded) {
                   return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     itemCount: state.bookmarkedNews.length,
                     itemBuilder: (context, index) {
                       final news = state.bookmarkedNews[index];
@@ -79,10 +82,11 @@ class BookmarkView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Card(
+        color: AppColors.backgroundColor,
         elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: Padding(
-          padding: const EdgeInsets.all(12.0),
+          padding: const EdgeInsets.all(8.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
