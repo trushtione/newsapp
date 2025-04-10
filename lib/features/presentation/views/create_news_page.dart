@@ -1,8 +1,10 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
-import 'package:dotted_border/dotted_border.dart';
+import 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart'; 
 
 class CreateNewsPage extends StatefulWidget {
   const CreateNewsPage({Key? key}) : super(key: key);
@@ -49,23 +51,23 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
   Future<void> _showImageSourceBottomSheet() async {
     showModalBottomSheet(
       context: context,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
       ),
       builder: (context) {
         return Wrap(
           children: [
             ListTile(
-              leading: Icon(Icons.image),
-              title: Text('Gallery'),
+              leading: const Icon(Icons.image),
+              title: const Text('Gallery'),
               onTap: () {
                 Navigator.pop(context);
                 _pickCoverPhoto(ImageSource.gallery);
               },
             ),
             ListTile(
-              leading: Icon(Icons.camera_alt),
-              title: Text('Camera'),
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Camera'),
               onTap: () {
                 Navigator.pop(context);
                 _pickCoverPhoto(ImageSource.camera);
@@ -75,6 +77,46 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
         );
       },
     );
+  }
+
+  Future<void> _uploadNewsToSupabase({
+    required String title,
+    required String content,
+    required String? localImagePath,
+  }) async {
+    try {
+      String? imageUrl;
+
+      if (localImagePath != null) {
+        final file = File(localImagePath);
+        final fileExtension = file.path.split('.').last;
+        final fileName = 'cover_${const Uuid().v4()}.$fileExtension';
+
+        final storageResponse = await Supabase.instance.client.storage
+            .from('news-covers')
+            .upload(fileName, file);
+
+        imageUrl = Supabase.instance.client.storage
+            .from('news-covers')
+            .getPublicUrl(fileName);
+      }
+
+      final response = await Supabase.instance.client.from('news').insert({
+        'title': title,
+        'content': content,
+        'image_url': imageUrl,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+
+      debugPrint('News created successfully: $response');
+
+      Navigator.pushReplacementNamed(context, RoutesName.authorProfilePage);
+    } catch (e) {
+      debugPrint('Error uploading news: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to publish news')),
+      );
+    }
   }
 
   @override
@@ -95,13 +137,10 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 },
               ),
             ),
-            actions: [
+            actions: const [
               Padding(
-                padding: const EdgeInsets.only(right: 20.0),
-                child: IconButton(
-                  icon: const Icon(Icons.more_vert),
-                  onPressed: () {},
-                ),
+                padding: EdgeInsets.only(right: 20.0),
+                child: Icon(Icons.more_vert),
               ),
             ],
           ),
@@ -117,7 +156,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                         ? DottedBorder(
                             borderType: BorderType.RRect,
                             radius: const Radius.circular(6),
-                            dashPattern: [6, 4],
+                            dashPattern: const [6, 4],
                             color: AppColors.lightGrey,
                             strokeWidth: 1.5,
                             child: Container(
@@ -133,11 +172,9 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                                   Icon(Icons.add,
                                       color: AppColors.lightGrey, size: 30),
                                   SizedBox(height: 8),
-                                  Text(
-                                    'Add Cover Photo',
-                                    style:
-                                        TextStyle(color: AppColors.textColor),
-                                  ),
+                                  Text('Add Cover Photo',
+                                      style: TextStyle(
+                                          color: AppColors.textColor)),
                                 ],
                               ),
                             ),
@@ -155,39 +192,6 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                           ),
                   ),
                 ),
-
-                // GestureDetector(
-                //   onTap: _showImageSourceBottomSheet,
-                //   child: Padding(
-                //     padding: const EdgeInsets.fromLTRB(36, 8, 36, 0),
-                //     child: Container(
-                //       height: 180,
-                //       width: double.infinity,
-                //       decoration: BoxDecoration(
-                //         border: Border.all(color: AppColors.lightGrey),
-                //         borderRadius: BorderRadius.circular(6.0),
-                //         color: AppColors.lightGrey,
-                //         image: state.coverPhotoPath != null
-                //             ? DecorationImage(
-                //                 image: FileImage(File(state.coverPhotoPath!)),
-                //                 fit: BoxFit.cover,
-                //               )
-                //             : null,
-                //       ),
-                //       child: state.coverPhotoPath == null
-                //           ? Column(
-                //               mainAxisAlignment: MainAxisAlignment.center,
-                //               children: const [
-                //                 Icon(Icons.add, color: AppColors.lightGrey, size: 30),
-                //                 SizedBox(height: 8),
-                //                 Text('+ Add Cover Photo',
-                //                     style: TextStyle(color: AppColors.lightGrey)),
-                //               ],
-                //             )
-                //           : null,
-                //     ),
-                //   ),
-                // ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 34.0),
                   child: TextField(
@@ -199,9 +203,9 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(34, 0, 34, 0),
-                  child: const Divider(color: AppColors.lightGrey),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(34, 0, 34, 0),
+                  child: Divider(color: AppColors.lightGrey),
                 ),
                 Expanded(
                   child: Padding(
@@ -223,7 +227,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
           bottomNavigationBar: SafeArea(
             child: Container(
               padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 border: Border(top: BorderSide(color: AppColors.lightGrey)),
               ),
               child: Row(
@@ -251,9 +255,12 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                   ),
                   ElevatedButton(
                     onPressed: state.isPublishButtonEnabled
-                        ? () {
-                            Navigator.pushReplacementNamed(
-                                context, RoutesName.authorProfilePage);
+                        ? () async {
+                            await _uploadNewsToSupabase(
+                              title: _titleController.text.trim(),
+                              content: _contentController.text.trim(),
+                              localImagePath: _coverPhotoPath,
+                            );
                           }
                         : null,
                     style: ElevatedButton.styleFrom(
