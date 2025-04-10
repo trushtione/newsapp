@@ -18,12 +18,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+        backgroundColor: AppColors.backgroundColor,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 24.0),
+          child: IconButton(
+            icon: Icon(Icons.arrow_back),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
         ),
         actions: [
           PopupMenuButton<String>(
@@ -38,12 +43,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               PopupMenuItem(value: "Settings", child: Text("Settings")),
               PopupMenuItem(value: "Help", child: Text("Help")),
             ],
-            icon: Icon(Icons.more_vert),
+            icon: Padding(
+              padding: const EdgeInsets.only(right: 24.0),
+              child: Icon(Icons.more_vert),
+            ),
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -89,7 +97,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: AppColors.primaryColor,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     onPressed: () {
@@ -116,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: AppColors.primaryColor,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     onPressed: () {},

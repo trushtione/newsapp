@@ -152,11 +152,14 @@ class _EditProfilePageState extends State<EditprofilePage> {
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
-          onPressed: () => Navigator.pop(context),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 24.0),
+          child: IconButton(
+            icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
+            onPressed: () => Navigator.pop(context),
+          ),
         ),
+        centerTitle: true,
         title: const Text('EditprofilePage',
             style: TextStyle(
               color: AppColors.textColor,
@@ -164,14 +167,17 @@ class _EditProfilePageState extends State<EditprofilePage> {
               fontWeight: FontWeight.bold,
             )),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.check, color: AppColors.textColor),
-            onPressed: _submitProfile,
+          Padding(
+            padding: const EdgeInsets.only(right: 24.0),
+            child: IconButton(
+              icon: const Icon(Icons.check, color: AppColors.textColor),
+              onPressed: _submitProfile,
+            ),
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
         child: Form(
           key: _formKey,
           child: Column(

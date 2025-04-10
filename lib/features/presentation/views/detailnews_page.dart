@@ -11,20 +11,26 @@ class NewsScreen extends StatelessWidget {
         backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
           backgroundColor: AppColors.backgroundColor,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 18.0),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
           ),
           actions: [
             IconButton(
               icon: Image.asset('assets/details_share.png'),
               onPressed: () {},
             ),
-            IconButton(
-              icon: Image.asset('assets/three.png'),
-              onPressed: () {},
+            Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: IconButton(
+                icon: Image.asset('assets/three.png'),
+                onPressed: () {},
+              ),
             ),
           ],
         ),
@@ -35,7 +41,7 @@ class NewsScreen extends StatelessWidget {
             } else if (state is DetailsLoaded) {
               return SingleChildScrollView(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -74,9 +80,9 @@ class NewsScreen extends StatelessWidget {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primaryColor,
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 20, vertical: 5),
+                                  horizontal: 24),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                             ),
                             child: const Text(
@@ -91,7 +97,7 @@ class NewsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(6),
                         child: Image.asset(
                           'assets/dummy_news.png',
                           width: double.infinity,
@@ -151,7 +157,7 @@ class NewsScreen extends StatelessWidget {
         bottomNavigationBar: BottomAppBar(
           color: AppColors.backgroundColor,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

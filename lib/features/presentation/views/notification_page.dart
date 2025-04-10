@@ -9,7 +9,7 @@ class NotificationPage extends StatefulWidget {
 class _NotificationPageState extends State<NotificationPage> {
   @override
   void initState() {
-    super.initState();
+    super.initState(); 
     Future.microtask(() {
       context.read<NotificationBloc>().add(FetchNotifications());
     });
@@ -38,11 +38,15 @@ class _NotificationPageState extends State<NotificationPage> {
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
-        leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: AppColors.textColor),
-            onPressed: () {
-              Navigator.pop(context);
-            }),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 28.0),
+          child: IconButton(
+              icon: Icon(Icons.arrow_back, color: AppColors.textColor),
+              onPressed: () {
+                Navigator.pop(context);
+              }),
+        ),
+        centerTitle: true,
         title: Text(
           "Notification",
           style: TextStyle(
@@ -65,7 +69,10 @@ class _NotificationPageState extends State<NotificationPage> {
               PopupMenuItem(value: "mark_all_read", child: Text("Mark all as read")),
               PopupMenuItem(value: "clear_all", child: Text("Clear all")),
             ],
-            icon: Icon(Icons.more_vert, color: AppColors.textColor),
+            icon: Padding(
+              padding: const EdgeInsets.only(right: 24.0),
+              child: Icon(Icons.more_vert, color: AppColors.textColor),
+            ),
           ),
         ],
       ),
@@ -75,7 +82,7 @@ class _NotificationPageState extends State<NotificationPage> {
             return Center(child: CircularProgressIndicator());
           } else if (state is NotificationLoaded) {
             return ListView.builder(
-              padding: EdgeInsets.symmetric(horizontal: 24.0),
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
               physics: AlwaysScrollableScrollPhysics(),
               itemCount: state.notifications.length,
               itemBuilder: (context, index) {
@@ -90,7 +97,7 @@ class _NotificationPageState extends State<NotificationPage> {
                   children: [
                     if (isNewDate)
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 0, 8),
                         child: Text(
                           date,
                           style: TextStyle(
@@ -100,57 +107,59 @@ class _NotificationPageState extends State<NotificationPage> {
                           ),
                         ),
                       ),
-                    Card(
-                      margin: EdgeInsets.symmetric(vertical: 8.0),
-                      elevation: 2,
-                      color: AppColors.backgroundColor, 
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          radius: 24,
-                          backgroundColor: AppColors.backgroundColor, 
-                          child: ClipOval(
-                            child: CachedNetworkImage(
-                              imageUrl: notification.urlToImage.isNotEmpty &&
-                                      notification.urlToImage != ''
-                                  ? notification.urlToImage
-                                  : '', 
-                              fit: BoxFit.cover,
-                              width: 48, 
-                              height: 48,
-                              placeholder: (context, url) =>
-                                  CircularProgressIndicator(),
-                              errorWidget: (context, url, error) =>
-                                  Icon(Icons.article, size: 24),
-                            ),
-                          ),
-                        ),
-                        title: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                notification.source != null &&
-                                        notification.source.name != null
-                                    ? notification.source.name
-                                    : "Unknown Source",
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      child: Card(
+                        elevation: 2,
+                        color: AppColors.backgroundColor, 
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            radius: 24,
+                            backgroundColor: AppColors.backgroundColor, 
+                            child: ClipOval(
+                              child: CachedNetworkImage(
+                                imageUrl: notification.urlToImage.isNotEmpty &&
+                                        notification.urlToImage != ''
+                                    ? notification.urlToImage
+                                    : '', 
+                                fit: BoxFit.cover,
+                                width: 48, 
+                                height: 48,
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.article, size: 24),
                               ),
                             ),
-                            PopupMenuButton(
-                              onSelected: (value) {
-                                  if (value == "delete") {
-                                    context.read<NotificationBloc>().add(DeleteNotification(index));
-                                  }
-                                },
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: "delete",
-                                  child: Text("Delete"),
+                          ),
+                          title: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  notification.source != null &&
+                                          notification.source.name != null
+                                      ? notification.source.name
+                                      : "Unknown Source",
+                                  style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
-                              ],
-                              icon: Icon(Icons.more_vert),
-                            ),
-                          ],
+                              ),
+                              PopupMenuButton(
+                                onSelected: (value) {
+                                    if (value == "delete") {
+                                      context.read<NotificationBloc>().add(DeleteNotification(index));
+                                    }
+                                  },
+                                itemBuilder: (context) => [
+                                  PopupMenuItem(
+                                    value: "delete",
+                                    child: Text("Delete"),
+                                  ),
+                                ],
+                                icon: Icon(Icons.more_vert),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

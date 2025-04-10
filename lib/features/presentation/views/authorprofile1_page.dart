@@ -22,19 +22,23 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: AppColors.backgroundColor,
+        centerTitle: true,
         title: Text("Profile"),
         actions: [
-          IconButton(
-            icon: Image.asset('assets/setting.png',
-                width: 25, height: 25, fit: BoxFit.cover),
-            onPressed: () {
-              Navigator.pushNamed(context, RoutesName.settingsPage);
-            },
+          Padding(
+            padding: const EdgeInsets.only(right: 24.0),
+            child: IconButton(
+              icon: Image.asset('assets/setting.png',
+                  width: 25, height: 25, fit: BoxFit.cover),
+              onPressed: () {
+                Navigator.pushNamed(context, RoutesName.settingsPage);
+              },
+            ),
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -73,7 +77,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor, 
+                      backgroundColor: AppColors.primaryColor,
                       side: BorderSide(
                         color: AppColors.primaryColor,
                       ),
@@ -95,7 +99,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor, 
+                      backgroundColor: AppColors.primaryColor,
                       side: BorderSide(
                         color: AppColors.primaryColor,
                       ),
@@ -140,8 +144,8 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                           return Center(child: CircularProgressIndicator());
                         } else if (state is AuthorProfileError) {
                           return Center(
-                              child:
-                                  Text('Failed to load news: ${state.message}'));
+                              child: Text(
+                                  'Failed to load news: ${state.message}'));
                         } else if (state is AuthorProfileLoaded) {
                           return TabBarView(
                             children: [
@@ -160,12 +164,15 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);
-        },
-        backgroundColor: Theme.of(context).primaryColorDark,
-        child: Icon(Icons.add, color: AppColors.backgroundColor),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(right: 24.0),
+        child: FloatingActionButton(
+          onPressed: () {
+            Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);
+          },
+          backgroundColor: Theme.of(context).primaryColorDark,
+          child: Icon(Icons.add, color: AppColors.backgroundColor),
+        ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
@@ -188,24 +195,23 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
   }
 
   Widget _buildNewsTab(List<dynamic> articles) {
-  if (articles.isNotEmpty) {
-    return ListView.builder(
-      key: PageStorageKey<String>('newsList'),
-      itemCount: articles.length,
-      itemBuilder: (context, index) {
-        final article = articles[index];
-        return ListTile(
-          key: ValueKey(article['id'] ?? index), 
-          leading: article['urlToImage'] != null
-              ? Image.network(article['urlToImage'],
-                  width: 80, height: 80, fit: BoxFit.cover)
-              : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
-          title: Text(article['title'] ?? 'No Title'),
-        );
-      },
-    );
+    if (articles.isNotEmpty) {
+      return ListView.builder(
+        key: PageStorageKey<String>('newsList'),
+        itemCount: articles.length,
+        itemBuilder: (context, index) {
+          final article = articles[index];
+          return ListTile(
+            key: ValueKey(article['id'] ?? index),
+            leading: article['urlToImage'] != null
+                ? Image.network(article['urlToImage'],
+                    width: 80, height: 80, fit: BoxFit.cover)
+                : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+            title: Text(article['title'] ?? 'No Title'),
+          );
+        },
+      );
+    }
+    return Center(child: Text('No articles available'));
   }
-  return Center(child: Text('No articles available'));
-}
-
 }

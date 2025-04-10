@@ -6,7 +6,7 @@ class NotificationRepositoryImpl implements NotificationRepository {
   @override
   Future<List<NewsArticle>> fetchNotifications() async {
     const String apiUrl =
-        "https://newsapi.org/v2/everything?q=apple&from=2025-03-03&to=2025-03-03&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372";
+        "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372";
 
     final response = await http.get(Uri.parse(apiUrl));
 
