@@ -68,7 +68,7 @@ class _HomePageState extends State<Homepage> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        Navigator.pushReplacementNamed(
+                        Navigator.pushNamed(
                             context, RoutesName.notificationPage);
                       },
                       child: Image.asset(
@@ -132,13 +132,13 @@ class _HomePageState extends State<Homepage> {
                                       ),
                                       TextButton(
                                         onPressed: () {
-                                          Navigator.pushNamed(
-                                              context,
+                                          Navigator.pushNamed(context,
                                               RoutesName.trendingNewsPage);
                                         },
                                         child: Text(
                                           'See All',
-                                          style: TextStyle(color: AppColors.textColor),
+                                          style: TextStyle(
+                                              color: AppColors.textColor),
                                         ),
                                       ),
                                     ],
@@ -198,26 +198,59 @@ class _HomePageState extends State<Homepage> {
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16.0, vertical: 8.0),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        'Latest News',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            'Latest News',
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pushNamed(context,
+                                                  RoutesName.latestNewsPage);
+                                            },
+                                            child: Text(
+                                              'See All',
+                                              style: TextStyle(
+                                                  color: AppColors.textColor),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      TextButton(
-                                        onPressed: () {
-                                          Navigator.pushNamed(
-                                              context,
-                                              RoutesName.latestNewsPage);
-                                        },
-                                        child: Text(
-                                          'See All',
-                                          style: TextStyle(color: AppColors.textColor),
+                                      SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          children: [
+                                            _buildTabChip(
+                                                'All', context, state),
+                                            _buildTabChip(
+                                                'Sports', context, state),
+                                            _buildTabChip(
+                                                'Politics', context, state),
+                                            _buildTabChip(
+                                                'Business', context, state),
+                                            _buildTabChip(
+                                                'Health', context, state),
+                                            _buildTabChip(
+                                                'Travel', context, state),
+                                            _buildTabChip(
+                                                'Science', context, state),
+                                            _buildTabChip(
+                                                'Technology', context, state),
+                                            _buildTabChip(
+                                                'Art', context, state),
+                                            _buildTabChip(
+                                                'Money', context, state),
+                                          ],
                                         ),
                                       ),
                                     ],
@@ -228,8 +261,19 @@ class _HomePageState extends State<Homepage> {
                                       horizontal: 16.0),
                                   shrinkWrap: true,
                                   physics: ScrollPhysics(),
-                                  itemCount: state.latestNews.length,
+                                  itemCount: state.latestNews
+                                      .where((article) =>
+                                          state.selectedCategory == 'All' ||
+                                          article.category ==
+                                              state.selectedCategory)
+                                      .length,
                                   itemBuilder: (context, index) {
+                                    final filteredNews = state.latestNews
+                                        .where((article) =>
+                                            state.selectedCategory == 'All' ||
+                                            article.category ==
+                                                state.selectedCategory)
+                                        .toList();
                                     final article = state.latestNews[index];
                                     return Padding(
                                       padding:
@@ -311,6 +355,28 @@ class _HomePageState extends State<Homepage> {
       color: _selectedIndex == index
           ? AppColors.primaryColor
           : AppColors.subTextColor,
+    );
+  }
+
+  Widget _buildTabChip(String label, BuildContext context, NewsLoaded state) {
+    final bool isSelected = state.selectedCategory == label;
+
+    return GestureDetector(
+      onTap: () {
+        context.read<NewsBloc>().add(ChangeCategory(label));
+      },
+      child: Container(
+        margin: EdgeInsets.only(right: 8),
+        padding: EdgeInsets.symmetric(horizontal: 0, vertical: 6),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: isSelected ? AppColors.primaryColor : AppColors.textColor,
+          ),
+        ),
+      ),
     );
   }
 }

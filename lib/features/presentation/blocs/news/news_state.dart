@@ -15,11 +15,25 @@ class NewsLoading extends NewsState {}
 class NewsLoaded extends NewsState {
   final List<NewsArticle> trendingNews;
   final List<NewsArticle> latestNews;
+  final String selectedCategory;
 
-  const NewsLoaded({required this.trendingNews, required this.latestNews});
+  const NewsLoaded({required this.trendingNews, required this.latestNews,this.selectedCategory = 'All',});
+
+
+ NewsLoaded copyWith({
+    List<NewsArticle>? trendingNews,
+    List<NewsArticle>? latestNews,
+    String? selectedCategory,
+  }) {
+    return NewsLoaded(
+      trendingNews: trendingNews ?? this.trendingNews,
+      latestNews: latestNews ?? this.latestNews,
+      selectedCategory: selectedCategory ?? this.selectedCategory,
+    );
+  }
 
   @override
-  List<Object> get props => [trendingNews, latestNews];
+  List<Object> get props => [trendingNews, latestNews, selectedCategory];
 }
 
 class NewsError extends NewsState {

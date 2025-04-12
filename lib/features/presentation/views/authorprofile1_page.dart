@@ -26,7 +26,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         title: Text("Profile"),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 24.0),
+            padding: const EdgeInsets.only(right: 16.0),
             child: IconButton(
               icon: Image.asset('assets/setting.png',
                   width: 25, height: 25, fit: BoxFit.cover),
@@ -38,7 +38,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -165,7 +165,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         ),
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(right: 24.0),
+        padding: const EdgeInsets.only(right: 16.0),
         child: FloatingActionButton(
           onPressed: () {
             Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);

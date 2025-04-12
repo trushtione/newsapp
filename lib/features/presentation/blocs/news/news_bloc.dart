@@ -9,6 +9,7 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
   NewsBloc({required this.newsRepository}) : super(NewsInitial()) {
     on<FetchTrendingNews>(_onFetchTrendingNews);
     on<FetchLatestNews>(_onFetchLatestNews);
+    on<ChangeCategory>(_onChangeCategory);
   }
 
   void _onFetchTrendingNews(FetchTrendingNews event, Emitter<NewsState> emit) async {
@@ -32,4 +33,10 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
       emit(NewsError(message: e.toString()));
     }
   }
+  void _onChangeCategory(ChangeCategory event, Emitter<NewsState> emit) {
+  if (state is NewsLoaded) {
+    final currentState = state as NewsLoaded;
+    emit(currentState.copyWith(selectedCategory: event.category));
+  }
+}
 }

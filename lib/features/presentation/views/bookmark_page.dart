@@ -22,7 +22,7 @@ class BookmarkView extends StatelessWidget {
         backgroundColor: Colors.white,
         centerTitle: false,
         title: const Padding(
-          padding: EdgeInsets.only(left: 24.0),
+          padding: EdgeInsets.only(left: 8.0),
           child: Text(
             'Bookmark',
             style: TextStyle(
@@ -36,7 +36,7 @@ class BookmarkView extends StatelessWidget {
       body: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.0),
+            padding: EdgeInsets.symmetric(horizontal: 8.0),
             child: CustomSearchBar(
               controller: searchController,
               onChanged: (query) {
@@ -55,7 +55,7 @@ class BookmarkView extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 } else if (state is BookmarkLoaded) {
                   return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     itemCount: state.bookmarkedNews.length,
                     itemBuilder: (context, index) {
                       final news = state.bookmarkedNews[index];

@@ -40,7 +40,7 @@ class _ExplorePageState extends State<ExplorePage> {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(70),
         child: Padding(
-          padding: const EdgeInsets.only(left: 24, top: 24),
+          padding: const EdgeInsets.only(left: 8, top: 16),
           child: AppBar(
             backgroundColor: AppColors.backgroundColor,
             automaticallyImplyLeading: false,
@@ -57,7 +57,7 @@ class _ExplorePageState extends State<ExplorePage> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+        padding: const EdgeInsets.fromLTRB(8, 24, 8, 8),
         child: BlocBuilder<ExploreBloc, ExploreState>(
           builder: (context, state) {
             if (state is ExploreLoading) {
