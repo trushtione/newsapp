@@ -4,7 +4,7 @@ import 'package:news_app/features/presentation/blocs/create_news/create_news_blo
 import 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:uuid/uuid.dart'; 
+import 'package:uuid/uuid.dart';
 
 class CreateNewsPage extends StatefulWidget {
   const CreateNewsPage({Key? key}) : super(key: key);
@@ -179,16 +179,40 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               ),
                             ),
                           )
-                        : Container(
-                            height: 180,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(6.0),
-                              image: DecorationImage(
-                                image: FileImage(File(state.coverPhotoPath!)),
-                                fit: BoxFit.cover,
+                        : Stack(
+                            children: [
+                              Container(
+                                height: 180,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(6.0),
+                                  image: DecorationImage(
+                                    image:
+                                        FileImage(File(state.coverPhotoPath!)),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
                               ),
-                            ),
+                              Positioned(
+                                bottom: 8,
+                                right: 8,
+                                child: InkWell(
+                                  onTap: _showImageSourceBottomSheet,
+                                  child: Container(
+                                    decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.black54,
+                                    ),
+                                    padding: const EdgeInsets.all(6),
+                                    child: const Icon(
+                                      Icons.edit,
+                                      size: 20,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                   ),
                 ),
@@ -217,6 +241,55 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                         hintText: 'Add News/Article',
                         hintStyle: TextStyle(color: AppColors.subTextColor),
                         border: InputBorder.none,
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, bottom: 12),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: 300,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.textColor.withOpacity(0.1),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          IconButton(
+                            icon: const Text('B',
+                                style: TextStyle(fontWeight: FontWeight.bold)),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Text('I',
+                                style: TextStyle(fontStyle: FontStyle.italic)),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.format_list_bulleted),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.format_list_numbered),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.link),
+                            onPressed: () {},
+                          ),
+                        ],
                       ),
                     ),
                   ),
