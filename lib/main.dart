@@ -5,6 +5,7 @@ import 'package:news_app/features/presentation/blocs/create_news/create_news_blo
 import 'package:news_app/features/presentation/blocs/details/details_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -12,11 +13,16 @@ void main() async {
     url: 'https://idsfrcrrdlnkuoirclpm.supabase.co',
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkc2ZyY3JyZGxua3VvaXJjbHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NTgxODIsImV4cCI6MjA1OTIzNDE4Mn0.SnXSDJQ7kZqTi7kZHJ8f77tR6tJb2hYnYA7r9K8IcC8', 
   );
-  runApp(const MyApp());
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  bool onboardingDone = prefs.getBool('onboarding_done') ?? false;
+
+  runApp(MyApp(onboardingDone: onboardingDone));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool onboardingDone;
+  
+  const MyApp({super.key, required this.onboardingDone});
   @override
   Widget build(BuildContext context) {
     final newsRepository = NewsRepositoryImpl();
@@ -60,7 +66,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute: RoutesName.explorePage,
+        initialRoute: onboardingDone ? RoutesName.loginScreen : RoutesName.onboardingScreen,
         onGenerateRoute: Routes.generateRoute,
       ),
     );

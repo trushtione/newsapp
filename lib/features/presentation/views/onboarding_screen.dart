@@ -21,24 +21,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final String descriptionText =
       'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
 
-  void _nextPage() {
-    setState(() {
-      isBackSelected = false;
-      if (currentIndex < imagePaths.length - 1) {
-        currentIndex++;
-      } else {
-        Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
-        print("Get Started clicked");
-      }
-    });
+  final PageController _pageController = PageController();
+
+  void _nextPage() async {
+    isBackSelected = false;
+    if (currentIndex < imagePaths.length - 1) {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('onboarding_done', true);
+
+      Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
+      print("Get Started clicked");
+    }
   }
 
   void _previousPage() {
     if (currentIndex > 0) {
-      setState(() {
-        isBackSelected = true;
-        currentIndex--;
-      });
+      isBackSelected = true;
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
   }
 
@@ -52,11 +59,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Expanded(
               flex: 3,
-              child: Image.asset(
-                imagePaths[currentIndex],
-                fit: BoxFit.cover,
-                width: double.infinity,
-                height: double.infinity,
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: imagePaths.length,
+                onPageChanged: (index) {
+                  setState(() {
+                    currentIndex = index;
+                  });
+                },
+                itemBuilder: (context, index) {
+                  return Image.asset(
+                    imagePaths[index],
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                  );
+                },
               ),
             ),
             Expanded(
@@ -82,7 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           descriptionText,
                           style: TextStyle(
-                              fontSize: 16, color: AppColors.textColor),
+                            fontSize: 16,
+                            color: AppColors.textColor,
+                          ),
                           textAlign: TextAlign.left,
                         ),
                       ],
@@ -118,8 +138,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   backgroundColor: isBackSelected
                                       ? AppColors.primaryColor
                                       : AppColors.backgroundColor,
-                                  side:
-                                      BorderSide(color: AppColors.backgroundColor),
+                                  side: BorderSide(
+                                      color: AppColors.backgroundColor),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(6),
                                   ),

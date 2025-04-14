@@ -2,29 +2,58 @@ import 'package:news_app/export.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 3), () {
-    if (mounted) {
-      Navigator.pushReplacementNamed(context, RoutesName.onboardingScreen);
-    }
-  });
-    
+
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    );
+
+    _fadeAnimation = Tween<double>(begin: 0, end: 1).animate(_controller);
+    _controller.forward();
+
+    Future.delayed(const Duration(seconds: 3), () async {
+      final prefs = await SharedPreferences.getInstance();
+      final onboardingDone = prefs.getBool('onboarding_done') ?? false;
+
+      if (!mounted) return;
+
+      if (onboardingDone) {
+        Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
+      } else {
+        Navigator.pushReplacementNamed(context, RoutesName.onboardingScreen);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: SafeArea( 
+      body: SafeArea(
         child: Center(
-          child: Image.asset('assets/frame.png'),
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: Image.asset('assets/frame.png'),
+          ),
         ),
       ),
     );
