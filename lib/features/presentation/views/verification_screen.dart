@@ -13,6 +13,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
   final List<TextEditingController> _controllers =
       List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
+  final _formKey = GlobalKey<FormState>();
   int _timer = 60;
   late Timer _countdownTimer;
 
@@ -48,10 +49,12 @@ class _VerificationScreenState extends State<VerificationScreen> {
   }
 
   void _verifyCode(BuildContext context) {
-    final String finalCode = _controllers.map((e) => e.text).join();
-    context
-        .read<AuthVerificationBloc>()
-        .add(VerifyCode(widget.verificationId, finalCode));
+    if (_formKey.currentState!.validate()) {
+      final String finalCode = _controllers.map((e) => e.text).join();
+      context
+          .read<AuthVerificationBloc>()
+          .add(VerifyCode(widget.verificationId, finalCode));
+    }
   }
 
   void _resendCode(BuildContext context) {
@@ -68,21 +71,15 @@ class _VerificationScreenState extends State<VerificationScreen> {
     } else if (index > 0) {
       FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
     }
-
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          AuthVerificationBloc(authRepository: AuthRepository()),
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: AppColors.backgroundColor,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(kToolbarHeight + 16),
-          child: SafeArea(
-            child: Padding(
+          child:Padding(
               padding: const EdgeInsets.only(left: 24),
               child: AppBar(
                 leading: IconButton(
@@ -94,7 +91,6 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 backgroundColor: AppColors.backgroundColor,
               ),
             ),
-          ),
         ),
         body: SafeArea(
           child: Padding(
@@ -130,25 +126,28 @@ class _VerificationScreenState extends State<VerificationScreen> {
                               fontSize: 16, color: AppColors.textColor),
                         ),
                         const SizedBox(height: 30),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: List.generate(4, (index) {
-                            return SizedBox(
-                              width: 50,
-                              child: CustomTextField(
-                                  controller: _controllers[index],
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return "Please enter a OTP";
-                                    }
-                                    return null;
-                                  },
-                                  onChanged: (value) =>
-                                      _onOtpEntered(index, value),
-                                  keyboardType: TextInputType.number,
-                                  obscureText: true),
-                            );
-                          }),
+                        Form(
+                          key: _formKey,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: List.generate(4, (index) {
+                              return SizedBox(
+                                width: 50,
+                                child: CustomTextField(
+                                    controller: _controllers[index],
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return "Please enter a OTP";
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) =>
+                                        _onOtpEntered(index, value),
+                                    keyboardType: TextInputType.number,
+                                    obscureText: true),
+                              );
+                            }),
+                          ),
                         ),
                         const SizedBox(height: 20),
                         GestureDetector(
@@ -188,7 +187,6 @@ class _VerificationScreenState extends State<VerificationScreen> {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

@@ -1,8 +1,9 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_event.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_state.dart';
 
 class ChooseTopicsBloc extends Bloc<ChooseTopicsEvent, ChooseTopicsState> {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   ChooseTopicsBloc()
       : super(
           ChooseTopicsState(
@@ -35,17 +36,21 @@ class ChooseTopicsBloc extends Bloc<ChooseTopicsEvent, ChooseTopicsState> {
             selectedTopics: <String>{},
           ),
         ) {
-    on<SelectTopic>((event, emit) {
-  final updatedSelectedTopics = Set<String>.from(state.selectedTopics);
+    on<SelectTopic>((event, emit) async {
+      final updatedSelectedTopics = Set<String>.from(state.selectedTopics);
 
-  if (updatedSelectedTopics.contains(event.topic)) {
-    updatedSelectedTopics.remove(event.topic);
-  } else {
-    updatedSelectedTopics.add(event.topic);
-  }
+      if (updatedSelectedTopics.contains(event.topic)) {
+        updatedSelectedTopics.remove(event.topic);
+      } else {
+        updatedSelectedTopics.add(event.topic);
+      }
 
-  emit(state.copyWith(selectedTopics: updatedSelectedTopics));
-});
+      emit(state.copyWith(selectedTopics: updatedSelectedTopics));
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+          'selected_topics', updatedSelectedTopics.toList());
+          await _saveSelectedTopicsToFirestore(updatedSelectedTopics);
+    });
 
     on<SearchTopics>((event, emit) {
       final filtered = state.topics
@@ -54,5 +59,32 @@ class ChooseTopicsBloc extends Bloc<ChooseTopicsEvent, ChooseTopicsState> {
           .toList();
       emit(state.copyWith(filteredTopics: filtered));
     });
-  }
+  
+  on<LoadSavedTopics>((event, emit) async {
+  final selectedTopics = await _fetchSelectedTopicsFromFirestore();
+  emit(state.copyWith(selectedTopics: selectedTopics));
+});
 }
+    Future<void> _saveSelectedTopicsToFirestore(Set<String> selectedTopics) async {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        await _firestore.collection('topics').doc(user.uid).update({
+          'selectedTopics': selectedTopics.toList(),
+        });
+      }
+    }
+  
+    Future<Set<String>> _fetchSelectedTopicsFromFirestore() async {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        final doc = await _firestore.collection('topics').doc(user.uid).get();
+        if (doc.exists && doc.data() != null) {
+          List<String> topics = List<String>.from(doc.data()!['selectedTopics'] ?? []);
+          return Set<String>.from(topics);
+        }
+      }
+      return {};
+    }
+  }
+
+

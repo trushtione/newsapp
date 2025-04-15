@@ -57,7 +57,7 @@ flutter:
     - assets/countries.json
 
 flutter_native_splash:
-  color: "#FFC0CB"
+  color: "#FFFFFF"
   image: assets/frame.png
   android: true
   ios: true

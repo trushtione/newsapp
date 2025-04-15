@@ -9,11 +9,15 @@ class ChooseTopicsScreen extends StatefulWidget {
 
 class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
   TextEditingController searchController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ChooseTopicsBloc(),
+      create: (_) => ChooseTopicsBloc()..add(LoadSavedTopics()),
       child: BlocBuilder<ChooseTopicsBloc, ChooseTopicsState>(
         builder: (context, state) {
           return Scaffold(
@@ -95,18 +99,15 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
-                    child: BlocBuilder<ChooseTopicsBloc, ChooseTopicsState>(
-                      builder: (context, state) {
-                        return CustomButton(
+                    child:CustomButton(
                           text: "Next",
                           onPressed: () {
                             print('Selected topic: ${state.selectedTopics}');
                             Navigator.pushNamed(context, RoutesName.newsSourceScreen);
                           },
-                        );
-                      },
-                    ),
-                  )
+                        ),
+                      
+                  ),
                 ],
               ),
             ),

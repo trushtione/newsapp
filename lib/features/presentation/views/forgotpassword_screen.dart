@@ -10,15 +10,14 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final RegExp emailRegex =
+    RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
+final RegExp mobileRegex = RegExp(r'^\+\d{1,14}$');
 
   String? _validateInput(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter email or mobile number';
     }
-
-    final emailRegex =
-        RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-    final mobileRegex = RegExp(r'^\+\d{1,14}$');
 
     if (!emailRegex.hasMatch(value) && !mobileRegex.hasMatch(value)) {
       return 'Please enter a valid email or mobile number';
@@ -85,10 +84,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     validator: _validateInput,
                   ),
                   const Spacer(),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                  ),
                   BlocConsumer<AuthVerificationBloc, AuthVerificationState>(
                     listener: (context, state) {
                       if (state is AuthVerificationCodeSent) {
@@ -119,10 +114,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         onPressed: () {
                           if (_formKey.currentState?.validate() ?? false) {
                             String input = _controller.text.trim();
-                            final emailRegex = RegExp(
-                                r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
-                            final mobileRegex = RegExp(r'^\+\d{1,14}$');
-          
                             if (mobileRegex.hasMatch(input)) {
                               context
                                   .read<AuthVerificationBloc>()

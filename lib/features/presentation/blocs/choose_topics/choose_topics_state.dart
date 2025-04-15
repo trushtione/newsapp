@@ -19,7 +19,7 @@ class ChooseTopicsState extends Equatable {
     return ChooseTopicsState(
       topics: topics ?? this.topics,
       filteredTopics: filteredTopics ?? this.filteredTopics,
-      selectedTopics: selectedTopics ?? this.selectedTopics ?? {},
+      selectedTopics: selectedTopics ?? this.selectedTopics,
     );
   }
 

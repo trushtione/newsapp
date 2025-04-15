@@ -1,10 +1,10 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:equatable/equatable.dart';
+import 'package:news_app/export.dart';
 
 part 'news_source_event.dart';
 part 'news_source_state.dart';
 
 class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final List<Map<String, dynamic>> _newsSources = [
     {'name': 'CNBC', 'icon': 'assets/cnbc.png', 'isFollowing': false},
     {'name': 'VICE', 'icon': 'assets/vice.png', 'isFollowing': false},
@@ -17,12 +17,23 @@ class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
     {'name': 'USA Today', 'icon': 'assets/usa_today.png', 'isFollowing': false},
     {'name': 'TIME', 'icon': 'assets/time.png', 'isFollowing': false},
     {'name': 'Buzzfeed', 'icon': 'assets/buzzfeed.png', 'isFollowing': false},
-    {'name': 'Daily Mail', 'icon': 'assets/daily_mail.png', 'isFollowing': false},
+    {
+      'name': 'Daily Mail',
+      'icon': 'assets/daily_mail.png',
+      'isFollowing': false
+    },
   ];
 
   NewsSourceBloc() : super(NewsSourceLoaded(newsSources: [])) {
-    on<LoadNewsSources>((event, emit) {
-      emit(NewsSourceLoaded(newsSources: List.from(_newsSources)));
+    on<LoadNewsSources>((event, emit) async {
+      final followStates = await _getFollowStates();
+      final updatedNewsSources = _newsSources.map((source) {
+        final followState = followStates.firstWhere(
+            (state) => state['name'] == source['name'],
+            orElse: () => {'name': source['name'], 'isFollowing': false});
+        return {...source, 'isFollowing': followState['isFollowing']};
+      }).toList();
+      emit(NewsSourceLoaded(newsSources: updatedNewsSources));
     });
 
     on<FilterNewsSources>((event, emit) {
@@ -33,16 +44,30 @@ class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
       emit(NewsSourceLoaded(newsSources: filteredList));
     });
 
-    on<ToggleFollow>((event, emit) {
+    on<ToggleFollow>((event, emit) async {
       final updatedList = List<Map<String, dynamic>>.from(state.newsSources);
-      final index = updatedList.indexWhere((s) => s['name'] == event.sourceName);
+      final index =
+          updatedList.indexWhere((s) => s['name'] == event.sourceName);
       if (index != -1) {
         updatedList[index] = {
           ...updatedList[index],
           'isFollowing': !updatedList[index]['isFollowing']
         };
         emit(NewsSourceLoaded(newsSources: updatedList));
+        await _setFollowState(
+            event.sourceName, updatedList[index]['isFollowing']);
       }
+    });
+  }
+  Future<List<Map<String, dynamic>>> _getFollowStates() async {
+    final snapshot = await _firestore.collection('news_sources').get();
+    return snapshot.docs.map((doc) => doc.data()).toList();
+  }
+
+  Future<void> _setFollowState(String sourceName, bool isFollowing) async {
+    await _firestore.collection('news_sources').doc(sourceName).set({
+      'name': sourceName,
+      'isFollowing': isFollowing,
     });
   }
 }

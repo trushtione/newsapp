@@ -12,3 +12,4 @@ class NewsSourceLoaded extends NewsSourceState {
   NewsSourceLoaded({required List<Map<String, dynamic>> newsSources})
       : super(newsSources: newsSources);
 }
+

@@ -19,11 +19,12 @@ class _LoginScreenState extends State<LoginScreen> {
   final String emailPattern =
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
 
-      @override
+  @override
   void initState() {
     super.initState();
     _loadSavedCredentials();
   }
+
   Future<void> _loadSavedCredentials() async {
     final savedEmail = await storage.read(key: 'email');
     final savedPassword = await storage.read(key: 'password');
@@ -44,16 +45,20 @@ class _LoginScreenState extends State<LoginScreen> {
           );
     }
   }
+
   Future<void> _saveCredentials(String email, String password) async {
     await storage.write(key: 'email', value: email);
     await storage.write(key: 'password', value: password);
-    await storage.write(key: 'rememberMe', value: isRememberMeChecked.toString());
+    await storage.write(
+        key: 'rememberMe', value: isRememberMeChecked.toString());
   }
+
   Future<void> _clearCredentials() async {
     await storage.delete(key: 'email');
     await storage.delete(key: 'password');
     await storage.delete(key: 'rememberMe');
   }
+
   @override
   void dispose() {
     _emailidController.dispose();
@@ -214,10 +219,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 });
                               },
                               activeColor: AppColors.primaryColor,
-                              materialTapTargetSize: MaterialTapTargetSize
-                                  .shrinkWrap, 
-                              visualDensity: VisualDensity(
-                                  horizontal: -4, vertical: -4),
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
+                              visualDensity:
+                                  VisualDensity(horizontal: -4, vertical: -4),
                             ),
                             Text(
                               "Remember me",
@@ -230,7 +235,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.pushReplacementNamed(
                                 context, RoutesName.forgotPasswordScreen);
                           },
-                          style: TextButton.styleFrom(padding: EdgeInsets.zero), 
+                          style: TextButton.styleFrom(padding: EdgeInsets.zero),
                           child: Text(
                             "Forgot the password?",
                             style: TextStyle(color: AppColors.primaryColor),
@@ -243,20 +248,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: 'Login',
                       onPressed: () async {
                         if (_formKey.currentState!.validate()) {
-                          final prefs = await SharedPreferences.getInstance();
-
-                          if (isRememberMeChecked) {
-                            await prefs.setBool('isRemembered', true);
-                            await prefs.setString(
-                                'email', _emailidController.text.trim());
-                            await prefs.setString(
-                                'password', _passwordController.text.trim());
-                          } else {
-                            await prefs.remove('isRemembered');
-                            await prefs.remove('email');
-                            await prefs.remove('password');
-                          }
-
                           context.read<AuthBloc>().add(
                                 LoginSubmitted(
                                   email: _emailidController.text.trim(),
@@ -281,7 +272,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Facebook login coming soon...'),
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.lightGrey,
                             shape: RoundedRectangleBorder(

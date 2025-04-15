@@ -7,15 +7,10 @@ class NewsSourceScreen extends StatefulWidget {
 
 class _NewsSourceScreenState extends State<NewsSourceScreen> {
   final TextEditingController _searchController = TextEditingController();
-
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(() {
-      context
-          .read<NewsSourceBloc>()
-          .add(FilterNewsSources(_searchController.text));
-    });
+    context.read<NewsSourceBloc>().add(LoadNewsSources());
   }
 
   @override
@@ -26,22 +21,21 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
         automaticallyImplyLeading: false,
         backgroundColor: AppColors.backgroundColor,
         centerTitle: true,
-        title: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 12.0),
-              child: IconButton(
-                icon: Icon(Icons.arrow_back, color: Colors.black),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-            SizedBox(width: 8),
-            Text('Choose your News Sources',
-                style: TextStyle(
-                    color: AppColors.textColor, fontWeight: FontWeight.bold)),
-          ],
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 24.0),
+          child: IconButton(
+            icon: Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+        title: Text(
+          'Choose your News Sources',
+          style: TextStyle(
+            color: AppColors.textColor,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         foregroundColor: AppColors.textColor,
       ),

@@ -13,15 +13,11 @@ class SelectTopic extends ChooseTopicsEvent {
   @override
   List<Object> get props => [topic];
 }
-// class ToggleTopic extends ChooseTopicsEvent {
-//   final String topic;
-  
-//   // final updatedTopics = Set<String>.from(state.selectedTopics);
+class LoadSavedTopics extends ChooseTopicsEvent {
+  @override
+  List<Object> get props => [];
+}
 
-//   ToggleTopic(this.topic);
-//   @override
-//   List<Object> get props => [topic];
-// }
 
 class SearchTopics extends ChooseTopicsEvent {
   final String query;
