@@ -3,7 +3,7 @@ import 'package:news_app/export.dart';
 
 class NotificationPage extends StatefulWidget {
   @override
-  _NotificationPageState createState() => _NotificationPageState();
+  State<NotificationPage> createState() => _NotificationPageState();
 }
 
 class _NotificationPageState extends State<NotificationPage> {
@@ -19,6 +19,7 @@ class _NotificationPageState extends State<NotificationPage> {
     if (dateString == null) return "Unknown Date";
     final date = DateTime.parse(dateString).toLocal();
     final now = DateTime.now();
+
     if (date.year == now.year &&
         date.month == now.month &&
         date.day == now.day) {

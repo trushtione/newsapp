@@ -23,6 +23,9 @@ class LatestNewsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<NewsBloc>().add(FetchLatestNews());
+    });
     return DefaultTabController(
       length: categories.length,
       child: Scaffold(
@@ -34,84 +37,80 @@ class LatestNewsPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 0.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Image.asset(
-                        'assets/kabar.png',
-                        height: 35,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset(
+                      'assets/kabar.png',
+                      height: 35,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(
+                            context, RoutesName.notificationPage);
+                      },
+                      child: Image.asset(
+                        'assets/notification_icon.png',
+                        height: 50,
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pushNamed(
-                              context, RoutesName.notificationPage);
-                        },
-                        child: Image.asset(
-                          'assets/notification_icon.png',
-                          height: 50,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
                 Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 8),
-                        child: Text(
-                          'Latest',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Text(
+                        'Latest',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text(
-                          'See Less',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: AppColors.textColor,
-                          ),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text(
+                        'See Less',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textColor,
                         ),
                       ),
-                    ],
-                  ),
-                Align(
-        alignment: Alignment.centerLeft,
-        child: Transform.translate(
-          offset: const Offset(-44, 0), 
-          child: TabBar(
-            isScrollable: true,
-            indicatorPadding: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            labelPadding: const EdgeInsets.only(right: 16),
-            indicator: const BoxDecoration(),
-            labelColor: AppColors.primaryColor,
-            unselectedLabelColor: AppColors.darkGrey,
-            labelStyle: const TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              height: 1.0,
-            ),
-            onTap: (index) => context.read<NewsBloc>().add(ChangeCategory(categories[index])),
-            tabs: categories.map((category) => 
-              Tab(
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Text(category),
+                    ),
+                  ],
                 ),
-              ),
-            ).toList(),
-          ),
-        ),
-      ),
-                
-                
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Transform.translate(
+                    offset: const Offset(-44, 0),
+                    child: TabBar(
+                      isScrollable: true,
+                      indicatorPadding: EdgeInsets.zero,
+                      padding: EdgeInsets.zero,
+                      labelPadding: const EdgeInsets.only(right: 16),
+                      indicator: const BoxDecoration(),
+                      labelColor: AppColors.primaryColor,
+                      unselectedLabelColor: AppColors.darkGrey,
+                      labelStyle: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        height: 1.0,
+                      ),
+                      onTap: (index) => context
+                          .read<NewsBloc>()
+                          .add(ChangeCategory(categories[index])),
+                      tabs: categories
+                          .map(
+                            (category) => Tab(
+                              child: Text(category),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                ),
                 Expanded(
                   child: BlocBuilder<NewsBloc, NewsState>(
                     builder: (context, state) {
@@ -123,91 +122,96 @@ class LatestNewsPage extends StatelessWidget {
                               article.category == state.selectedCategory;
                         }).toList();
 
-                        return ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
-                          itemCount: filteredNews.length,
-                          itemBuilder: (context, index) {
-                            final article = filteredNews[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 20.0),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  if (article.urlToImage != null)
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
-                                      child: Image.network(
-                                        article.urlToImage,
-                                        width: 90,
-                                        height: 90,
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stackTrace) =>
-                                                const Icon(Icons.error),
+                        return RefreshIndicator(
+                          onRefresh: () async {
+                            context.read<NewsBloc>().add(FetchLatestNews());
+                          },
+                          child: ListView.builder(
+                            padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
+                            itemCount: filteredNews.length,
+                            itemBuilder: (context, index) {
+                              final article = filteredNews[index];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 20.0),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    if (article.urlToImage != null)
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: Image.network(
+                                          article.urlToImage,
+                                          width: 90,
+                                          height: 90,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  const Icon(Icons.error),
+                                        ),
+                                      ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            article.category ?? '',
+                                            style: TextStyle(
+                                              color: AppColors.primaryColor,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            article.title,
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.textColor,
+                                            ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Row(
+                                            children: [
+                                              CircleAvatar(
+                                                radius: 10,
+                                                backgroundImage: AssetImage(
+                                                    'assets/bbc.png'),
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                article.source.name,
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  color: AppColors.lightGrey,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              const Icon(Icons.access_time,
+                                                  size: 14,
+                                                  color: AppColors.lightGrey),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                '${article.publishedTime} ago',
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  color: AppColors.lightGrey,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          article.category ?? '',
-                                          style: TextStyle(
-                                            color: AppColors.primaryColor,
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          article.title,
-                                          style: const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textColor,
-                                          ),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Row(
-                                          children: [
-                                            CircleAvatar(
-                                              radius: 10,
-                                              backgroundImage:
-                                                  AssetImage('assets/bbc.png'),
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              article.source.name,
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: AppColors.lightGrey,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 10),
-                                            const Icon(Icons.access_time,
-                                                size: 14,
-                                                color: AppColors.lightGrey),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              '${article.publishedTime} ago',
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color: AppColors.lightGrey,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
                         );
                       } else if (state is NewsError) {
                         return Center(child: Text('Error: ${state.message}'));

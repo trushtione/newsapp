@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
+import 'package:share_plus/share_plus.dart';
 
 class TrendingNewsPage extends StatefulWidget {
   const TrendingNewsPage({super.key});
@@ -49,71 +50,95 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
-            child: IconButton(
-                icon: const Icon(Icons.more_vert, color: AppColors.textColor),
-                onPressed: () {}),
-          )
+            child: PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert, color: AppColors.textColor),
+              onSelected: (value) async {
+                switch (value) {
+                  case 'refresh':
+                    fetchNews();
+                    break;
+                  case 'share':
+                    Share.share("Check out this trending news app!");
+                    break;
+                }
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(
+                  value: 'refresh',
+                  child: Text("Refresh News"),
+                ),
+                PopupMenuItem(
+                  value: 'share',
+                  child: Text("Share App"),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
       body: articles.isEmpty
           ? const Center(child: CircularProgressIndicator())
-          : ListView.builder(
-              itemCount: articles.length,
-              itemBuilder: (context, index) {
-                var article = articles[index];
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-                  child: Card(
-                    color: AppColors.backgroundColor,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                    elevation: 3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (article['urlToImage'] != null)
-                          ClipRRect(
-                            borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(12)),
-                            child: Image.network(article['urlToImage'],
-                                width: double.infinity,
-                                height: 200,
-                                fit: BoxFit.cover),
-                          ),
-                        Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("${article['source']['name']}",
-                                  style:
-                                      TextStyle(color: AppColors.subTextColor)),
-                              const SizedBox(height: 4),
-                              Text(article['title'] ?? '',
-                                  style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold)),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  const Icon(Icons.access_time,
-                                      size: 16, color: AppColors.subTextColor),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                      article['publishedAt']?.split('T')[0] ??
-                                          '',
-                                      style: TextStyle(
-                                          color: AppColors.subTextColor)),
-                                ],
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+          : RefreshIndicator(
+              onRefresh: fetchNews,
+              child: ListView.builder(
+                itemCount: articles.length,
+                itemBuilder: (context, index) {
+                  var article = articles[index];
+                  return Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+                    child: Card(
+                      color: AppColors.backgroundColor,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6)),
+                      elevation: 3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (article['urlToImage'] != null)
+                            ClipRRect(
+                              borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(12)),
+                              child: Image.network(article['urlToImage'],
+                                  width: double.infinity,
+                                  height: 200,
+                                  fit: BoxFit.cover),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text("${article['source']['name']}",
+                                    style: TextStyle(
+                                        color: AppColors.subTextColor)),
+                                const SizedBox(height: 4),
+                                Text(article['title'] ?? '',
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold)),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    const Icon(Icons.access_time,
+                                        size: 16,
+                                        color: AppColors.subTextColor),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                        article['publishedAt']?.split('T')[0] ??
+                                            '',
+                                        style: TextStyle(
+                                            color: AppColors.subTextColor)),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
     );
   }
