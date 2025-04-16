@@ -120,7 +120,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
 
       debugPrint('News created successfully: $response');
 
-      Navigator.pushReplacementNamed(context, RoutesName.authorProfilePage);
+      Navigator.pushReplacementNamed(context, RoutesName.homepage);
     } catch (e) {
       debugPrint('Error uploading news: $e');
       ScaffoldMessenger.of(context).showSnackBar(

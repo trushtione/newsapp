@@ -175,7 +175,7 @@ class NewsScreen extends StatelessWidget {
                     IconButton(
                       icon: Image.asset('assets/comment_icon.png'),
                       onPressed: () {
-                        Navigator.pushReplacementNamed(context, RoutesName.commentsPage);
+                        Navigator.pushNamed(context, RoutesName.commentsPage);
                       },
                     ),
                     Text('1k'),

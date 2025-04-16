@@ -66,7 +66,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute:RoutesName.chooseTopicsScreen,
+        initialRoute:RoutesName.splashScreen,
         onGenerateRoute: Routes.generateRoute,
       ),
     );
