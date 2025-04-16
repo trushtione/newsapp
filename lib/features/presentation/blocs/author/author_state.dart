@@ -5,7 +5,14 @@ abstract class AuthorProfileState extends Equatable {
   List<Object> get props => [];
 }
 
-class AuthorProfileInitial extends AuthorProfileState {}
+class AuthorProfileInitial extends AuthorProfileState {
+  final Map<String, dynamic> authorData;
+
+  AuthorProfileInitial({this.authorData = const {}});
+
+  @override
+  List<Object> get props => [authorData];
+}
 
 class AuthorProfileLoading extends AuthorProfileState {}
 
@@ -18,7 +25,8 @@ class AuthorProfileLoaded extends AuthorProfileState {
   // List<Object> get props => [articles];
   final List<dynamic> authorNews;
   final List<dynamic> recentNews;
-   AuthorProfileLoaded(this.authorNews, this.recentNews);
+  final Map<String, dynamic> authorData; 
+   AuthorProfileLoaded(this.authorNews, this.recentNews,this.authorData);
 
   @override
   List<Object> get props => [authorNews, recentNews]; 

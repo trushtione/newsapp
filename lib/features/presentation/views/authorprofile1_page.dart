@@ -1,6 +1,7 @@
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AuthorProfilePage extends StatefulWidget {
   @override
@@ -75,26 +76,58 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      side: BorderSide(
-                        color: AppColors.primaryColor,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: Text(
-                      "Website",
-                      style: TextStyle(
-                        color: AppColors.backgroundColor,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                      builder: (context, state) {
+                        if (state is AuthorProfileLoading) {
+                          return Center(child: CircularProgressIndicator());
+                        } else if (state is AuthorProfileError) {
+                          return Center(
+                              child: Text(
+                                  'Failed to load profile: ${state.message}'));
+                        } else if (state is AuthorProfileLoaded) {
+                          return OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            onPressed: () async {
+                              final websiteUrl = state.authorData['website'];
+                              if (websiteUrl != null && websiteUrl.isNotEmpty) {
+                                final uri = Uri.tryParse(websiteUrl);
+                                if (uri != null && await canLaunchUrl(uri)) {
+                                  await launchUrl(uri,
+                                      mode: LaunchMode.externalApplication);
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content:
+                                            Text("Invalid or unreachable URL")),
+                                  );
+                                }
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text("Website not available")),
+                                );
+                              }
+                            },
+                            child: Text(
+                              "Website",
+                              style: TextStyle(
+                                color: AppColors.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          );
+                        }
+                        return Center(child: Text('No data available'));
+                      },
                     ),
                   ),
-                ),
                 SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(

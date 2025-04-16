@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
 
 class AuthorProfileRepository {
@@ -6,7 +7,7 @@ class AuthorProfileRepository {
       'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
   final String recentApiUrl =
       'https://newsapi.org/v2/everything?q=apple&from=2025-03-15&to=2025-03-15&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372';
-
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   Future<List<dynamic>> fetchNews(String apiUrl) async {
     try {
       print("Making API request to: $apiUrl");
@@ -60,6 +61,20 @@ class AuthorProfileRepository {
     } catch (e) {
       print('Error fetching recent news: $e');
       return [];
+    }
+  }
+  Future<Map<String, dynamic>> fetchAuthorData() async {
+    try {
+      final doc = await _firestore.collection('authors').doc('bbcnews').get();
+      if (doc.exists) {
+        return doc.data() ?? {};
+      } else {
+        print('Author document not found');
+        return {};
+      }
+    } catch (e) {
+      print('Error fetching author metadata: $e');
+      return {};
     }
   }
 }

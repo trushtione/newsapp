@@ -7,6 +7,8 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
   final AuthorProfileRepository repository;
   List<dynamic> authorNews = []; 
   List<dynamic> recentNews = [];
+  Map<String, dynamic> authorData = {};
+
   
 
   AuthorProfileBloc(this.repository) : super(AuthorProfileInitial()) {
@@ -19,7 +21,7 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     emit(AuthorProfileLoading());
     try {
       authorNews = await repository.fetchAuthorNews();
-      emit(AuthorProfileLoaded(authorNews, recentNews));
+      emit(AuthorProfileLoaded(authorNews, recentNews,authorData));
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }
@@ -29,7 +31,10 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     emit(AuthorProfileLoading());
     try {
       recentNews = await repository.fetchRecentNews(); 
-      emit(AuthorProfileLoaded(authorNews, recentNews));
+      emit(AuthorProfileLoaded(authorNews, recentNews, {
+  'website': 'https://www.bbc.com/news',
+}));
+
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }
@@ -39,7 +44,9 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     try {
       final fetchedAuthorNews = await repository.fetchAuthorNews();
       final fetchedRecentNews = await repository.fetchRecentNews();
-      emit(AuthorProfileLoaded(fetchedAuthorNews, fetchedRecentNews));
+      final fetchedAuthorData = await repository.fetchAuthorData();
+      
+      emit(AuthorProfileLoaded(fetchedAuthorNews, fetchedRecentNews,fetchedAuthorData));
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }
