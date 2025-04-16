@@ -5,6 +5,7 @@ import 'package:news_app/features/presentation/blocs/create_news/create_news_eve
 import 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 class CreateNewsPage extends StatefulWidget {
   const CreateNewsPage({Key? key}) : super(key: key);
@@ -14,21 +15,30 @@ class CreateNewsPage extends StatefulWidget {
 }
 
 class _CreateNewsPageState extends State<CreateNewsPage> {
-  final TextEditingController _titleController = TextEditingController();
-  final TextEditingController _contentController = TextEditingController();
+  late quill.QuillController _titleQuillController;
+  late quill.QuillController _quillController;
   String? _coverPhotoPath;
 
   @override
   void initState() {
     super.initState();
-    _titleController.addListener(_onTextChanged);
-    _contentController.addListener(_onTextChanged);
+    _titleQuillController = quill.QuillController.basic();
+    _quillController = quill.QuillController.basic();
+    _titleQuillController.addListener(_onTextChanged);
+    _quillController.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    _quillController.dispose();
+    _titleQuillController.dispose();
+    super.dispose();
   }
 
   void _onTextChanged() {
     context.read<CreateNewsBloc>().add(UpdateFormFields(
-          title: _titleController.text,
-          content: _contentController.text,
+          title: _titleQuillController.document.toPlainText().trim(),
+          content: _quillController.document.toPlainText().trim(),
           coverPhotoPath: _coverPhotoPath,
         ));
   }
@@ -41,8 +51,8 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
         _coverPhotoPath = pickedFile.path;
       });
       context.read<CreateNewsBloc>().add(UpdateFormFields(
-            title: _titleController.text,
-            content: _contentController.text,
+            title: _titleQuillController.document.toPlainText().trim(),
+            content: _quillController.document.toPlainText(),
             coverPhotoPath: _coverPhotoPath,
           ));
     }
@@ -218,30 +228,77 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 34.0),
-                  child: TextField(
-                    controller: _titleController,
-                    decoration: const InputDecoration(
-                      hintText: 'News title',
-                      hintStyle: TextStyle(color: AppColors.subTextColor),
-                      border: InputBorder.none,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Visibility(
+                        visible: _titleQuillController.document.isEmpty() ||
+                            _titleQuillController.document
+                                .toPlainText()
+                                .trim()
+                                .isEmpty,
+                        child: const Padding(
+                          padding: EdgeInsets.only(bottom: 1.0),
+                          child: Text(
+                            'News Title',
+                            style: TextStyle(
+                              color: AppColors.subTextColor,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        constraints:
+                            const BoxConstraints(minHeight: 20, maxHeight: 100),
+                        child: quill.QuillEditor(
+                          controller: _titleQuillController,
+                          scrollController: ScrollController(),
+                          focusNode: FocusNode(),
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      const Divider(color: AppColors.lightGrey),
+                    ],
                   ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(34, 0, 34, 0),
-                  child: Divider(color: AppColors.lightGrey),
                 ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 34.0),
-                    child: TextField(
-                      controller: _contentController,
-                      maxLines: null,
-                      decoration: const InputDecoration(
-                        hintText: 'Add News/Article',
-                        hintStyle: TextStyle(color: AppColors.subTextColor),
-                        border: InputBorder.none,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Visibility(
+                          visible: _quillController.document.isEmpty() ||
+                              _quillController.document
+                                  .toPlainText()
+                                  .trim()
+                                  .isEmpty,
+                          child: const Padding(
+                            padding: EdgeInsets.only(bottom: 8.0),
+                            child: Text(
+                              'Add News/Article',
+                              style: TextStyle(
+                                color: AppColors.subTextColor,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: quill.QuillEditor(
+                              controller: _quillController,
+                              scrollController: ScrollController(),
+                              focusNode: FocusNode(),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -270,24 +327,61 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                           IconButton(
                             icon: const Text('B',
                                 style: TextStyle(fontWeight: FontWeight.bold)),
-                            onPressed: () {},
+                            onPressed: () {
+                              _titleQuillController
+                                  .formatSelection(quill.Attribute.bold);
+                              _quillController
+                                  .formatSelection(quill.Attribute.bold);
+                            },
                           ),
                           IconButton(
                             icon: const Text('I',
                                 style: TextStyle(fontStyle: FontStyle.italic)),
-                            onPressed: () {},
+                            onPressed: () {
+                              _titleQuillController
+                                  .formatSelection(quill.Attribute.italic);
+                              _quillController
+                                  .formatSelection(quill.Attribute.italic);
+                            },
                           ),
                           IconButton(
                             icon: const Icon(Icons.format_list_bulleted),
-                            onPressed: () {},
+                            onPressed: () => _quillController
+                                .formatSelection(quill.Attribute.ul),
                           ),
                           IconButton(
                             icon: const Icon(Icons.format_list_numbered),
-                            onPressed: () {},
+                            onPressed: () => _quillController
+                                .formatSelection(quill.Attribute.ol),
                           ),
                           IconButton(
                             icon: const Icon(Icons.link),
-                            onPressed: () {},
+                            onPressed: () async {
+                              String? url;
+                              url = await showDialog<String>(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: const Text('Add Link'),
+                                  content: TextField(
+                                    autofocus: true,
+                                    decoration: const InputDecoration(
+                                        hintText: 'Enter URL'),
+                                    onChanged: (value) => url = value,
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(context, url),
+                                      child: const Text('Add'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (url != null) {
+                                _quillController
+                                    .formatSelection(quill.LinkAttribute(url));
+                              }
+                            },
                           ),
                         ],
                       ),
@@ -330,8 +424,10 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                     onPressed: state.isPublishButtonEnabled
                         ? () async {
                             await _uploadNewsToSupabase(
-                              title: _titleController.text.trim(),
-                              content: _contentController.text.trim(),
+                              title: _titleQuillController.document
+                                  .toPlainText()
+                                  .trim(),
+                              content: _quillController.document.toPlainText(),
                               localImagePath: _coverPhotoPath,
                             );
                           }
