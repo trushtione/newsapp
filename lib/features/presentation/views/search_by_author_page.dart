@@ -25,89 +25,93 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-        title: CustomSearchBar(controller: searchController, onChanged: (_) {}),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushReplacementNamed(context, RoutesName.searchByNewsPage);
-                  },
-                  child: Text("News",
-                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
-                ),
-                SizedBox(width: 20),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
-                  },
-                  child: Text("Topics",
-                      style: TextStyle(fontSize: 16, color: AppColors.textColor)),
-                ),
-                SizedBox(width: 20),
-                GestureDetector(
-                  onTap: () {},
-                  child: Text("Author",
-                      style: TextStyle(fontSize: 16, color: AppColors.primaryColor, fontWeight: FontWeight.bold)),
-                ),
-              ],
+        appBar: AppBar(
+          backgroundColor: AppColors.backgroundColor,
+          title: CustomSearchBar(controller: searchController, onChanged: (_) {}),
+        ),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacementNamed(context, RoutesName.searchByNewsPage);
+                    },
+                    child: Text("News",
+                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
+                  ),
+                  SizedBox(width: 20),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
+                    },
+                    child: Text("Topics",
+                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
+                  ),
+                  SizedBox(width: 20),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Text("Author",
+                        style: TextStyle(fontSize: 16, color: AppColors.primaryColor, fontWeight: FontWeight.bold)),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: BlocBuilder<SearchBloc, SearchState>(
-              builder: (context, state) {
-                if (state is SearchLoading) {
-                  return Center(child: CircularProgressIndicator());
-                } else if (state is SearchAuthorsLoaded) {
-                  return ListView.builder(
-                    itemCount: state.authors.length,
-                    itemBuilder: (context, index) {
-                      final source = state.authors[index];
-                      return ListTile(
-                        leading: CircleAvatar(
-                          backgroundImage: AssetImage(source['imagePath']),
-                        ),
-                        title: Text(source['name']),
-                        subtitle: Text("${source['followers']} Followers"),
-                        trailing: ElevatedButton(
-                          onPressed: () {
-                            context.read<SearchBloc>().add(ToggleFollowEvent(source['name']));
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: source['following']
-                                ? AppColors.primaryColor
-                                : AppColors.backgroundColor,
-                            side: BorderSide(color: AppColors.primaryColor),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
+            Expanded(
+              child: BlocBuilder<SearchBloc, SearchState>(
+                builder: (context, state) {
+                  if (state is SearchLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  } else if (state is SearchAuthorsLoaded) {
+                    return ListView.builder(
+                      itemCount: state.authors.length,
+                      itemBuilder: (context, index) {
+                        final source = state.authors[index];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundImage: AssetImage(source['imagePath']),
+                          ),
+                          title: Text(source['name']),
+                          subtitle: Text("${source['followers']} Followers"),
+                          trailing: ElevatedButton(
+                            onPressed: () {
+                              context.read<SearchBloc>().add(ToggleFollowEvent(source['name']));
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: source['following']
+                                  ? AppColors.primaryColor
+                                  : AppColors.backgroundColor,
+                              side: BorderSide(color: AppColors.primaryColor),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            child: Text(
+                              source['following'] ? 'Following' : '+ Follow',
+                              style: TextStyle(
+                                  color: source['following'] ? AppColors.backgroundColor : AppColors.primaryColor),
                             ),
                           ),
-                          child: Text(
-                            source['following'] ? 'Following' : '+ Follow',
-                            style: TextStyle(
-                                color: source['following'] ? AppColors.backgroundColor : AppColors.primaryColor),
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                } else if (state is SearchError) {
-                  return Center(child: Text(state.message, style: TextStyle(color: Colors.red)));
-                }
-                return Center(child: Text("No authors found"));
-              },
+                        );
+                      },
+                    );
+                  } else if (state is SearchError) {
+                    return Center(child: Text(state.message, style: TextStyle(color: Colors.red)));
+                  }
+                  return Center(child: Text("No authors found"));
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

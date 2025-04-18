@@ -140,7 +140,6 @@ class _EditProfilePageState extends State<EditprofilePage> {
           'website': _websiteController.text,
         }, SetOptions(merge: true));
 
-        // Navigator.pushNamed(context, RoutesName.authorProfilePage);
         Navigator.pop(context);
       }
     }
@@ -148,121 +147,125 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 24.0),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
-        centerTitle: true,
-        title: const Text('EditprofilePage',
-            style: TextStyle(
-              color: AppColors.textColor,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            )),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 24.0),
+        appBar: AppBar(
+          backgroundColor: AppColors.backgroundColor,
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 24.0),
             child: IconButton(
-              icon: const Icon(Icons.check, color: AppColors.textColor),
-              onPressed: _submitProfile,
+              icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
+              onPressed: () => Navigator.pop(context),
             ),
           ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Stack(
-                  children: [
-                    CircleAvatar(
-                      radius: 50,
-                      backgroundImage: _imageFile != null
-                          ? FileImage(_imageFile!)
-                          : AssetImage('assets/Profile.png') as ImageProvider,
-                      backgroundColor: AppColors.lightGrey,
-                    ),
-                    Positioned(
-                      bottom: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            builder: (context) => BottomSheet(
-                              onClosing: () {},
-                              builder: (context) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      ListTile(
-                                        leading: const Icon(Icons.camera_alt),
-                                        title: const Text('Take a Photo'),
-                                        onTap: () {
-                                          _pickImage(ImageSource.camera);
-                                          Navigator.pop(context);
-                                        },
-                                      ),
-                                      ListTile(
-                                        leading: const Icon(Icons.photo_album),
-                                        title:
-                                            const Text('Choose from Gallery'),
-                                        onTap: () {
-                                          _pickImage(ImageSource.gallery);
-                                          Navigator.pop(context);
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
+          centerTitle: true,
+          title: const Text('EditprofilePage',
+              style: TextStyle(
+                color: AppColors.textColor,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              )),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 24.0),
+              child: IconButton(
+                icon: const Icon(Icons.check, color: AppColors.textColor),
+                onPressed: _submitProfile,
+              ),
+            ),
+          ],
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Stack(
+                    children: [
+                      CircleAvatar(
+                        radius: 50,
+                        backgroundImage: _imageFile != null
+                            ? FileImage(_imageFile!)
+                            : AssetImage('assets/Profile.png') as ImageProvider,
+                        backgroundColor: AppColors.lightGrey,
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: GestureDetector(
+                          onTap: () {
+                            showModalBottomSheet(
+                              context: context,
+                              builder: (context) => BottomSheet(
+                                onClosing: () {},
+                                builder: (context) {
+                                  return Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        ListTile(
+                                          leading: const Icon(Icons.camera_alt),
+                                          title: const Text('Take a Photo'),
+                                          onTap: () {
+                                            _pickImage(ImageSource.camera);
+                                            Navigator.pop(context);
+                                          },
+                                        ),
+                                        ListTile(
+                                          leading: const Icon(Icons.photo_album),
+                                          title:
+                                              const Text('Choose from Gallery'),
+                                          onTap: () {
+                                            _pickImage(ImageSource.gallery);
+                                            Navigator.pop(context);
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                          child: Container(
+                            height: 30,
+                            width: 30,
+                            decoration: const BoxDecoration(
+                              color: AppColors.primaryColor,
+                              shape: BoxShape.circle,
                             ),
-                          );
-                        },
-                        child: Container(
-                          height: 30,
-                          width: 30,
-                          decoration: const BoxDecoration(
-                            color: AppColors.primaryColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.camera_alt,
-                            color: AppColors.backgroundColor,
-                            size: 18,
+                            child: const Icon(
+                              Icons.camera_alt,
+                              color: AppColors.backgroundColor,
+                              size: 18,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              _buildTextField("Username", _usernameController,
-                  validator: _validateUsername),
-              _buildTextField("Full Name", _fullNameController,
-                  validator: _validateFullName),
-              _buildTextField("Email Address", _emailController,
-                  validator: _validateEmail),
-              _buildTextField("Phone Number", _phoneController,
-                  validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
-              _buildTextField("Bio", _bioController, validator: _validateBio),
-              _buildTextField("Website", _websiteController,
-                  validator: _validateWebsite),
-            ],
+                const SizedBox(height: 20),
+                _buildTextField("Username", _usernameController,
+                    validator: _validateUsername),
+                _buildTextField("Full Name", _fullNameController,
+                    validator: _validateFullName),
+                _buildTextField("Email Address", _emailController,
+                    validator: _validateEmail),
+                _buildTextField("Phone Number", _phoneController,
+                    validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
+                _buildTextField("Bio", _bioController, validator: _validateBio),
+                _buildTextField("Website", _websiteController,
+                    validator: _validateWebsite),
+              ],
+            ),
           ),
         ),
       ),

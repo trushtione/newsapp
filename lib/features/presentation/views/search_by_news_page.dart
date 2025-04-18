@@ -23,88 +23,92 @@ class _SearchByNewsPageState extends State<SearchByNewsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-        title: CustomSearchBar(
-          controller: searchController,
-          onChanged: filterNews,
+        appBar: AppBar(
+          backgroundColor: AppColors.backgroundColor,
+          title: CustomSearchBar(
+            controller: searchController,
+            onChanged: filterNews,
+          ),
         ),
-      ),
-      body: BlocBuilder<SearchBloc, SearchState>(
-        builder: (context, state) {
-          if (state is SearchLoading) {
-            return Center(child: CircularProgressIndicator());
-          }
-          if (state is SearchError) {
-            return Center(child: Text('Error: ${state.message}'));
-          }
-          if (state is SearchNewsLoaded) {
-            return NotificationListener<ScrollNotification>(
-              onNotification: (ScrollNotification scrollInfo) {
-                if (scrollInfo.metrics.pixels ==
-                    scrollInfo.metrics.maxScrollExtent) {
-                  context.read<SearchBloc>().add(search.FetchNews());
-                }
-                return false;
-              },
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _buildTab('News', () {
-                          context.read<SearchBloc>().add(search.FetchNews());
-                        }),
-                        SizedBox(width: 20),
-                        _buildTab('Topics', () {
-                          Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
-                        }),
-                        SizedBox(width: 20),
-                        _buildTab('Author', () {
-                          Navigator.pushReplacementNamed(context, RoutesName.searchByAuthorPage);
-                        }),
-                      ],
+        body: BlocBuilder<SearchBloc, SearchState>(
+          builder: (context, state) {
+            if (state is SearchLoading) {
+              return Center(child: CircularProgressIndicator());
+            }
+            if (state is SearchError) {
+              return Center(child: Text('Error: ${state.message}'));
+            }
+            if (state is SearchNewsLoaded) {
+              return NotificationListener<ScrollNotification>(
+                onNotification: (ScrollNotification scrollInfo) {
+                  if (scrollInfo.metrics.pixels ==
+                      scrollInfo.metrics.maxScrollExtent) {
+                    context.read<SearchBloc>().add(search.FetchNews());
+                  }
+                  return false;
+                },
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildTab('News', () {
+                            context.read<SearchBloc>().add(search.FetchNews());
+                          }),
+                          SizedBox(width: 20),
+                          _buildTab('Topics', () {
+                            Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
+                          }),
+                          SizedBox(width: 20),
+                          _buildTab('Author', () {
+                            Navigator.pushReplacementNamed(context, RoutesName.searchByAuthorPage);
+                          }),
+                        ],
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: state.articles.length,
-                      itemBuilder: (context, index) {
-                        final article = state.articles[index];
-                        return ListTile(
-                          leading: article['urlToImage'] != null
-                              ? Image.network(
-                                  article['urlToImage'],
-                                  width: 50,
-                                  height: 50,
-                                  fit: BoxFit.cover,
-                                )
-                              : Container(
-                                  width: 50,
-                                  height: 50,
-                                  color: AppColors.subTextColor),
-                          title: Text(
-                            article['title'] ?? 'No Title',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          subtitle:
-                              Text(article['source']['name'] ?? 'Unknown Source'),
-                          trailing: Icon(Icons.more_horiz),
-                        );
-                      },
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: state.articles.length,
+                        itemBuilder: (context, index) {
+                          final article = state.articles[index];
+                          return ListTile(
+                            leading: article['urlToImage'] != null
+                                ? Image.network(
+                                    article['urlToImage'],
+                                    width: 50,
+                                    height: 50,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Container(
+                                    width: 50,
+                                    height: 50,
+                                    color: AppColors.subTextColor),
+                            title: Text(
+                              article['title'] ?? 'No Title',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle:
+                                Text(article['source']['name'] ?? 'Unknown Source'),
+                            trailing: Icon(Icons.more_horiz),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            );
-          }
-          return Container();
-        },
+                  ],
+                ),
+              );
+            }
+            return Container();
+          },
+        ),
       ),
     );
   }

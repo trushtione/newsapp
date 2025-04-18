@@ -15,65 +15,69 @@ class BookmarkView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
+    return GestureDetector(
+    onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Scaffold(
         backgroundColor: Colors.white,
-        centerTitle: false,
-        title: const Padding(
-          padding: EdgeInsets.only(left: 8.0),
-          child: Text(
-            'Bookmark',
-            style: TextStyle(
-              color: Colors.black,
-              fontWeight: FontWeight.bold,
-              fontSize: 28,
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.white,
+          centerTitle: false,
+          title: const Padding(
+            padding: EdgeInsets.only(left: 8.0),
+            child: Text(
+              'Bookmark',
+              style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 28,
+              ),
             ),
           ),
         ),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8.0),
-            child: CustomSearchBar(
-              controller: searchController,
-              onChanged: (query) {
-                if (query.isEmpty) {
-                  context.read<BookmarkBloc>().add(FetchBookmarkedNews());
-                } else {
-                  context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-                }
-              },
+        body: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8.0),
+              child: CustomSearchBar(
+                controller: searchController,
+                onChanged: (query) {
+                  if (query.isEmpty) {
+                    context.read<BookmarkBloc>().add(FetchBookmarkedNews());
+                  } else {
+                    context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+                  }
+                },
+              ),
             ),
-          ),
-          Expanded(
-            child: BlocBuilder<BookmarkBloc, BookmarkState>(
-              builder: (context, state) {
-                if (state is BookmarkLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (state is BookmarkLoaded) {
-                  return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    itemCount: state.bookmarkedNews.length,
-                    itemBuilder: (context, index) {
-                      final news = state.bookmarkedNews[index];
-                      return _buildBookmarkCard(news);
-                    },
-                  );
-                } else if (state is BookmarkError) {
-                  return Center(
-                    child: Text(state.message,
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.red)),
-                  );
-                }
-                return const Center(child: Text("No bookmarks available"));
-              },
+            Expanded(
+              child: BlocBuilder<BookmarkBloc, BookmarkState>(
+                builder: (context, state) {
+                  if (state is BookmarkLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is BookmarkLoaded) {
+                    return ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      itemCount: state.bookmarkedNews.length,
+                      itemBuilder: (context, index) {
+                        final news = state.bookmarkedNews[index];
+                        return _buildBookmarkCard(news);
+                      },
+                    );
+                  } else if (state is BookmarkError) {
+                    return Center(
+                      child: Text(state.message,
+                          style:
+                              const TextStyle(fontSize: 18, color: Colors.red)),
+                    );
+                  }
+                  return const Center(child: Text("No bookmarks available"));
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

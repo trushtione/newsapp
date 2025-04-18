@@ -6,7 +6,7 @@ class AuthorProfileRepository {
   final String newsApiUrl =
       'https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372';
   final String recentApiUrl =
-      'https://newsapi.org/v2/everything?q=apple&from=2025-03-15&to=2025-03-15&sortBy=popularity&apiKey=da2a7aea0ad0402a858f161a02d95372';
+      'https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=da2a7aea0ad0402a858f161a02d95372';
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   Future<List<dynamic>> fetchNews(String apiUrl) async {
     try {

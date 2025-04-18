@@ -21,12 +21,7 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        FocusScope.of(context).unfocus();
-      },
-      child: TextFormField(
+    return TextFormField(
         controller: controller,
         obscureText: obscureText,
         onChanged: onChanged,
@@ -47,7 +42,6 @@ class CustomTextField extends StatelessWidget {
           fillColor: AppColors.backgroundColor,
         ),
         validator: validator, 
-      ),
-    );
+      );
   }
 }

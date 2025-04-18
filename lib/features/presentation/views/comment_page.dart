@@ -29,91 +29,96 @@ class _CommentsPageState extends State<CommentsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 24.0),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-        ),
-        centerTitle: true,
-        title: const Text("Comments"),
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: BlocBuilder<CommentsBloc, CommentsState>(
-              builder: (context, state) {
-                if (state is CommentsLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is CommentsLoaded) {
-                  return ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-                    itemCount: state.comments.length,
-                    itemBuilder: (context, index) {
-                      final comment = state.comments[index];
-                      return CommentTile(
-                        comment: comment,
-                        onReplyTap: () => _activateReplyBox(comment['name']),
-                      );
-                    },
-                  );
-                }
-                if (state is CommentsError) {
-                  return Center(child: Text(state.error));
-                }
-                return const Center(child: Text("No comments yet."));
+        appBar: AppBar(
+          backgroundColor: AppColors.backgroundColor,
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 24.0),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
               },
             ),
           ),
-          const Divider(),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _commentController,
-                      decoration: InputDecoration(
-                        hintText: _isReplying
-                            ? "Replying to $_replyingTo..."
-                            : "Type your comment",
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(6),
+          centerTitle: true,
+          title: const Text("Comments"),
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: BlocBuilder<CommentsBloc, CommentsState>(
+                builder: (context, state) {
+                  if (state is CommentsLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (state is CommentsLoaded) {
+                    return ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                      itemCount: state.comments.length,
+                      itemBuilder: (context, index) {
+                        final comment = state.comments[index];
+                        return CommentTile(
+                          comment: comment,
+                          onReplyTap: () => _activateReplyBox(comment['name']),
+                        );
+                      },
+                    );
+                  }
+                  if (state is CommentsError) {
+                    return Center(child: Text(state.error));
+                  }
+                  return const Center(child: Text("No comments yet."));
+                },
+              ),
+            ),
+            const Divider(),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _commentController,
+                        decoration: InputDecoration(
+                          hintText: _isReplying
+                              ? "Replying to $_replyingTo..."
+                              : "Type your comment",
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    icon: Image.asset('assets/send_icon.png'),
-                    onPressed: () {
-                      if (_commentController.text.isNotEmpty) {
-                        context.read<CommentsBloc>().add(
-                              AddComment(_commentController.text,
-                                  replyingTo: _isReplying ? _replyingTo : null),
-                            );
-                      }
-                      setState(() {
-                        _isReplying = false;
-                        _replyingTo = "";
-                        _commentController.clear();
-                      });
-                    },
-                  ),
-                ],
+                    const SizedBox(width: 8),
+                    IconButton(
+                      icon: Image.asset('assets/send_icon.png'),
+                      onPressed: () {
+                        if (_commentController.text.isNotEmpty) {
+                          context.read<CommentsBloc>().add(
+                                AddComment(_commentController.text,
+                                    replyingTo:
+                                        _isReplying ? _replyingTo : null),
+                              );
+                        }
+                        setState(() {
+                          _isReplying = false;
+                          _replyingTo = "";
+                          _commentController.clear();
+                        });
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -137,7 +142,8 @@ class CommentTile extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundImage: AssetImage(comment['image'] ?? 'assets/default.jpg'),
+                backgroundImage:
+                    AssetImage(comment['image'] ?? 'assets/default.jpg'),
               ),
               const SizedBox(width: 12),
               Text(
