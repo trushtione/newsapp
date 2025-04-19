@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/features/data/model/select_country_model.dart';
 import 'package:news_app/features/presentation/blocs/country/country_event.dart';
@@ -11,6 +12,7 @@ class CountryBloc extends Bloc<CountryEvent, CountryState> {
   CountryBloc() : super(CountryLoading()) {
     on<FetchCountries>(_onFetchCountries);
     on<FilterCountries>(_onFilterCountries);
+    on<SaveSelectedCountry>(_onSaveSelectedCountry);
   }
 
   Future<void> _onFetchCountries(
@@ -37,5 +39,20 @@ class CountryBloc extends Bloc<CountryEvent, CountryState> {
       return country.name.toLowerCase().contains(event.query.toLowerCase());
     }).toList();
     emit(CountryLoaded(filteredCountries));
+  }
+  Future<void> _onSaveSelectedCountry(
+    SaveSelectedCountry event,
+    Emitter<CountryState> emit,
+  ) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('country')
+          .doc(event.uid)
+          .set({'country': event.countryName}, SetOptions(merge: true));
+
+      emit(CountrySaved());
+    } catch (e) {
+      emit(CountryError('Failed to save country: ${e.toString()}'));
+    }
   }
 }

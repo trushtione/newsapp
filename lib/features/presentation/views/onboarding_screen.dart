@@ -11,21 +11,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentIndex = 0;
   bool isBackSelected = false;
 
-  final List<String> imagePaths = [
-    'assets/onboarding1.png',
-    'assets/onboarding2.png',
-    'assets/onboarding3.png',
+  final List<Map<String, String>> onboardingData = [
+    {
+      'image': 'assets/onboarding1.png',
+      'title': 'Lorem Ipsum is simply\ndummy',
+      'description': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+    },
+    {
+      'image': 'assets/onboarding2.png',
+      'title': 'Personalized Topics',
+      'description': 'Follow your favorite topics and authors.',
+    },
+    {
+      'image': 'assets/onboarding3.png',
+      'title': 'Breaking Alerts',
+      'description': 'Receive notifications when major news breaks.',
+    },
   ];
-
-  final String titleText = 'Lorem Ipsum is simply\ndummy';
-  final String descriptionText =
-      'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
 
   final PageController _pageController = PageController();
 
   void _nextPage() async {
     isBackSelected = false;
-    if (currentIndex < imagePaths.length - 1) {
+    if (currentIndex < onboardingData.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
@@ -61,7 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               flex: 3,
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: imagePaths.length,
+                itemCount: onboardingData.length,
                 onPageChanged: (index) {
                   setState(() {
                     currentIndex = index;
@@ -69,7 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
                 itemBuilder: (context, index) {
                   return Image.asset(
-                    imagePaths[index],
+                    onboardingData[index]['image']!,
                     fit: BoxFit.cover,
                     width: double.infinity,
                     height: double.infinity,
@@ -83,12 +91,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          titleText,
+                          onboardingData[currentIndex]['title']!,
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
@@ -98,7 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         SizedBox(height: 10),
                         Text(
-                          descriptionText,
+                          onboardingData[currentIndex]['description']!,
                           style: TextStyle(
                             fontSize: 16,
                             color: AppColors.textColor,
@@ -112,7 +121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       children: [
                         Row(
                           children: List.generate(
-                            imagePaths.length,
+                            onboardingData.length,
                             (index) => Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 4.0),
@@ -167,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 minimumSize: Size(150, 50),
                               ),
                               child: Text(
-                                currentIndex < imagePaths.length - 1
+                                currentIndex < onboardingData.length - 1
                                     ? 'Next'
                                     : 'Get Started',
                                 style: TextStyle(

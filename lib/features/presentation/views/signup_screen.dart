@@ -38,7 +38,8 @@ class _SignUpScreenState extends State<SignupScreen> {
               if (state is AuthSuccess ||
                   state is AuthGoogleSuccess ||
                   state is AuthProfileIncomplete) {
-                Navigator.pushNamed(context, RoutesName.selectCountryScreen);
+                Navigator.pushReplacementNamed(
+                    context, RoutesName.selectCountryScreen);
               } else if (state is AuthFailure) {
                 ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text("Signup failed: ${state.error}")));
@@ -235,8 +236,8 @@ class _SignUpScreenState extends State<SignupScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Image.network(
-                                      "https://img.icons8.com/color/48/facebook-new.png",
+                                    Image.asset(
+                                      "assets/facebook.png",
                                       height: 24,
                                     ),
                                     const SizedBox(width: 10),
@@ -269,8 +270,8 @@ class _SignUpScreenState extends State<SignupScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Image.network(
-                                      "https://img.icons8.com/color/48/google-logo.png",
+                                    Image.asset(
+                                      "assets/google.png",
                                       height: 24,
                                     ),
                                     const SizedBox(width: 10),

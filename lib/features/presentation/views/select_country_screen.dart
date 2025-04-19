@@ -9,7 +9,7 @@ class SelectCountryScreen extends StatefulWidget {
 
 class _SelectCountryScreenState extends State<SelectCountryScreen> {
   final TextEditingController searchController = TextEditingController();
-   String? _selectedCountry;
+  String? _selectedCountry;
 
   @override
   void initState() {
@@ -22,7 +22,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
   }
 
   void selectCountry(String countryName) {
-     setState(() {
+    setState(() {
       _selectedCountry = countryName;
       searchController.text = countryName;
     });
@@ -49,11 +49,10 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-               CustomSearchBar(
-                    controller: searchController,
-                    onChanged: filterCountries,
-                  ),
-                
+                CustomSearchBar(
+                  controller: searchController,
+                  onChanged: filterCountries,
+                ),
                 Expanded(
                   child: BlocBuilder<CountryBloc, CountryState>(
                     builder: (context, state) {
@@ -62,35 +61,34 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                       } else if (state is CountryError) {
                         return Center(child: Text('Error: ${state.message}'));
                       } else if (state is CountryLoaded) {
-                        return  ListView.builder(
-                            itemCount: state.countries.length,
-                            itemBuilder: (context, index) {
-                              final country = state.countries[index];
-                              return ListTile(
-                                leading: Image.network(
-                                  country.flagUrl,
-                                  width: 32,
-                                  height: 32,
+                        return ListView.builder(
+                          itemCount: state.countries.length,
+                          itemBuilder: (context, index) {
+                            final country = state.countries[index];
+                            return ListTile(
+                              leading: Image.network(
+                                country.flagUrl,
+                                width: 32,
+                                height: 32,
+                              ),
+                              title: Text(
+                                country.name,
+                                style: TextStyle(
+                                  color: _selectedCountry == country.name
+                                      ? AppColors.backgroundColor
+                                      : AppColors.textColor,
                                 ),
-                                title: Text(
-                                  country.name,
-                                  style: TextStyle(
-                                    color: _selectedCountry == country.name
-                                        ? AppColors.backgroundColor
-                                        : AppColors.textColor,
-                                  ),
-                                ),
-                                tileColor: _selectedCountry == country.name
-                                    ? AppColors.primaryColor
-                                    : Colors.transparent,
-                                onTap: () {
-                                  selectCountry(country.name);
-                                },
-                              );
-                            },
-                          );
-                        
-                      }else {
+                              ),
+                              tileColor: _selectedCountry == country.name
+                                  ? AppColors.primaryColor
+                                  : Colors.transparent,
+                              onTap: () {
+                                selectCountry(country.name);
+                              },
+                            );
+                          },
+                        );
+                      } else {
                         return Center(child: Text('No countries found'));
                       }
                     },
@@ -99,13 +97,43 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                 SizedBox(
                   height: 20,
                 ),
-                 CustomButton(
-                      text: 'Next',
-                      onPressed: () {
-                        print('Selected country: ${searchController.text}');
-                        Navigator.pushNamed(context, RoutesName.chooseTopicsScreen);
-                      }),
-                
+                BlocListener<CountryBloc, CountryState>(
+                  listener: (context, state) {
+                    if (state is CountrySaved) {
+                      Navigator.pushNamed(
+                          context, RoutesName.chooseTopicsScreen);
+                    } else if (state is CountryError) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(state.message)),
+                      );
+                    }
+                  },
+                  child: CustomButton(
+                    text: 'Next',
+                    onPressed: () {
+                      final selectedCountry = searchController.text.trim();
+
+                      if (selectedCountry.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Please select a country.')),
+                        );
+                        return;
+                      }
+
+                      final uid = FirebaseAuth.instance.currentUser?.uid;
+
+                      if (uid == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('User not logged in.')),
+                        );
+                        return;
+                      }
+                      context
+                          .read<CountryBloc>()
+                          .add(SaveSelectedCountry(uid: uid, countryName: selectedCountry));
+                    },
+                  ),
+                ),
               ],
             ),
           ),
