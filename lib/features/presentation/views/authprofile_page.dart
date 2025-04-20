@@ -258,6 +258,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: 80, height: 80, fit: BoxFit.cover)
                 : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
             title: Text(article['title'] ?? 'No Title'),
+            onTap: () {
+              final newsArticle = NewsArticle.fromMap(article);
+              Navigator.pushNamed(
+                context,
+                RoutesName.newsScreen,
+                arguments: newsArticle,
+              );
+            },
           );
         },
       );

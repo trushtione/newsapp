@@ -1,7 +1,6 @@
 import 'package:news_app/config/routes/routes.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
-import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/details/details_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -66,7 +65,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute:RoutesName.splashScreen,
+        initialRoute:RoutesName.homepage,
         onGenerateRoute: Routes.generateRoute,
       ),
     );

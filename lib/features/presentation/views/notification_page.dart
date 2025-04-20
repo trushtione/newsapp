@@ -1,6 +1,5 @@
 import 'package:news_app/export.dart';
 
-
 class NotificationPage extends StatefulWidget {
   @override
   State<NotificationPage> createState() => _NotificationPageState();
@@ -9,7 +8,7 @@ class NotificationPage extends StatefulWidget {
 class _NotificationPageState extends State<NotificationPage> {
   @override
   void initState() {
-    super.initState(); 
+    super.initState();
     Future.microtask(() {
       context.read<NotificationBloc>().add(FetchNotifications());
     });
@@ -67,7 +66,8 @@ class _NotificationPageState extends State<NotificationPage> {
               }
             },
             itemBuilder: (context) => [
-              PopupMenuItem(value: "mark_all_read", child: Text("Mark all as read")),
+              PopupMenuItem(
+                  value: "mark_all_read", child: Text("Mark all as read")),
               PopupMenuItem(value: "clear_all", child: Text("Clear all")),
             ],
             icon: Padding(
@@ -112,25 +112,32 @@ class _NotificationPageState extends State<NotificationPage> {
                       padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                       child: Card(
                         elevation: 2,
-                        color: AppColors.backgroundColor, 
+                        color: AppColors.backgroundColor,
                         child: ListTile(
+                          onTap: () {
+                            Navigator.pushNamed(
+                              context,
+                              RoutesName.newsScreen,
+                              arguments: notification,
+                            );
+                          },
                           leading: CircleAvatar(
                             radius: 24,
-                            backgroundColor: AppColors.backgroundColor, 
+                            backgroundColor: AppColors.backgroundColor,
                             child: ClipOval(
-                              child: CachedNetworkImage(
-                                imageUrl: notification.urlToImage.isNotEmpty &&
-                                        notification.urlToImage != ''
-                                    ? notification.urlToImage
-                                    : '', 
-                                fit: BoxFit.cover,
-                                width: 48, 
-                                height: 48,
-                                placeholder: (context, url) =>
-                                    CircularProgressIndicator(),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.article, size: 24),
-                              ),
+                              child: (notification.urlToImage != null &&
+                                      notification.urlToImage.isNotEmpty)
+                                  ? CachedNetworkImage(
+                                      imageUrl: notification.urlToImage,
+                                      fit: BoxFit.cover,
+                                      width: 48,
+                                      height: 48,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.article, size: 24),
+                                    )
+                                  : Icon(Icons.article, size: 24),
                             ),
                           ),
                           title: Row(
@@ -147,10 +154,12 @@ class _NotificationPageState extends State<NotificationPage> {
                               ),
                               PopupMenuButton(
                                 onSelected: (value) {
-                                    if (value == "delete") {
-                                      context.read<NotificationBloc>().add(DeleteNotification(index));
-                                    }
-                                  },
+                                  if (value == "delete") {
+                                    context
+                                        .read<NotificationBloc>()
+                                        .add(DeleteNotification(index));
+                                  }
+                                },
                                 itemBuilder: (context) => [
                                   PopupMenuItem(
                                     value: "delete",

@@ -7,6 +7,7 @@ class NewsSourceScreen extends StatefulWidget {
 
 class _NewsSourceScreenState extends State<NewsSourceScreen> {
   final TextEditingController _searchController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -44,13 +45,15 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
         ),
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
               children: [
                 CustomSearchBar(
                   controller: _searchController,
                   onChanged: (value) {
-                    context.read<NewsSourceBloc>().add(FilterNewsSources(value));
+                    context
+                        .read<NewsSourceBloc>()
+                        .add(FilterNewsSources(value));
                   },
                 ),
                 Expanded(
@@ -58,7 +61,8 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                     builder: (context, state) {
                       if (state is NewsSourceLoaded) {
                         return GridView.builder(
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
                             crossAxisSpacing: 8.0,
                             mainAxisSpacing: 8.0,
@@ -136,11 +140,11 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                 ),
                 SizedBox(height: 20),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.only(bottom: 8.0),
                   child: CustomButton(
                       text: "Next",
                       onPressed: () {
-                        Navigator.pushReplacementNamed(
+                        Navigator.pushNamed(
                             context, RoutesName.fillProfileScreen);
                       }),
                 ),
@@ -152,3 +156,4 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
     );
   }
 }
+

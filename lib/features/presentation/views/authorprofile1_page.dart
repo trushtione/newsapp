@@ -76,58 +76,58 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             Row(
               children: [
                 Expanded(
-                    child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-                      builder: (context, state) {
-                        if (state is AuthorProfileLoading) {
-                          return Center(child: CircularProgressIndicator());
-                        } else if (state is AuthorProfileError) {
-                          return Center(
-                              child: Text(
-                                  'Failed to load profile: ${state.message}'));
-                        } else if (state is AuthorProfileLoaded) {
-                          return OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                color: AppColors.primaryColor,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
+                  child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                    builder: (context, state) {
+                      if (state is AuthorProfileLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (state is AuthorProfileError) {
+                        return Center(
+                            child: Text(
+                                'Failed to load profile: ${state.message}'));
+                      } else if (state is AuthorProfileLoaded) {
+                        return OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                              color: AppColors.primaryColor,
                             ),
-                            onPressed: () async {
-                              final websiteUrl = state.authorData['website'];
-                              if (websiteUrl != null && websiteUrl.isNotEmpty) {
-                                final uri = Uri.tryParse(websiteUrl);
-                                if (uri != null && await canLaunchUrl(uri)) {
-                                  await launchUrl(uri,
-                                      mode: LaunchMode.externalApplication);
-                                } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content:
-                                            Text("Invalid or unreachable URL")),
-                                  );
-                                }
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                          onPressed: () async {
+                            final websiteUrl = state.authorData['website'];
+                            if (websiteUrl != null && websiteUrl.isNotEmpty) {
+                              final uri = Uri.tryParse(websiteUrl);
+                              if (uri != null && await canLaunchUrl(uri)) {
+                                await launchUrl(uri,
+                                    mode: LaunchMode.externalApplication);
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                      content: Text("Website not available")),
+                                      content:
+                                          Text("Invalid or unreachable URL")),
                                 );
                               }
-                            },
-                            child: Text(
-                              "Website",
-                              style: TextStyle(
-                                color: AppColors.primaryColor,
-                                fontWeight: FontWeight.bold,
-                              ),
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content: Text("Website not available")),
+                              );
+                            }
+                          },
+                          child: Text(
+                            "Website",
+                            style: TextStyle(
+                              color: AppColors.primaryColor,
+                              fontWeight: FontWeight.bold,
                             ),
-                          );
-                        }
-                        return Center(child: Text('No data available'));
-                      },
-                    ),
+                          ),
+                        );
+                      }
+                      return Center(child: Text('No data available'));
+                    },
                   ),
+                ),
                 SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(
@@ -241,6 +241,14 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                     width: 80, height: 80, fit: BoxFit.cover)
                 : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
             title: Text(article['title'] ?? 'No Title'),
+            onTap: () {
+              final newsArticle = NewsArticle.fromMap(article);
+              Navigator.pushNamed(
+                context,
+                RoutesName.newsScreen,
+                arguments: newsArticle,
+              );
+            },
           );
         },
       );

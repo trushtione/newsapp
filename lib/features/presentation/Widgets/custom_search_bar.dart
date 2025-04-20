@@ -8,9 +8,7 @@ class CustomSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
+    return TextField(
         controller: controller,
         onChanged: onChanged,
         decoration: InputDecoration(
@@ -27,7 +25,7 @@ class CustomSearchBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-      ),
-    );
+      );
+    
   }
 }

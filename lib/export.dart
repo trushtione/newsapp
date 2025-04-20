@@ -112,3 +112,7 @@ export 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list
 
 export 'package:news_app/features/presentation/views/latest_news_page.dart';
 export 'package:flutter_secure_storage/flutter_secure_storage.dart';
+export 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
+export 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
+export 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
+export 'package:news_app/features/presentation/Widgets/app_page_padding.dart';

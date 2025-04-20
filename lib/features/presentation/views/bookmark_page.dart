@@ -16,37 +16,36 @@ class BookmarkView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-    onTap: () => FocusScope.of(context).unfocus(),
+      onTap: () => FocusScope.of(context).unfocus(),
       behavior: HitTestBehavior.translucent,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
-          centerTitle: false,
-          title: const Padding(
-            padding: EdgeInsets.only(left: 8.0),
-            child: Text(
-              'Bookmark',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-                fontSize: 28,
-              ),
+          centerTitle: true,
+          title: Text(
+            'Bookmark',
+            style: TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              fontSize: 28,
             ),
           ),
         ),
         body: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.symmetric(horizontal: 12.0),
               child: CustomSearchBar(
                 controller: searchController,
                 onChanged: (query) {
                   if (query.isEmpty) {
                     context.read<BookmarkBloc>().add(FetchBookmarkedNews());
                   } else {
-                    context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+                    context
+                        .read<BookmarkBloc>()
+                        .add(SearchBookmarkedNews(query));
                   }
                 },
               ),
@@ -58,11 +57,11 @@ class BookmarkView extends StatelessWidget {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is BookmarkLoaded) {
                     return ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       itemCount: state.bookmarkedNews.length,
                       itemBuilder: (context, index) {
                         final news = state.bookmarkedNews[index];
-                        return _buildBookmarkCard(news);
+                        return _buildBookmarkCard(context, news);
                       },
                     );
                   } else if (state is BookmarkError) {
@@ -82,76 +81,86 @@ class BookmarkView extends StatelessWidget {
     );
   }
 
-  Widget _buildBookmarkCard(dynamic news) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Card(
-        color: AppColors.backgroundColor,
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  image: DecorationImage(
-                    image: NetworkImage(
-                      news['urlToImage'] ?? 'https://via.placeholder.com/150',
+  Widget _buildBookmarkCard(BuildContext context, dynamic news) {
+    return GestureDetector(
+      onTap: () {
+        NewsArticle article = NewsArticle.fromMap(news);
+        Navigator.pushNamed(
+          context,
+          RoutesName.newsScreen,
+          arguments: article,
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 8.0),
+        child: Card(
+          color: AppColors.backgroundColor,
+          elevation: 2,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    image: DecorationImage(
+                      image: NetworkImage(
+                        news['urlToImage'] ?? 'https://via.placeholder.com/150',
+                      ),
+                      fit: BoxFit.cover,
                     ),
-                    fit: BoxFit.cover,
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          news['source']['name'] ?? 'Unknown Source',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            news['source']['name'] ?? 'Unknown Source',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey,
+                            ),
                           ),
-                        ),
-                        const Spacer(),
-                        const Text(
-                          '14m ago',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      news['title'] ?? 'No Title Available',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                          const Spacer(),
+                          const Text(
+                            '14m ago',
+                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          ),
+                        ],
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: IconButton(
-                        icon: const Icon(Icons.more_vert),
-                        onPressed: () {
-                          print('More options clicked');
-                        },
+                      const SizedBox(height: 8),
+                      Text(
+                        news['title'] ?? 'No Title Available',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: IconButton(
+                          icon: const Icon(Icons.more_vert),
+                          onPressed: () {
+                            print('More options clicked');
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

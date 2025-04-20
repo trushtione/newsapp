@@ -51,7 +51,7 @@ class _HomePageState extends State<Homepage> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
-        behavior: HitTestBehavior.translucent,
+      behavior: HitTestBehavior.translucent,
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
         appBar: _selectedIndex != 0
@@ -96,7 +96,7 @@ class _HomePageState extends State<Homepage> {
               Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 0.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: CustomSearchBar(
                       controller: searchController,
                       onChanged: (query) {},
@@ -117,7 +117,8 @@ class _HomePageState extends State<Homepage> {
                             return SingleChildScrollView(
                               physics: AlwaysScrollableScrollPhysics(),
                               child: Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -160,38 +161,78 @@ class _HomePageState extends State<Homepage> {
                                         itemBuilder: (context, index) {
                                           final article =
                                               state.trendingNews[index];
-                                          return Container(
-                                            margin: EdgeInsets.only(right: 16),
-                                            width: 280,
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                  child: Image.network(
-                                                    article.urlToImage,
-                                                    height: 120,
-                                                    width: double.infinity,
-                                                    fit: BoxFit.cover,
+                                          return GestureDetector(
+                                            onTap: () {
+                                              Navigator.pushNamed(
+                                                context,
+                                                RoutesName.newsScreen,
+                                                arguments: article,
+                                              );
+                                            },
+                                            child: Container(
+                                              margin:
+                                                  EdgeInsets.only(right: 16),
+                                              width: 280,
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                    child: article.urlToImage !=
+                                                                null &&
+                                                            article.urlToImage!
+                                                                .isNotEmpty
+                                                        ? Image.network(
+                                                            article.urlToImage!,
+                                                            height: 120,
+                                                            width:
+                                                                double.infinity,
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder:
+                                                                (context, error,
+                                                                    stackTrace) {
+                                                              return Container(
+                                                                height: 120,
+                                                                width: double
+                                                                    .infinity,
+                                                                color: Colors
+                                                                    .grey[300],
+                                                                child: Icon(Icons
+                                                                    .broken_image),
+                                                              );
+                                                            },
+                                                          )
+                                                        : Container(
+                                                            height: 120,
+                                                            width:
+                                                                double.infinity,
+                                                            color: Colors
+                                                                .grey[300],
+                                                            child: Icon(Icons
+                                                                .image_not_supported),
+                                                          ),
                                                   ),
-                                                ),
-                                                Padding(
-                                                  padding: const EdgeInsets.only(
-                                                      top: 8),
-                                                  child: Text(
-                                                    article.title,
-                                                    style: TextStyle(
-                                                      fontSize: 16,
-                                                      fontWeight: FontWeight.bold,
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            top: 8),
+                                                    child: Text(
+                                                      article.title,
+                                                      style: TextStyle(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                      maxLines: 2,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
-                                                    maxLines: 2,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
                                           );
                                         },
@@ -278,27 +319,45 @@ class _HomePageState extends State<Homepage> {
                                                   state.selectedCategory)
                                           .toList();
                                       final article = state.latestNews[index];
-                                      return Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 16.0),
-                                        child: ListTile(
-                                          contentPadding: EdgeInsets.zero,
-                                          title: Text(article.title),
-                                          subtitle:
-                                              Text(article.description ?? ''),
-                                          leading: article.urlToImage != null
-                                              ? SizedBox(
-                                                  width: 100,
-                                                  child: Image.network(
-                                                    article.urlToImage,
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context, error,
-                                                        stackTrace) {
-                                                      return Icon(Icons.error);
-                                                    },
+                                      return GestureDetector(
+                                        onTap: () {
+                                          Navigator.pushNamed(
+                                            context,
+                                            RoutesName.newsScreen,
+                                            arguments: article,
+                                          );
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 16.0),
+                                          child: ListTile(
+                                            contentPadding: EdgeInsets.zero,
+                                            title: Text(article.title),
+                                            subtitle:
+                                                Text(article.description ?? ''),
+                                            leading: article.urlToImage !=
+                                                        null &&
+                                                    article
+                                                        .urlToImage!.isNotEmpty
+                                                ? SizedBox(
+                                                    width: 100,
+                                                    child: Image.network(
+                                                      article.urlToImage!,
+                                                      fit: BoxFit.cover,
+                                                      errorBuilder: (context,
+                                                          error, stackTrace) {
+                                                        return Icon(
+                                                            Icons.broken_image);
+                                                      },
+                                                    ),
+                                                  )
+                                                : Container(
+                                                    width: 100,
+                                                    color: Colors.grey[300],
+                                                    child: Icon(Icons
+                                                        .image_not_supported),
                                                   ),
-                                                )
-                                              : null,
+                                          ),
                                         ),
                                       );
                                     },
@@ -307,7 +366,8 @@ class _HomePageState extends State<Homepage> {
                               ),
                             );
                           } else if (state is NewsError) {
-                            return Center(child: Text('Error: ${state.message}'));
+                            return Center(
+                                child: Text('Error: ${state.message}'));
                           }
                           return Center(child: Text('No data available'));
                         },

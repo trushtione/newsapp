@@ -68,9 +68,10 @@ class ChooseTopicsBloc extends Bloc<ChooseTopicsEvent, ChooseTopicsState> {
     Future<void> _saveSelectedTopicsToFirestore(Set<String> selectedTopics) async {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
-        await _firestore.collection('topics').doc(user.uid).update({
-          'selectedTopics': selectedTopics.toList(),
-        });
+        await _firestore
+          .collection('topics')
+          .doc(user.uid)
+          .set({'selectedTopics': selectedTopics.toList()}, SetOptions(merge: true));
       }
     }
   

@@ -48,9 +48,26 @@ class NewsArticle {
       url: json['url']?.toString() ?? '',
       urlToImage: json['urlToImage']?.toString() ?? '',
       publishedAt: json['publishedAt']?.toString() ?? '',
-      source: NewsSource.fromJson(json['source'] ?? {}), category: '', publishedTime: '',
+      source: NewsSource.fromJson(json['source'] ?? {}),
+      category: '', 
+      publishedTime: '', 
     );
   }
+  factory NewsArticle.fromMap(Map<String, dynamic> map) {
+    return NewsArticle(
+      title: map['title']?.toString() ?? 'No Title',
+      description: map['description']?.toString() ?? 'No Description',
+      url: map['url']?.toString() ?? '',
+      urlToImage: map['urlToImage']?.toString() ?? '',
+      publishedAt: map['publishedAt']?.toString() ?? '',
+      source: map['source'] is Map<String, dynamic>
+          ? NewsSource.fromJson(map['source'])
+          : NewsSource(name: 'Unknown'), 
+      category: map['category']?.toString(),
+      publishedTime: map['publishedTime']?.toString() ?? '',
+    );
+  }
+
 
   Map<String, dynamic> toJson() {
     return {
@@ -60,6 +77,8 @@ class NewsArticle {
       'urlToImage': urlToImage,
       'publishedAt': publishedAt,
       'source': source.toJson(),
+      'category': category,
+      'publishedTime': publishedTime,
     };
   }
 

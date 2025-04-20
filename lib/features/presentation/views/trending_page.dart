@@ -69,7 +69,7 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                 ),
                 PopupMenuItem(
                   value: 'share',
-                  child: Text("Share App"),
+                  child: Text("Share News"),
                 ),
               ],
             ),
@@ -86,54 +86,67 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                   var article = articles[index];
                   return Padding(
                     padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-                    child: Card(
-                      color: AppColors.backgroundColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6)),
-                      elevation: 3,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (article['urlToImage'] != null)
-                            ClipRRect(
-                              borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(12)),
-                              child: Image.network(article['urlToImage'],
-                                  width: double.infinity,
-                                  height: 200,
-                                  fit: BoxFit.cover),
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => NewsScreen(
+                              article: NewsArticle.fromJson(article),
                             ),
-                          Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text("${article['source']['name']}",
-                                    style: TextStyle(
-                                        color: AppColors.subTextColor)),
-                                const SizedBox(height: 4),
-                                Text(article['title'] ?? '',
-                                    style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold)),
-                                const SizedBox(height: 8),
-                                Row(
-                                  children: [
-                                    const Icon(Icons.access_time,
-                                        size: 16,
-                                        color: AppColors.subTextColor),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                        article['publishedAt']?.split('T')[0] ??
-                                            '',
-                                        style: TextStyle(
-                                            color: AppColors.subTextColor)),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          )
-                        ],
+                          ),
+                        );
+                      },
+                      child: Card(
+                        color: AppColors.backgroundColor,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6)),
+                        elevation: 3,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (article['urlToImage'] != null)
+                              ClipRRect(
+                                borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(12)),
+                                child: Image.network(article['urlToImage'],
+                                    width: double.infinity,
+                                    height: 200,
+                                    fit: BoxFit.cover),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("${article['source']['name']}",
+                                      style: TextStyle(
+                                          color: AppColors.subTextColor)),
+                                  const SizedBox(height: 4),
+                                  Text(article['title'] ?? '',
+                                      style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold)),
+                                  const SizedBox(height: 8),
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.access_time,
+                                          size: 16,
+                                          color: AppColors.subTextColor),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                          article['publishedAt']
+                                                  ?.split('T')[0] ??
+                                              '',
+                                          style: TextStyle(
+                                              color: AppColors.subTextColor)),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   );

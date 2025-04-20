@@ -30,7 +30,8 @@ class Routes {
       case RoutesName.createNewsPage:
         return MaterialPageRoute(builder: (_) => CreateNewsPage());
       case RoutesName.newsScreen:
-        return MaterialPageRoute(builder: (_) => NewsScreen());
+      final article = settings.arguments as NewsArticle;
+        return MaterialPageRoute(builder: (_) => NewsScreen(article: article));
       case RoutesName.editprofilePage:
         return MaterialPageRoute(builder: (_) => EditprofilePage());
       case RoutesName.explorePage:

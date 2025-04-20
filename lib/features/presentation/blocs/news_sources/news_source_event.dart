@@ -17,8 +17,9 @@ class FilterNewsSources extends NewsSourceEvent {
 
 class ToggleFollow extends NewsSourceEvent {
   final String sourceName;
-  ToggleFollow(this.sourceName);
+  final String? query;
+  ToggleFollow(this.sourceName,{this.query});
 
   @override
-  List<Object?> get props => [sourceName];
+  List<Object?> get props => [sourceName, query];
 }

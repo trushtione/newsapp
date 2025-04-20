@@ -47,6 +47,7 @@ dependencies:
   share_plus: ^10.1.4
   flutter_quill: ^11.2.0
   flutter_quill_extensions: ^11.0.0
+  timeago: ^3.7.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

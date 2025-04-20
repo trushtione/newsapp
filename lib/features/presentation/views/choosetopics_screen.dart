@@ -9,6 +9,7 @@ class ChooseTopicsScreen extends StatefulWidget {
 
 class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
   TextEditingController searchController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -43,35 +44,29 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                 ),
                 centerTitle: true,
               ),
+
               body: SafeArea(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
-                      child: CustomSearchBar(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0), 
+                  child: Column(
+                    children: [
+                      CustomSearchBar(
                         controller: searchController,
                         onChanged: (query) {
-                          context
-                              .read<ChooseTopicsBloc>()
-                              .add(SearchTopics(query));
+                          context.read<ChooseTopicsBloc>().add(SearchTopics(query));
                         },
                       ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+
+                      Expanded(
                         child: SingleChildScrollView(
                           child: Wrap(
                             spacing: 8.0,
                             runSpacing: 8.0,
                             children: state.filteredTopics.map((topic) {
-                              final isSelected =
-                                  state.selectedTopics.contains(topic);
+                              final isSelected = state.selectedTopics.contains(topic);
                               return GestureDetector(
                                 onTap: () {
-                                  context
-                                      .read<ChooseTopicsBloc>()
-                                      .add(SelectTopic(topic));
+                                  context.read<ChooseTopicsBloc>().add(SelectTopic(topic));
                                 },
                                 child: Container(
                                   padding: EdgeInsets.symmetric(
@@ -100,22 +95,21 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
-                      child: CustomButton(
-                        text: "Next",
-                        onPressed: () {
-                          print('Selected topic: ${state.selectedTopics}');
-                          Navigator.pushNamed(
-                              context, RoutesName.newsSourceScreen);
-                        },
+
+                      SizedBox(height: 20),
+
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0), 
+                        child: CustomButton(
+                          text: "Next",
+                          onPressed: () {
+                            print('Selected topic: ${state.selectedTopics}');
+                            Navigator.pushNamed(context, RoutesName.newsSourceScreen);
+                          },
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

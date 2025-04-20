@@ -39,13 +39,16 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Select your Country',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textColor,
+                Center(
+                  child: Text(
+                    'Select your Country',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textColor,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -53,6 +56,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                   controller: searchController,
                   onChanged: filterCountries,
                 ),
+                const SizedBox(height: 16),
                 Expanded(
                   child: BlocBuilder<CountryBloc, CountryState>(
                     builder: (context, state) {
@@ -94,9 +98,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                     },
                   ),
                 ),
-                SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 20),
                 BlocListener<CountryBloc, CountryState>(
                   listener: (context, state) {
                     if (state is CountrySaved) {
@@ -128,9 +130,9 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                         );
                         return;
                       }
-                      context
-                          .read<CountryBloc>()
-                          .add(SaveSelectedCountry(uid: uid, countryName: selectedCountry));
+                      context.read<CountryBloc>().add(
+                          SaveSelectedCountry(
+                              uid: uid, countryName: selectedCountry));
                     },
                   ),
                 ),

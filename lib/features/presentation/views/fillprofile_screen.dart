@@ -113,8 +113,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
       final bytes = imageFile.readAsBytesSync();
       final response = await supabase.storage
           .from('profile-images')
-          .uploadBinary(
-              filePath, bytes,
+          .uploadBinary(filePath, bytes,
               fileOptions:
                   const FileOptions(cacheControl: '3600', upsert: true));
 
@@ -180,97 +179,100 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         ),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: Stack(
-                      children: [
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundImage: _imageFile != null
-                              ? FileImage(_imageFile!)
-                              : AssetImage('assets/Profile.png')
-                                  as ImageProvider,
-                          backgroundColor: AppColors.lightGrey,
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                builder: (context) => BottomSheet(
-                                  onClosing: () {},
-                                  builder: (context) {
-                                    return Padding(
-                                      padding: const EdgeInsets.all(24.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          ListTile(
-                                            leading:
-                                                const Icon(Icons.camera_alt),
-                                            title: const Text('Take a Photo'),
-                                            onTap: () {
-                                              _pickImage(ImageSource.camera);
-                                              Navigator.pop(context);
-                                            },
-                                          ),
-                                          ListTile(
-                                            leading:
-                                                const Icon(Icons.photo_album),
-                                            title: const Text(
-                                                'Choose from Gallery'),
-                                            onTap: () {
-                                              _pickImage(ImageSource.gallery);
-                                              Navigator.pop(context);
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Stack(
+                        children: [
+                          CircleAvatar(
+                            radius: 50,
+                            backgroundImage: _imageFile != null
+                                ? FileImage(_imageFile!)
+                                : AssetImage('assets/Profile.png')
+                                    as ImageProvider,
+                            backgroundColor: AppColors.lightGrey,
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: GestureDetector(
+                              onTap: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  builder: (context) => BottomSheet(
+                                    onClosing: () {},
+                                    builder: (context) {
+                                      return Padding(
+                                        padding: const EdgeInsets.all(24.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            ListTile(
+                                              leading:
+                                                  const Icon(Icons.camera_alt),
+                                              title: const Text('Take a Photo'),
+                                              onTap: () {
+                                                _pickImage(ImageSource.camera);
+                                                Navigator.pop(context);
+                                              },
+                                            ),
+                                            ListTile(
+                                              leading: const Icon(
+                                                  Icons.photo_album),
+                                              title: const Text(
+                                                  'Choose from Gallery'),
+                                              onTap: () {
+                                                _pickImage(
+                                                    ImageSource.gallery);
+                                                Navigator.pop(context);
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                height: 30,
+                                width: 30,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  shape: BoxShape.circle,
                                 ),
-                              );
-                            },
-                            child: Container(
-                              height: 30,
-                              width: 30,
-                              decoration: const BoxDecoration(
-                                color: AppColors.primaryColor,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.camera_alt,
-                                color: AppColors.backgroundColor,
-                                size: 18,
+                                child: const Icon(
+                                  Icons.camera_alt,
+                                  color: AppColors.backgroundColor,
+                                  size: 18,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  _buildTextField("Username", _usernameController,
-                      validator: _validateUsername),
-                  _buildTextField("Full Name", _fullNameController,
-                      validator: _validateFullName),
-                  _buildTextField("Email Address", _emailController,
-                      validator: _validateEmail),
-                  _buildTextField("Phone Number", _phoneController,
-                      validator: _validatePhoneNumber,
-                      keyboardType: TextInputType.phone),
-                  _buildTextField("Bio", _bioController,
-                      validator: _validateBio),
-                  _buildTextField("Website", _websiteController,
-                      validator: _validateWebsite),
-                ],
+                    const SizedBox(height: 20),
+                    _buildTextField("Username", _usernameController,
+                        validator: _validateUsername),
+                    _buildTextField("Full Name", _fullNameController,
+                        validator: _validateFullName),
+                    _buildTextField("Email Address", _emailController,
+                        validator: _validateEmail),
+                    _buildTextField("Phone Number", _phoneController,
+                        validator: _validatePhoneNumber,
+                        keyboardType: TextInputType.phone),
+                    _buildTextField("Bio", _bioController,
+                        validator: _validateBio),
+                    _buildTextField("Website", _websiteController,
+                        validator: _validateWebsite),
+                  ],
+                ),
               ),
             ),
           ),
@@ -316,33 +318,27 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   String? _validateUsername(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Username cannot be empty";
+    if (value == null || value.trim().isEmpty) return "Username cannot be empty";
     if (value.length < 3) return "Username must be at least 3 characters";
     return null;
   }
 
   String? _validateFullName(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Full Name cannot be empty";
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
-      return "Only letters and spaces allowed";
+    if (value == null || value.trim().isEmpty) return "Full Name cannot be empty";
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return "Only letters and spaces allowed";
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) return "Email cannot be empty";
     value = value.trim();
-    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
-        .hasMatch(value)) return "Enter a valid email";
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value)) return "Enter a valid email";
     return null;
   }
 
   String? _validatePhoneNumber(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Phone Number cannot be empty";
-    if (!RegExp(r"^\d{10}$").hasMatch(value))
-      return "Enter a valid 10-digit phone number";
+    if (value == null || value.trim().isEmpty) return "Phone Number cannot be empty";
+    if (!RegExp(r"^\d{10}$").hasMatch(value)) return "Enter a valid 10-digit phone number";
     return null;
   }
 

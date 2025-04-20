@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
 import 'package:news_app/features/presentation/blocs/explore/explore_state.dart';
@@ -40,7 +41,7 @@ class _ExplorePageState extends State<ExplorePage> {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(70),
         child: Padding(
-          padding: const EdgeInsets.only(left: 8, top: 16),
+          padding: const EdgeInsets.only(left: 2, top: 16),
           child: AppBar(
             backgroundColor: AppColors.backgroundColor,
             automaticallyImplyLeading: false,
@@ -57,7 +58,7 @@ class _ExplorePageState extends State<ExplorePage> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 24, 8, 8),
+        padding: const EdgeInsets.all(16.0),
         child: BlocBuilder<ExploreBloc, ExploreState>(
           builder: (context, state) {
             if (state is ExploreLoading) {
@@ -85,7 +86,7 @@ class _ExplorePageState extends State<ExplorePage> {
 
   Widget _buildSectionHeader(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -99,20 +100,16 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   Widget _buildTopicList(List<Map<String, dynamic>> topics) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16.0), 
-    child: Container(
-      height: 220, 
+    return Container(
+      height: 220,
       child: ListView.builder(
         scrollDirection: Axis.vertical,
         itemCount: topics.length,
         itemBuilder: (context, index) {
           final topic = topics[index];
-    
           return StatefulBuilder(
             builder: (context, setStateBtn) {
               bool isSaved = topic['isSaved'] ?? false;
-    
               return ListTile(
                 contentPadding: EdgeInsets.symmetric(horizontal: 0),
                 leading: Image.asset(
@@ -159,24 +156,28 @@ class _ExplorePageState extends State<ExplorePage> {
           );
         },
       ),
-    ),
-  );
-}
-
+    );
+  }
 
   Widget _buildNewsList(List<NewsArticle> newsList, bool isTrending) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: SizedBox(
-        height: isTrending ? 200 : 400,
-        child: ListView.builder(
-          scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
-          itemCount: newsList.length,
-          itemBuilder: (context, index) {
-            final news = newsList[index];
-            final isTopic = news.urlToImage.startsWith('assets/');
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 16.0),
+    return SizedBox(
+      height: isTrending ? 200 : 400,
+      child: ListView.builder(
+        scrollDirection: isTrending ? Axis.horizontal : Axis.vertical,
+        itemCount: newsList.length,
+        itemBuilder: (context, index) {
+          final news = newsList[index];
+          final isTopic = news.urlToImage.startsWith('assets/');
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  RoutesName.newsScreen,
+                  arguments: news,
+                );
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -223,9 +224,9 @@ class _ExplorePageState extends State<ExplorePage> {
                     ),
                 ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
