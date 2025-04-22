@@ -1,9 +1,22 @@
-import 'package:news_app/export.dart'; 
+import 'package:news_app/export.dart';
 
-class NewsScreen extends StatelessWidget {
+class NewsScreen extends StatefulWidget {
   final NewsArticle article;
 
   const NewsScreen({Key? key, required this.article}) : super(key: key);
+
+  @override
+  State<NewsScreen> createState() => _NewsScreenState();
+}
+
+class _NewsScreenState extends State<NewsScreen> {
+  bool _isFollowing = true;
+
+  void toggleFollow() {
+    setState(() {
+      _isFollowing = !_isFollowing;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,15 +37,13 @@ class NewsScreen extends StatelessWidget {
           actions: [
             IconButton(
               icon: Image.asset('assets/details_share.png'),
-              onPressed: () {
-              },
+              onPressed: () {},
             ),
             Padding(
               padding: const EdgeInsets.only(right: 16.0),
               child: IconButton(
                 icon: Image.asset('assets/three.png'),
-                onPressed: () {
-                },
+                onPressed: () {},
               ),
             ),
           ],
@@ -47,7 +58,7 @@ class NewsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(
-                      'assets/bbc.png', 
+                      'assets/bbc.png',
                       width: 50,
                       height: 50,
                     ),
@@ -56,7 +67,7 @@ class NewsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          article.source.name,
+                          widget.article.source.name,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
@@ -64,7 +75,7 @@ class NewsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          article.publishedAt,
+                          widget.article.publishedAt,
                           style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.subTextColor,
@@ -74,19 +85,22 @@ class NewsScreen extends StatelessWidget {
                     ),
                     const Spacer(),
                     ElevatedButton(
-                      onPressed: () {
-                      },
+                      onPressed: toggleFollow,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
+                        backgroundColor: _isFollowing
+                            ? AppColors.primaryColor
+                            : Colors.grey.shade300,
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
                       ),
-                      child: const Text(
-                        'Following',
+                      child: Text(
+                        _isFollowing ? 'Following' : 'Follow',
                         style: TextStyle(
-                          color: AppColors.backgroundColor,
+                          color: _isFollowing
+                              ? AppColors.backgroundColor
+                              : AppColors.textColor,
                           fontSize: 12,
                         ),
                       ),
@@ -96,9 +110,9 @@ class NewsScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: article.urlToImage.isNotEmpty
+                  child: widget.article.urlToImage.isNotEmpty
                       ? Image.network(
-                          article.urlToImage,
+                          widget.article.urlToImage,
                           width: double.infinity,
                           height: 220,
                           fit: BoxFit.cover,
@@ -112,7 +126,7 @@ class NewsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  article.category ?? "General",
+                  widget.article.category ?? "General",
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -121,7 +135,7 @@ class NewsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  article.title,
+                  widget.article.title,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -130,7 +144,7 @@ class NewsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  article.description,
+                  widget.article.description,
                   style: const TextStyle(
                     fontSize: 16,
                     color: AppColors.textColor,
@@ -140,42 +154,49 @@ class NewsScreen extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: BottomAppBar(
-          color: AppColors.backgroundColor,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+        bottomNavigationBar: SafeArea(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+            color: AppColors.backgroundColor,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
+                Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      icon: Image.asset('assets/like_icon.png'),
-                      onPressed: () {
-                      },
-                    ),
-                    const Text('24.5k'),
+                    Image.asset('assets/like_icon.png', width: 24, height: 24),
+                    const SizedBox(height: 6),
+                    const Text('24.5K', style: TextStyle(fontSize: 12)),
                   ],
                 ),
-                Row(
+                Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      icon: Image.asset('assets/comment_icon.png'),
-                      onPressed: () {
+                    GestureDetector(
+                      onTap: () {
                         Navigator.pushNamed(context, RoutesName.commentsPage);
                       },
+                      child: Image.asset('assets/comment_icon.png',
+                          width: 24, height: 24),
                     ),
-                    const Text('1k'),
+                    const SizedBox(height: 6),
+                    const Text('1K', style: TextStyle(fontSize: 12)),
                   ],
                 ),
-                IconButton(
-                  icon: Image.asset('assets/bookmark_icon.png'),
-                  onPressed: () {
-                    Navigator.pushReplacementNamed(
-                      context,
-                      RoutesName.bookmarkPage,
-                    );
-                  },
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacementNamed(
+                            context, RoutesName.bookmarkPage);
+                      },
+                      child: Image.asset('assets/bookmark_icon.png',
+                          width: 24, height: 24),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text('', style: TextStyle(fontSize: 12)),
+                  ],
                 ),
               ],
             ),

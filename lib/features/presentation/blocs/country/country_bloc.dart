@@ -19,7 +19,9 @@ class CountryBloc extends Bloc<CountryEvent, CountryState> {
       FetchCountries event, Emitter<CountryState> emit) async {
     emit(CountryLoading());
     try {
-      final response = await http.get(Uri.parse('https://restcountries.com/v2/all'));
+      final response = await http.get(
+        Uri.parse('https://restcountries.com/v2/all?fields=name,alpha2Code'),
+      );
 
       if (response.statusCode == 200) {
         List<dynamic> data = json.decode(response.body);
@@ -33,13 +35,13 @@ class CountryBloc extends Bloc<CountryEvent, CountryState> {
     }
   }
 
-  void _onFilterCountries(
-      FilterCountries event, Emitter<CountryState> emit) {
+  void _onFilterCountries(FilterCountries event, Emitter<CountryState> emit) {
     final filteredCountries = allCountries.where((country) {
       return country.name.toLowerCase().contains(event.query.toLowerCase());
     }).toList();
     emit(CountryLoaded(filteredCountries));
   }
+
   Future<void> _onSaveSelectedCountry(
     SaveSelectedCountry event,
     Emitter<CountryState> emit,

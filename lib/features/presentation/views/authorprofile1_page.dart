@@ -198,7 +198,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         ),
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(right: 16.0),
+        padding: const EdgeInsets.only(right: 0.0),
         child: FloatingActionButton(
           onPressed: () {
             Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);

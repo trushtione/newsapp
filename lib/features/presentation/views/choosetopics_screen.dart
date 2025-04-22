@@ -50,13 +50,16 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 24.0), 
                   child: Column(
                     children: [
-                      CustomSearchBar(
-                        controller: searchController,
-                        onChanged: (query) {
-                          context.read<ChooseTopicsBloc>().add(SearchTopics(query));
-                        },
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                        child: CustomSearchBar(
+                          controller: searchController,
+                          onChanged: (query) {
+                            context.read<ChooseTopicsBloc>().add(SearchTopics(query));
+                          },
+                        ),
                       ),
-
+                      const SizedBox(height: 16),
                       Expanded(
                         child: SingleChildScrollView(
                           child: Wrap(
@@ -99,7 +102,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                       SizedBox(height: 20),
 
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0), 
+                        padding: const EdgeInsets.symmetric(horizontal: 14.0), 
                         child: CustomButton(
                           text: "Next",
                           onPressed: () {

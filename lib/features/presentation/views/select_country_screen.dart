@@ -52,9 +52,12 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                CustomSearchBar(
-                  controller: searchController,
-                  onChanged: filterCountries,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                  child: CustomSearchBar(
+                    controller: searchController,
+                    onChanged: filterCountries,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Expanded(
@@ -110,30 +113,33 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                       );
                     }
                   },
-                  child: CustomButton(
-                    text: 'Next',
-                    onPressed: () {
-                      final selectedCountry = searchController.text.trim();
-
-                      if (selectedCountry.isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Please select a country.')),
-                        );
-                        return;
-                      }
-
-                      final uid = FirebaseAuth.instance.currentUser?.uid;
-
-                      if (uid == null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('User not logged in.')),
-                        );
-                        return;
-                      }
-                      context.read<CountryBloc>().add(
-                          SaveSelectedCountry(
-                              uid: uid, countryName: selectedCountry));
-                    },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                    child: CustomButton(
+                      text: 'Next',
+                      onPressed: () {
+                        final selectedCountry = searchController.text.trim();
+                    
+                        if (selectedCountry.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Please select a country.')),
+                          );
+                          return;
+                        }
+                    
+                        final uid = FirebaseAuth.instance.currentUser?.uid;
+                    
+                        if (uid == null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('User not logged in.')),
+                          );
+                          return;
+                        }
+                        context.read<CountryBloc>().add(
+                            SaveSelectedCountry(
+                                uid: uid, countryName: selectedCountry));
+                      },
+                    ),
                   ),
                 ),
               ],

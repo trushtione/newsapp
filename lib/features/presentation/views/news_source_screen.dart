@@ -26,7 +26,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
           backgroundColor: AppColors.backgroundColor,
           centerTitle: true,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 24.0),
+            padding: const EdgeInsets.only(left: 26.0),
             child: IconButton(
               icon: Icon(Icons.arrow_back, color: Colors.black),
               onPressed: () {
@@ -48,14 +48,18 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
               children: [
-                CustomSearchBar(
-                  controller: _searchController,
-                  onChanged: (value) {
-                    context
-                        .read<NewsSourceBloc>()
-                        .add(FilterNewsSources(value));
-                  },
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                  child: CustomSearchBar(
+                    controller: _searchController,
+                    onChanged: (value) {
+                      context
+                          .read<NewsSourceBloc>()
+                          .add(FilterNewsSources(value));
+                    },
+                  ),
                 ),
+                const SizedBox(height: 16),
                 Expanded(
                   child: BlocBuilder<NewsSourceBloc, NewsSourceState>(
                     builder: (context, state) {
@@ -140,7 +144,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                 ),
                 SizedBox(height: 20),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
                   child: CustomButton(
                       text: "Next",
                       onPressed: () {
