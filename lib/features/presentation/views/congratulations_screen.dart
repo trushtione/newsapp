@@ -7,8 +7,7 @@ class CongratulationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+      body: AppPagePadding(
         child: Center(
           child: Column(
             children: [
@@ -19,13 +18,13 @@ class CongratulationsScreen extends StatelessWidget {
                   height: 400,
                 ),
               ),
-              const SizedBox(height: 40),
-              CustomButton(
-                  text: "Go to Homepage",
-                  onPressed: () {
-                    Navigator.pushReplacementNamed(context, RoutesName.homepage);
-                  }),
-              const SizedBox(height: 40),
+              SafeArea(
+                child: CustomButton(
+                    text: "Go to Homepage",
+                    onPressed: () {
+                      Navigator.pushReplacementNamed(context, RoutesName.homepage);
+                    }),
+              ),
             ],
           ),
         ),

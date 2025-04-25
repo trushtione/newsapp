@@ -273,10 +273,12 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           ),
         ),
         bottomNavigationBar: SafeArea(
-          child:CustomButton(
-              text: 'Next',
-              onPressed: _submitProfile,
-            ),
+          child:AppPagePadding(
+            child: CustomButton(
+                text: 'Next',
+                onPressed: _submitProfile,
+              ),
+          ),
           
         ),
       ),

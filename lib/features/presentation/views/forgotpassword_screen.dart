@@ -46,8 +46,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onTap: () => FocusScope.of(context).unfocus(),
             behavior: HitTestBehavior.translucent,
             child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+              child: AppPagePadding(
                 child: Form(
                   key: _formKey,
                   child: Column(

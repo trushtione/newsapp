@@ -32,8 +32,7 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
           ),
         ),
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+          child: AppPagePadding(
             child: Column(
               children: [
                 Expanded(
@@ -137,7 +136,6 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
                 CustomButton(
                     text: "Submit",
                     onPressed: () {
