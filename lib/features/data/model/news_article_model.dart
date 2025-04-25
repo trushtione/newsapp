@@ -13,11 +13,7 @@ class NewsSource {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-    };
-  }
+  Map<String, dynamic> toJson() => {'name': name};
 }
 
 class NewsArticle {
@@ -27,8 +23,8 @@ class NewsArticle {
   final String urlToImage;
   final String publishedAt;
   final NewsSource source;
-  final String? category;
-  final String publishedTime;
+  final String category;       
+  final String publishedTime;  
 
   NewsArticle({
     required this.title,
@@ -48,11 +44,16 @@ class NewsArticle {
       url: json['url']?.toString() ?? '',
       urlToImage: json['urlToImage']?.toString() ?? '',
       publishedAt: json['publishedAt']?.toString() ?? '',
-      source: NewsSource.fromJson(json['source'] ?? {}),
-      category: '', 
-      publishedTime: '', 
+      source: NewsSource.fromJson(
+        json['source'] is Map<String, dynamic>
+            ? json['source'] as Map<String, dynamic>
+            : {},
+      ),
+      category: json['category']?.toString() ?? '',        
+      publishedTime: json['publishedTime']?.toString() ?? '', 
     );
   }
+
   factory NewsArticle.fromMap(Map<String, dynamic> map) {
     return NewsArticle(
       title: map['title']?.toString() ?? 'No Title',
@@ -61,41 +62,36 @@ class NewsArticle {
       urlToImage: map['urlToImage']?.toString() ?? '',
       publishedAt: map['publishedAt']?.toString() ?? '',
       source: map['source'] is Map<String, dynamic>
-          ? NewsSource.fromJson(map['source'])
-          : NewsSource(name: 'Unknown'), 
-      category: map['category']?.toString(),
-      publishedTime: map['publishedTime']?.toString() ?? '',
+          ? NewsSource.fromJson(map['source'] as Map<String, dynamic>)
+          : NewsSource(name: 'Unknown Source'),
+      category: map['category']?.toString() ?? '',         
+      publishedTime: map['publishedTime']?.toString() ?? '',  
     );
   }
 
-
-  Map<String, dynamic> toJson() {
-    return {
-      'title': title,
-      'description': description,
-      'url': url,
-      'urlToImage': urlToImage,
-      'publishedAt': publishedAt,
-      'source': source.toJson(),
-      'category': category,
-      'publishedTime': publishedTime,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+        'title': title,
+        'description': description,
+        'url': url,
+        'urlToImage': urlToImage,
+        'publishedAt': publishedAt,
+        'source': source.toJson(),
+        'category': category,
+        'publishedTime': publishedTime,
+      };
 
   static List<NewsArticle> fromJsonList(String jsonString) {
     try {
-      final Map<String, dynamic> data = json.decode(jsonString);
+      final data = json.decode(jsonString) as Map<String, dynamic>;
       if (data['articles'] is List) {
         return (data['articles'] as List)
-            .map((item) => NewsArticle.fromJson(item as Map<String, dynamic>))
+            .map((item) =>
+                NewsArticle.fromJson(item as Map<String, dynamic>))
             .toList();
-      } else {
-        return [];
       }
+      return [];
     } catch (e) {
-      if (debugMode) {
-        print('Error parsing JSON: $e');
-      }
+      if (debugMode) print('Error parsing JSON: $e');
       return [];
     }
   }

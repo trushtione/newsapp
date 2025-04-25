@@ -16,31 +16,42 @@ class CountryBloc extends Bloc<CountryEvent, CountryState> {
   }
 
   Future<void> _onFetchCountries(
-      FetchCountries event, Emitter<CountryState> emit) async {
-    emit(CountryLoading());
-    try {
-      final response = await http.get(
-        Uri.parse('https://restcountries.com/v2/all?fields=name,alpha2Code'),
-      );
+  FetchCountries event, Emitter<CountryState> emit,
+) async {
+  emit(CountryLoading());
+  try {
+    final response = await http.get(
+      Uri.parse('https://restcountries.com/v2/all?fields=name,alpha2Code'),
+    );
 
-      if (response.statusCode == 200) {
-        List<dynamic> data = json.decode(response.body);
-        allCountries = data.map((json) => Country.fromJson(json)).toList();
-        emit(CountryLoaded(allCountries));
-      } else {
-        emit(CountryError('Failed to load countries'));
-      }
-    } catch (e) {
-      emit(CountryError('Failed to load countries: ${e.toString()}'));
+    if (response.statusCode == 200) {
+      final List<dynamic> data = json.decode(response.body);
+      final countries = data.map((j) => Country.fromJson(j)).toList();
+
+      allCountries = countries;
+
+      emit(CountryLoaded(countries, allCountries: countries));
+    } else {
+      emit(CountryError('Failed to load countries'));
     }
+  } catch (e) {
+    emit(CountryError('Failed to load countries: ${e.toString()}'));
   }
+}
+
+
 
   void _onFilterCountries(FilterCountries event, Emitter<CountryState> emit) {
-    final filteredCountries = allCountries.where((country) {
+  final currentState = state;
+  if (currentState is CountryLoaded) {
+    final filtered = currentState.allCountries.where((country) {
       return country.name.toLowerCase().contains(event.query.toLowerCase());
     }).toList();
-    emit(CountryLoaded(filteredCountries));
+
+    emit(CountryLoaded(filtered, allCountries: currentState.allCountries));
   }
+}
+
 
   Future<void> _onSaveSelectedCountry(
     SaveSelectedCountry event,

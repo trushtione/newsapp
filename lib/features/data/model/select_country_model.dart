@@ -2,6 +2,7 @@ class Country {
   final String name;
   final String alpha2Code;
   final String flagUrl;
+  
 
   Country({
     required this.name,

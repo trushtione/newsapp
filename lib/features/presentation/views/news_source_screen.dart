@@ -25,15 +25,13 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
           automaticallyImplyLeading: false,
           backgroundColor: AppColors.backgroundColor,
           centerTitle: true,
-          leading: Padding(
-            padding: const EdgeInsets.only(left: 26.0),
-            child: IconButton(
+          leading: IconButton(
               icon: Icon(Icons.arrow_back, color: Colors.black),
               onPressed: () {
                 Navigator.pop(context);
               },
             ),
-          ),
+          
           title: Text(
             'Choose your News Sources',
             style: TextStyle(
@@ -44,13 +42,9 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
           foregroundColor: AppColors.textColor,
         ),
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          child: AppPagePadding(
             child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  child: CustomSearchBar(
+              children: [ CustomSearchBar(
                     controller: _searchController,
                     onChanged: (value) {
                       context
@@ -58,7 +52,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                           .add(FilterNewsSources(value));
                     },
                   ),
-                ),
+                
                 const SizedBox(height: 16),
                 Expanded(
                   child: BlocBuilder<NewsSourceBloc, NewsSourceState>(
@@ -141,17 +135,13 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                       return Center(child: CircularProgressIndicator());
                     },
                   ),
-                ),
-                SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  child: CustomButton(
+                ),CustomButton(
                       text: "Next",
                       onPressed: () {
                         Navigator.pushNamed(
                             context, RoutesName.fillProfileScreen);
                       }),
-                ),
+                
               ],
             ),
           ),

@@ -23,3 +23,8 @@ class UpdateSelectedCategory extends NewsEvent {
   @override
   List<Object> get props => [category];
 }
+class SearchNews extends NewsEvent {
+  final String query;
+
+  SearchNews(this.query);
+}

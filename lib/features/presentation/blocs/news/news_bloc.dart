@@ -10,6 +10,7 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     on<FetchTrendingNews>(_onFetchTrendingNews);
     on<FetchLatestNews>(_onFetchLatestNews);
     on<ChangeCategory>(_onChangeCategory);
+    on<SearchNews>(_onSearchNews);
   }
 
   void _onFetchTrendingNews(FetchTrendingNews event, Emitter<NewsState> emit) async {
@@ -39,4 +40,16 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     emit(currentState.copyWith(selectedCategory: event.category));
   }
 }
+
+
+void _onSearchNews(SearchNews event, Emitter<NewsState> emit) {
+  if (state is NewsLoaded) {
+    final currentState = state as NewsLoaded;
+    emit(currentState.copyWith(
+      searchQuery: event.query,
+    ));
+  }
+}
+
+
 }

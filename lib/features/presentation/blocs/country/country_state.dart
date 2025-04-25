@@ -9,13 +9,12 @@ abstract class CountryState extends Equatable {
 class CountryLoading extends CountryState {}
 
 class CountryLoaded extends CountryState {
-  final List<Country> countries;
+  final List<Country> filteredCountries;
+  final List<Country> allCountries;
 
-  CountryLoaded(this.countries);
-
-  @override
-  List<Object> get props => [countries];
+  CountryLoaded(this.filteredCountries, {required this.allCountries});
 }
+
 
 class CountryError extends CountryState {
   final String message;

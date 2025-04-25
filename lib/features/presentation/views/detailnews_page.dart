@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:share_plus/share_plus.dart';
 
 class NewsScreen extends StatefulWidget {
   final NewsArticle article;
@@ -11,6 +12,7 @@ class NewsScreen extends StatefulWidget {
 
 class _NewsScreenState extends State<NewsScreen> {
   bool _isFollowing = true;
+  bool isLiked = false;
 
   void toggleFollow() {
     setState(() {
@@ -37,13 +39,34 @@ class _NewsScreenState extends State<NewsScreen> {
           actions: [
             IconButton(
               icon: Image.asset('assets/details_share.png'),
-              onPressed: () {},
+              onPressed: () {
+                Share.share(
+                  '${widget.article.title}\n\n${widget.article.url}',
+                  subject: 'Check out this news!',
+                );
+              },
             ),
             Padding(
               padding: const EdgeInsets.only(right: 16.0),
-              child: IconButton(
+              child: PopupMenuButton<String>(
                 icon: Image.asset('assets/three.png'),
-                onPressed: () {},
+                onSelected: (value) {
+                  if (value == 'Report') {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Reported')),
+                    );
+                  } else if (value == 'Copy Link') {
+                    Clipboard.setData(ClipboardData(text: widget.article.url));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Link copied to clipboard')),
+                    );
+                  }
+                },
+                itemBuilder: (BuildContext context) => [
+                  const PopupMenuItem(value: 'Report', child: Text('Report')),
+                  const PopupMenuItem(
+                      value: 'Copy Link', child: Text('Copy Link')),
+                ],
               ),
             ),
           ],
@@ -156,33 +179,48 @@ class _NewsScreenState extends State<NewsScreen> {
         ),
         bottomNavigationBar: SafeArea(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 12),
             color: AppColors.backgroundColor,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset('assets/like_icon.png', width: 24, height: 24),
-                    const SizedBox(height: 6),
-                    const Text('24.5K', style: TextStyle(fontSize: 12)),
-                  ],
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
+                Row(
                   children: [
                     GestureDetector(
                       onTap: () {
-                        Navigator.pushNamed(context, RoutesName.commentsPage);
+                        setState(() => isLiked = !isLiked);
                       },
-                      child: Image.asset('assets/comment_icon.png',
-                          width: 24, height: 24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                    isLiked ? 'assets/like_icon_filled.png' : 'assets/like_icon.png',
+                    width: 24,
+                    height: 24,
+                  ),
+                          const SizedBox(height: 6),
+                          const Text('24.5K', style: TextStyle(fontSize: 12)),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 6),
-                    const Text('1K', style: TextStyle(fontSize: 12)),
+                    const SizedBox(width: 32),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(
+                                context, RoutesName.commentsPage);
+                          },
+                          child: Image.asset('assets/comment_icon.png',
+                              width: 24, height: 24),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text('1K', style: TextStyle(fontSize: 12)),
+                      ],
+                    ),
                   ],
                 ),
+                const Spacer(),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

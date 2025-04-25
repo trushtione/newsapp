@@ -28,12 +28,9 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
               backgroundColor: AppColors.backgroundColor,
               appBar: AppBar(
                 backgroundColor: AppColors.backgroundColor,
-                leading: Padding(
-                  padding: const EdgeInsets.only(left: 26.0),
-                  child: IconButton(
-                    icon: Icon(Icons.arrow_back),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+                leading: IconButton(
+                  icon: Icon(Icons.arrow_back),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
                 title: Text(
                   'Choose your Topics',
@@ -44,20 +41,17 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                 ),
                 centerTitle: true,
               ),
-
               body: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0), 
+                child: AppPagePadding(
                   child: Column(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                        child: CustomSearchBar(
-                          controller: searchController,
-                          onChanged: (query) {
-                            context.read<ChooseTopicsBloc>().add(SearchTopics(query));
-                          },
-                        ),
+                      CustomSearchBar(
+                        controller: searchController,
+                        onChanged: (query) {
+                          context
+                              .read<ChooseTopicsBloc>()
+                              .add(SearchTopics(query));
+                        },
                       ),
                       const SizedBox(height: 16),
                       Expanded(
@@ -66,10 +60,13 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                             spacing: 8.0,
                             runSpacing: 8.0,
                             children: state.filteredTopics.map((topic) {
-                              final isSelected = state.selectedTopics.contains(topic);
+                              final isSelected =
+                                  state.selectedTopics.contains(topic);
                               return GestureDetector(
                                 onTap: () {
-                                  context.read<ChooseTopicsBloc>().add(SelectTopic(topic));
+                                  context
+                                      .read<ChooseTopicsBloc>()
+                                      .add(SelectTopic(topic));
                                 },
                                 child: Container(
                                   padding: EdgeInsets.symmetric(
@@ -98,18 +95,13 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                           ),
                         ),
                       ),
-
-                      SizedBox(height: 20),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 14.0), 
-                        child: CustomButton(
-                          text: "Next",
-                          onPressed: () {
-                            print('Selected topic: ${state.selectedTopics}');
-                            Navigator.pushNamed(context, RoutesName.newsSourceScreen);
-                          },
-                        ),
+                      CustomButton(
+                        text: "Next",
+                        onPressed: () {
+                          print('Selected topic: ${state.selectedTopics}');
+                          Navigator.pushNamed(
+                              context, RoutesName.newsSourceScreen);
+                        },
                       ),
                     ],
                   ),

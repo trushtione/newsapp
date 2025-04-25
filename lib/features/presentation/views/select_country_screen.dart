@@ -14,7 +14,14 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CountryBloc>().add(FetchCountries());
+    final bloc = context.read<CountryBloc>();
+    final state = bloc.state;
+
+    if (state is! CountryLoaded || state.filteredCountries.isEmpty) {
+      bloc.add(FetchCountries());
+    } else if (state is CountrySaved) {
+      bloc.add(FilterCountries(''));
+    }
   }
 
   void filterCountries(String query) {
@@ -36,8 +43,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+          child: AppPagePadding(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -52,16 +58,14 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  child: CustomSearchBar(
-                    controller: searchController,
-                    onChanged: filterCountries,
-                  ),
+                CustomSearchBar(
+                  controller: searchController,
+                  onChanged: filterCountries,
                 ),
                 const SizedBox(height: 16),
                 Expanded(
                   child: BlocBuilder<CountryBloc, CountryState>(
+                    buildWhen: (previous, current) => current is! CountrySaved,
                     builder: (context, state) {
                       if (state is CountryLoading) {
                         return Center(child: CircularProgressIndicator());
@@ -69,9 +73,9 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                         return Center(child: Text('Error: ${state.message}'));
                       } else if (state is CountryLoaded) {
                         return ListView.builder(
-                          itemCount: state.countries.length,
+                          itemCount: state.filteredCountries.length,
                           itemBuilder: (context, index) {
-                            final country = state.countries[index];
+                            final country = state.filteredCountries[index];
                             return ListTile(
                               leading: Image.network(
                                 country.flagUrl,
@@ -101,45 +105,43 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                     },
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 BlocListener<CountryBloc, CountryState>(
                   listener: (context, state) {
                     if (state is CountrySaved) {
                       Navigator.pushNamed(
-                          context, RoutesName.chooseTopicsScreen);
+                        context,
+                        RoutesName.chooseTopicsScreen,
+                      );
                     } else if (state is CountryError) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(state.message)),
                       );
                     }
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                    child: CustomButton(
-                      text: 'Next',
-                      onPressed: () {
-                        final selectedCountry = searchController.text.trim();
-                    
-                        if (selectedCountry.isEmpty) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Please select a country.')),
-                          );
-                          return;
-                        }
-                    
-                        final uid = FirebaseAuth.instance.currentUser?.uid;
-                    
-                        if (uid == null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('User not logged in.')),
-                          );
-                          return;
-                        }
-                        context.read<CountryBloc>().add(
-                            SaveSelectedCountry(
-                                uid: uid, countryName: selectedCountry));
-                      },
-                    ),
+                  child: CustomButton(
+                    text: 'Next',
+                    onPressed: () {
+                      final selectedCountry = searchController.text.trim();
+
+                      if (selectedCountry.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Please select a country.')),
+                        );
+                        return;
+                      }
+
+                      final uid = FirebaseAuth.instance.currentUser?.uid;
+
+                      if (uid == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('User not logged in.')),
+                        );
+                        return;
+                      }
+                      context.read<CountryBloc>().add(SaveSelectedCountry(
+                          uid: uid, countryName: selectedCountry));
+                    },
                   ),
                 ),
               ],

@@ -41,9 +41,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     } else {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('onboarding_done', true);
-
       Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
-      print("Get Started clicked");
     }
   }
 
@@ -66,7 +64,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: Column(
           children: [
             Expanded(
-              flex: 3,
+              flex: 5,
               child: PageView.builder(
                 controller: _pageController,
                 itemCount: onboardingData.length,
@@ -76,122 +74,127 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   });
                 },
                 itemBuilder: (context, index) {
-                  return Image.asset(
-                    onboardingData[index]['image']!,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: double.infinity,
+                  final data = onboardingData[index];
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: Image.asset(
+                          data['image']!,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
+                      ),
+
+                      Expanded(
+                        flex: 2,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                data['title']!,
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.textColor,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                data['description']!,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: AppColors.textColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),
             ),
-            Expanded(
-              flex: 2,
-              child: Container(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          onboardingData[currentIndex]['title']!,
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textColor,
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: List.generate(
+                      onboardingData.length,
+                      (dotIndex) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: currentIndex == dotIndex
+                                ? AppColors.primaryColor
+                                : AppColors.subTextColor,
                           ),
-                          textAlign: TextAlign.left,
                         ),
-                        SizedBox(height: 10),
-                        Text(
-                          onboardingData[currentIndex]['description']!,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: AppColors.textColor,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
+                      ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: List.generate(
-                            onboardingData.length,
-                            (index) => Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              child: Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: currentIndex == index
-                                      ? AppColors.primaryColor
-                                      : AppColors.subTextColor,
-                                ),
-                              ),
+                  ),
+
+                  Row(
+                    children: [
+                      if (currentIndex > 0) ...[
+                        ElevatedButton(
+                          onPressed: _previousPage,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: isBackSelected
+                                ? AppColors.primaryColor
+                                : AppColors.backgroundColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            minimumSize: const Size(100, 50),
+                          ),
+                          child: Text(
+                            'Back',
+                            style: TextStyle(
+                              color: isBackSelected
+                                  ? AppColors.backgroundColor
+                                  : AppColors.lightGrey,
                             ),
                           ),
                         ),
-                        Row(
-                          children: [
-                            if (currentIndex > 0)
-                              ElevatedButton(
-                                onPressed: _previousPage,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: isBackSelected
-                                      ? AppColors.primaryColor
-                                      : AppColors.backgroundColor,
-                                  side: BorderSide(
-                                      color: AppColors.backgroundColor),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  minimumSize: Size(100, 50),
-                                ),
-                                child: Text(
-                                  'Back',
-                                  style: TextStyle(
-                                    color: isBackSelected
-                                        ? AppColors.backgroundColor
-                                        : AppColors.lightGrey,
-                                  ),
-                                ),
-                              ),
-                            SizedBox(width: currentIndex > 0 ? 8 : 0),
-                            ElevatedButton(
-                              onPressed: _nextPage,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: isBackSelected
-                                    ? AppColors.backgroundColor
-                                    : AppColors.primaryColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                minimumSize: Size(150, 50),
-                              ),
-                              child: Text(
-                                currentIndex < onboardingData.length - 1
-                                    ? 'Next'
-                                    : 'Get Started',
-                                style: TextStyle(
-                                  color: isBackSelected
-                                      ? AppColors.textColor
-                                      : AppColors.backgroundColor,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        const SizedBox(width: 8),
                       ],
-                    ),
-                  ],
-                ),
+                      ElevatedButton(
+                        onPressed: _nextPage,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isBackSelected
+                              ? AppColors.backgroundColor
+                              : AppColors.primaryColor,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          minimumSize: const Size(150, 50),
+                        ),
+                        child: Text(
+                          currentIndex < onboardingData.length - 1
+                              ? 'Next'
+                              : 'Get Started',
+                          style: TextStyle(
+                            color: isBackSelected
+                                ? AppColors.textColor
+                                : AppColors.backgroundColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],

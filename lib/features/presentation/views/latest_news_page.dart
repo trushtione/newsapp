@@ -85,34 +85,31 @@ class LatestNewsPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Transform.translate(
-                      offset: const Offset(-44, 0),
-                      child: TabBar(
-                        isScrollable: true,
-                        indicatorPadding: EdgeInsets.zero,
-                        padding: EdgeInsets.zero,
-                        labelPadding: const EdgeInsets.only(right: 16),
-                        indicator: const BoxDecoration(),
-                        labelColor: AppColors.primaryColor,
-                        unselectedLabelColor: AppColors.darkGrey,
-                        labelStyle: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 14,
-                          height: 1.0,
-                        ),
-                        onTap: (index) => context
-                            .read<NewsBloc>()
-                            .add(ChangeCategory(categories[index])),
-                        tabs: categories
-                            .map(
-                              (category) => Tab(
-                                child: Text(category),
-                              ),
-                            )
-                            .toList(),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: TabBar(
+                      isScrollable: true,
+                      indicatorPadding: EdgeInsets.zero,
+                      padding: EdgeInsets.zero,
+                      labelPadding: const EdgeInsets.only(right: 16),
+                      indicator: const BoxDecoration(),
+                      labelColor: AppColors.primaryColor,
+                      unselectedLabelColor: AppColors.darkGrey,
+                      labelStyle: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        height: 1.0,
                       ),
+                      onTap: (index) => context
+                          .read<NewsBloc>()
+                          .add(ChangeCategory(categories[index])),
+                      tabs: categories
+                          .map(
+                            (category) => Tab(
+                              child: Text(category),
+                            ),
+                          )
+                          .toList(),
                     ),
                   ),
                   Expanded(
