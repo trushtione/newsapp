@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class NotificationPage extends StatefulWidget {
@@ -15,18 +16,18 @@ class _NotificationPageState extends State<NotificationPage> {
   }
 
   String formatDate(String? dateString) {
-    if (dateString == null) return "Unknown Date";
+    if (dateString == null) return AppStrings.unknownDate;
     final date = DateTime.parse(dateString).toLocal();
     final now = DateTime.now();
 
     if (date.year == now.year &&
         date.month == now.month &&
         date.day == now.day) {
-      return "Today";
+      return AppStrings.today;
     } else if (date.year == now.year &&
         date.month == now.month &&
         date.day == now.day - 1) {
-      return "Yesterday";
+      return AppStrings.yesterday;
     } else {
       return "${date.day}/${date.month}/${date.year}";
     }
@@ -48,7 +49,7 @@ class _NotificationPageState extends State<NotificationPage> {
         ),
         centerTitle: true,
         title: Text(
-          "Notification",
+          AppStrings.notification,
           style: TextStyle(
             color: AppColors.textColor,
             fontSize: 20,
@@ -67,8 +68,8 @@ class _NotificationPageState extends State<NotificationPage> {
             },
             itemBuilder: (context) => [
               PopupMenuItem(
-                  value: "mark_all_read", child: Text("Mark all as read")),
-              PopupMenuItem(value: "clear_all", child: Text("Clear all")),
+                  value: "mark_all_read", child: Text(AppStrings.markAllRead)),
+              PopupMenuItem(value: "clear_all", child: Text(AppStrings.clearAll)),
             ],
             icon: Padding(
               padding: const EdgeInsets.only(right: 24.0),
@@ -148,7 +149,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                   notification.source != null &&
                                           notification.source.name != null
                                       ? notification.source.name
-                                      : "Unknown Source",
+                                      : AppStrings.unknownSource,
                                   style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -163,7 +164,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                 itemBuilder: (context) => [
                                   PopupMenuItem(
                                     value: "delete",
-                                    child: Text("Delete"),
+                                    child: Text(AppStrings.delete),
                                   ),
                                 ],
                                 icon: Icon(Icons.more_vert),
@@ -178,9 +179,9 @@ class _NotificationPageState extends State<NotificationPage> {
               },
             );
           } else if (state is NotificationError) {
-            return Center(child: Text('Error: ${state.message}'));
+            return Center(child: Text('${AppStrings.error}: ${state.message}'));
           }
-          return Center(child: Text('No notifications available'));
+          return Center(child: Text(AppStrings.noNotifications));
         },
       ),
     );

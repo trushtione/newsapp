@@ -6,6 +6,7 @@ import 'package:news_app/features/presentation/blocs/explore/explore_event.dart'
 import 'package:news_app/features/presentation/blocs/explore/explore_state.dart';
 import 'package:news_app/features/data/model/news_article_model.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 
 class ExplorePage extends StatefulWidget {
   @override
@@ -23,7 +24,7 @@ class _ExplorePageState extends State<ExplorePage> {
         final exploreBloc = BlocProvider.of<ExploreBloc>(context);
         exploreBloc.add(FetchExploreNews());
       } catch (e) {
-        print('Error accessing ExploreBloc: $e');
+        print('${AppStrings.errorAccessingExploreBloc}$e');
       }
     });
   }
@@ -47,7 +48,7 @@ class _ExplorePageState extends State<ExplorePage> {
             automaticallyImplyLeading: false,
             centerTitle: false,
             title: const Text(
-              'Explore',
+              AppStrings.explore,
               style: TextStyle(
                 color: AppColors.textColor,
                 fontWeight: FontWeight.bold,
@@ -67,9 +68,9 @@ class _ExplorePageState extends State<ExplorePage> {
               return SingleChildScrollView(
                 child: Column(
                   children: [
-                    _buildSectionHeader('Topics'),
+                    _buildSectionHeader(AppStrings.topics),
                     _buildTopicList(state.topicList),
-                    _buildSectionHeader('Popular Topics'),
+                    _buildSectionHeader(AppStrings.popularTopics),
                     _buildNewsList(state.popularTopicNews, false),
                   ],
                 ),
@@ -77,7 +78,7 @@ class _ExplorePageState extends State<ExplorePage> {
             } else if (state is ExploreError) {
               return Center(child: Text('Error: ${state.message}'));
             }
-            return Center(child: Text('No data available'));
+            return Center(child: Text(AppStrings.noDataAvailable));
           },
         ),
       ),
@@ -123,7 +124,7 @@ class _ExplorePageState extends State<ExplorePage> {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 subtitle: Text(
-                  topic['description'] ?? 'No description available',
+                  topic['description'] ?? AppStrings.noDescriptionAvailable,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -143,7 +144,7 @@ class _ExplorePageState extends State<ExplorePage> {
                     ),
                   ),
                   child: Text(
-                    isSaved ? 'Saved' : 'Save',
+                    isSaved ? AppStrings.saved : AppStrings.save,
                     style: TextStyle(
                       color: isSaved
                           ? AppColors.backgroundColor

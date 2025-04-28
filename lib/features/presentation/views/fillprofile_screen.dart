@@ -4,6 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:news_app/config/routes/routes_name.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
 import 'package:news_app/features/presentation/Widgets/custom_button.dart';
@@ -167,8 +169,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
               icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
               onPressed: () => Navigator.pop(context),
             ),
-          title: const Text('Fill your Profile',
-              style: TextStyle(
+          title: Text(AppStrings.fillYourProfile,
+              style: const TextStyle(
                 color: AppColors.textColor,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -190,7 +192,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                             radius: 50,
                             backgroundImage: _imageFile != null
                                 ? FileImage(_imageFile!)
-                                : AssetImage('assets/Profile.png')
+                                : AssetImage(AppAssetStrings.profileImage)
                                     as ImageProvider,
                             backgroundColor: AppColors.lightGrey,
                           ),
@@ -204,13 +206,13 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                                   builder: (context) => BottomSheet(
                                     onClosing: () {},
                                     builder: (context) {
-                                      return  Column(
+                                      return Column(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             ListTile(
                                               leading:
                                                   const Icon(Icons.camera_alt),
-                                              title: const Text('Take a Photo'),
+                                              title: Text(AppStrings.takePhoto),
                                               onTap: () {
                                                 _pickImage(ImageSource.camera);
                                                 Navigator.pop(context);
@@ -219,8 +221,8 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                                             ListTile(
                                               leading: const Icon(
                                                   Icons.photo_album),
-                                              title: const Text(
-                                                  'Choose from Gallery'),
+                                              title: Text(
+                                                  AppStrings.chooseFromGallery),
                                               onTap: () {
                                                 _pickImage(
                                                     ImageSource.gallery);
@@ -229,7 +231,6 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                                             ),
                                           ],
                                         );
-                                    
                                     },
                                   ),
                                 );
@@ -253,18 +254,18 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    _buildTextField("Username", _usernameController,
+                    _buildTextField(AppStrings.username, _usernameController,
                         validator: _validateUsername),
-                    _buildTextField("Full Name", _fullNameController,
+                    _buildTextField(AppStrings.fullName, _fullNameController,
                         validator: _validateFullName),
-                    _buildTextField("Email Address", _emailController,
+                    _buildTextField(AppStrings.emailAddress, _emailController,
                         validator: _validateEmail),
-                    _buildTextField("Phone Number", _phoneController,
+                    _buildTextField(AppStrings.phoneNumber, _phoneController,
                         validator: _validatePhoneNumber,
                         keyboardType: TextInputType.phone),
-                    _buildTextField("Bio", _bioController,
+                    _buildTextField(AppStrings.bio, _bioController,
                         validator: _validateBio),
-                    _buildTextField("Website", _websiteController,
+                    _buildTextField(AppStrings.website, _websiteController,
                         validator: _validateWebsite),
                   ],
                 ),
@@ -275,7 +276,7 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         bottomNavigationBar: SafeArea(
           child:AppPagePadding(
             child: CustomButton(
-                text: 'Next',
+                text: AppStrings.next,
                 onPressed: _submitProfile,
               ),
           ),
@@ -313,37 +314,38 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
   }
 
   String? _validateUsername(String? value) {
-    if (value == null || value.trim().isEmpty) return "Username cannot be empty";
-    if (value.length < 3) return "Username must be at least 3 characters";
+    if (value == null || value.trim().isEmpty) return AppStrings.usernameEmpty;
+    if (value.length < 3) return AppStrings.usernameTooShort;
     return null;
   }
 
   String? _validateFullName(String? value) {
-    if (value == null || value.trim().isEmpty) return "Full Name cannot be empty";
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return "Only letters and spaces allowed";
+    if (value == null || value.trim().isEmpty) return AppStrings.fullNameEmpty;
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return AppStrings.fullNameInvalid;
     return null;
   }
 
   String? _validateEmail(String? value) {
-    if (value == null || value.trim().isEmpty) return "Email cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.emailEmpty;
     value = value.trim();
-    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value)) return "Enter a valid email";
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value)) 
+      return AppStrings.emailInvalid;
     return null;
   }
 
   String? _validatePhoneNumber(String? value) {
-    if (value == null || value.trim().isEmpty) return "Phone Number cannot be empty";
-    if (!RegExp(r"^\d{10}$").hasMatch(value)) return "Enter a valid 10-digit phone number";
+    if (value == null || value.trim().isEmpty) return AppStrings.phoneEmpty;
+    if (!RegExp(r"^\d{10}$").hasMatch(value)) return AppStrings.phoneInvalid;
     return null;
   }
 
   String? _validateBio(String? value) {
-    if (value == null || value.trim().isEmpty) return "Bio cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.bioEmpty;
     return null;
   }
 
   String? _validateWebsite(String? value) {
-    if (value == null || value.trim().isEmpty) return "Website cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.websiteEmpty;
     return null;
   }
 }

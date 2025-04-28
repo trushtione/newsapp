@@ -1,7 +1,10 @@
+import 'package:news_app/core/app_strings/app_keys.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class AuthorProfilePage extends StatefulWidget {
   @override
@@ -24,12 +27,12 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         automaticallyImplyLeading: false,
         backgroundColor: AppColors.backgroundColor,
         centerTitle: true,
-        title: Text("Profile"),
+        title: Text(AppStrings.profile),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
             child: IconButton(
-              icon: Image.asset('assets/setting.png',
+              icon: Image.asset(AppAssetStrings.settingsIcon,
                   width: 25, height: 25, fit: BoxFit.cover),
               onPressed: () {
                 Navigator.pushNamed(context, RoutesName.settingsPage);
@@ -47,16 +50,16 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
               children: [
                 CircleAvatar(
                   radius: 40,
-                  backgroundImage: AssetImage('assets/author.png'),
+                  backgroundImage: AssetImage(AppAssetStrings.authorImage),
                 ),
                 SizedBox(width: 16),
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildStat("2156", "Followers"),
-                      _buildStat("560K", "Following"),
-                      _buildStat("23", "News"),
+                      _buildStat("2156", AppStrings.followers),
+                      _buildStat("560K", AppStrings.following),
+                      _buildStat("23", AppStrings.news),
                     ],
                   ),
                 ),
@@ -64,12 +67,12 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             ),
             SizedBox(height: 16),
             Text(
-              "Wilson Franci",
+              AppStrings.authorName,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),
             Text(
-              "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+              AppStrings.authorDescription,
               style: TextStyle(fontSize: 14, color: AppColors.textColor),
             ),
             SizedBox(height: 16),
@@ -104,19 +107,18 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                      content:
-                                          Text("Invalid or unreachable URL")),
+                                      content: Text(AppStrings.invalidUrl)),
                                 );
                               }
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                    content: Text("Website not available")),
+                                    content: Text(AppStrings.websiteNotAvailable)),
                               );
                             }
                           },
                           child: Text(
-                            "Website",
+                            AppStrings.website,
                             style: TextStyle(
                               color: AppColors.primaryColor,
                               fontWeight: FontWeight.bold,
@@ -124,7 +126,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                           ),
                         );
                       }
-                      return Center(child: Text('No data available'));
+                      return Center(child: Text(AppStrings.noDataAvailable));
                     },
                   ),
                 ),
@@ -144,7 +146,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                       Navigator.pushNamed(context, RoutesName.editprofilePage);
                     },
                     child: Text(
-                      "EditProfile",
+                      AppStrings.editProfile,
                       style: TextStyle(
                         color: AppColors.backgroundColor,
                         fontWeight: FontWeight.bold,
@@ -165,8 +167,8 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                     unselectedLabelColor: AppColors.lightGrey,
                     indicatorColor: Theme.of(context).primaryColor,
                     tabs: [
-                      Tab(text: "News"),
-                      Tab(text: "Recent"),
+                      Tab(text: AppStrings.news),
+                      Tab(text: AppStrings.recent),
                     ],
                   ),
                   SizedBox(
@@ -187,7 +189,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                             ],
                           );
                         }
-                        return Center(child: Text('No articles available'));
+                        return Center(child: Text(AppStrings.noArticlesAvailable));
                       },
                     ),
                   ),
@@ -230,7 +232,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
   Widget _buildNewsTab(List<dynamic> articles) {
     if (articles.isNotEmpty) {
       return ListView.builder(
-        key: PageStorageKey<String>('newsList'),
+        key: PageStorageKey<String>(AppKeys.authorNewsList),
         itemCount: articles.length,
         itemBuilder: (context, index) {
           final article = articles[index];
@@ -240,7 +242,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                 ? Image.network(article['urlToImage'],
                     width: 80, height: 80, fit: BoxFit.cover)
                 : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
-            title: Text(article['title'] ?? 'No Title'),
+            title: Text(article['title'] ?? AppStrings.noTitle),
             onTap: () {
               final newsArticle = NewsArticle.fromMap(article);
               Navigator.pushNamed(
@@ -253,6 +255,6 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
         },
       );
     }
-    return Center(child: Text('No articles available'));
+    return Center(child: Text(AppStrings.noArticlesAvailable));
   }
 }

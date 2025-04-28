@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
@@ -8,8 +9,7 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordPageState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   bool _passwordVisible = false;
   bool _confirmPasswordVisible = false;
@@ -43,12 +43,12 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            "Reset",
+                            AppStrings.reset,
                             style: TextStyle(
                                 fontSize: 30, fontWeight: FontWeight.bold),
                           ),
                           const Text(
-                            "Password",
+                            AppStrings.password,
                             style: TextStyle(
                                 fontSize: 30, fontWeight: FontWeight.bold),
                           ),
@@ -56,10 +56,8 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                           Row(
                             children: [
                               const Text(
-                                "New Password",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                ),
+                                AppStrings.newPassword,
+                                style: TextStyle(fontSize: 16),
                               ),
                               Text(
                                 "*",
@@ -72,9 +70,9 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                             obscureText: !_passwordVisible,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Password cannot be empty";
+                                return AppStrings.passwordEmpty;
                               } else if (!RegExp(passwordPattern).hasMatch(value)) {
-                                return "Password must have 8 characters, 1 uppercase, 1 special character, and 1 number";
+                                return AppStrings.passwordInvalid;
                               }
                               return null;
                             },
@@ -89,16 +87,14 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                                   _passwordVisible = !_passwordVisible;
                                 });
                               },
-                            ), 
+                            ),
                           ),
                           const SizedBox(height: 20),
                           Row(
                             children: [
                               const Text(
-                                "Confirm New Password",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                ),
+                                AppStrings.confirmNewPassword,
+                                style: TextStyle(fontSize: 16),
                               ),
                               Text(
                                 "*",
@@ -110,9 +106,9 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                             controller: _confirmPasswordController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Confirm password cannot be empty";
+                                return AppStrings.confirmPasswordEmpty;
                               } else if (value != _passwordController.text) {
-                                return "Passwords do not match";
+                                return AppStrings.passwordsDoNotMatch;
                               }
                               return null;
                             },
@@ -125,11 +121,10 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                               ),
                               onPressed: () {
                                 setState(() {
-                                  _confirmPasswordVisible =
-                                      !_confirmPasswordVisible;
+                                  _confirmPasswordVisible = !_confirmPasswordVisible;
                                 });
                               },
-                            ), 
+                            ),
                           ),
                         ],
                       ),
@@ -137,7 +132,7 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
                   ),
                 ),
                 CustomButton(
-                    text: "Submit",
+                    text: AppStrings.submit,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         Navigator.pushReplacementNamed(context, RoutesName.congratulationsScreen);

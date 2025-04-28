@@ -1,3 +1,5 @@
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -22,11 +24,11 @@ class _SettingsPageState extends State<SettingsPage> {
           );
         }
       },
-      child:  Scaffold(
+      child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
           appBar: AppBar(
             backgroundColor: AppColors.backgroundColor,
-            title: const Text('Settings'),
+            title: Text(AppStrings.settings),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () {
@@ -39,10 +41,10 @@ class _SettingsPageState extends State<SettingsPage> {
             children: [
               ListTile(
                 leading: Image.asset(
-                  'assets/notification.png',
+                  AppAssetStrings.notificationIcon,
                   color: isDarkMode ? Colors.white : Colors.black,
                 ),
-                title: const Text('Notification'),
+                title: Text(AppStrings.notification),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () {
                   Navigator.pushReplacementNamed(
@@ -51,42 +53,42 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               ListTile(
                 leading: Image.asset(
-                  'assets/security.png',
+                  AppAssetStrings.securityIcon,
                   color: isDarkMode ? Colors.white : Colors.black,
                 ),
-                title: const Text('Security'),
+                title: Text(AppStrings.security),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Coming soon'),
-                      duration: Duration(seconds: 2),
+                    SnackBar(
+                      content: Text(AppStrings.comingSoon),
+                      duration: const Duration(seconds: 2),
                     ),
                   );
                 },
               ),
               ListTile(
                 leading: Image.asset(
-                  'assets/help.png',
+                  AppAssetStrings.helpIcon,
                   color: isDarkMode ? Colors.white : Colors.black,
                 ),
-                title: const Text('Help'),
+                title: Text(AppStrings.help),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Coming soon'),
-                      duration: Duration(seconds: 2),
+                    SnackBar(
+                      content: Text(AppStrings.comingSoon),
+                      duration: const Duration(seconds: 2),
                     ),
                   );
                 },
               ),
               SwitchListTile(
                 secondary: Image.asset(
-                  'assets/darkmode.png',
+                  AppAssetStrings.darkModeIcon,
                   color: isDarkMode ? Colors.white : Colors.black,
                 ),
-                title: const Text('Dark Mode'),
+                title: Text(AppStrings.darkMode),
                 value: isDarkMode,
                 onChanged: (bool value) {
                   setState(() {
@@ -101,10 +103,10 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               ListTile(
                 leading: Image.asset(
-                  'assets/logout.png',
+                  AppAssetStrings.logoutIcon,
                   color: isDarkMode ? Colors.white : Colors.black,
                 ),
-                title: const Text('Logout'),
+                title: Text(AppStrings.logout),
                 onTap: () {
                   context.read<AuthBloc>().add(AuthLogoutRequested());
                 },
@@ -112,7 +114,6 @@ class _SettingsPageState extends State<SettingsPage> {
             ],
           ),
         ),
-      
     );
   }
 }

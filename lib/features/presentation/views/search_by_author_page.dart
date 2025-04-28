@@ -1,5 +1,7 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/search/search_event.dart';
+
 class SearchByAuthorPage extends StatefulWidget {
   @override
   _SearchByAuthorPageState createState() => _SearchByAuthorPageState();
@@ -45,22 +47,26 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
                     onTap: () {
                       Navigator.pushReplacementNamed(context, RoutesName.searchByNewsPage);
                     },
-                    child: Text("News",
+                    child: Text(AppStrings.news,
                         style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                   ),
-                  SizedBox(width: 20),
+                  const SizedBox(width: 20),
                   GestureDetector(
                     onTap: () {
                       Navigator.pushReplacementNamed(context, RoutesName.searchByTopicsPage);
                     },
-                    child: Text("Topics",
+                    child: Text(AppStrings.topics,
                         style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                   ),
-                  SizedBox(width: 20),
+                  const SizedBox(width: 20),
                   GestureDetector(
                     onTap: () {},
-                    child: Text("Author",
-                        style: TextStyle(fontSize: 16, color: AppColors.primaryColor, fontWeight: FontWeight.bold)),
+                    child: Text(AppStrings.author,
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.bold,
+                        )),
                   ),
                 ],
               ),
@@ -69,7 +75,7 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
               child: BlocBuilder<SearchBloc, SearchState>(
                 builder: (context, state) {
                   if (state is SearchLoading) {
-                    return Center(child: CircularProgressIndicator());
+                    return const Center(child: CircularProgressIndicator());
                   } else if (state is SearchAuthorsLoaded) {
                     return ListView.builder(
                       itemCount: state.authors.length,
@@ -80,7 +86,7 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
                             backgroundImage: AssetImage(source['imagePath']),
                           ),
                           title: Text(source['name']),
-                          subtitle: Text("${source['followers']} Followers"),
+                          subtitle: Text("${source['followers']} ${AppStrings.followers}"),
                           trailing: ElevatedButton(
                             onPressed: () {
                               context.read<SearchBloc>().add(ToggleFollowEvent(source['name']));
@@ -89,24 +95,29 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
                               backgroundColor: source['following']
                                   ? AppColors.primaryColor
                                   : AppColors.backgroundColor,
-                              side: BorderSide(color: AppColors.primaryColor),
+                              side: const BorderSide(color: AppColors.primaryColor),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(6),
                               ),
                             ),
                             child: Text(
-                              source['following'] ? 'Following' : '+ Follow',
+                              source['following']
+                                  ? AppStrings.following
+                                  : AppStrings.follow,
                               style: TextStyle(
-                                  color: source['following'] ? AppColors.backgroundColor : AppColors.primaryColor),
+                                color: source['following']
+                                    ? AppColors.backgroundColor
+                                    : AppColors.primaryColor,
+                              ),
                             ),
                           ),
                         );
                       },
                     );
                   } else if (state is SearchError) {
-                    return Center(child: Text(state.message, style: TextStyle(color: Colors.red)));
+                    return Center(child: Text(state.message, style: const TextStyle(color: Colors.red)));
                   }
-                  return Center(child: Text("No authors found"));
+                  return const Center(child: Text(AppStrings.noAuthorsFound));
                 },
               ),
             ),

@@ -1,4 +1,6 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class BookmarkPage extends StatelessWidget {
   @override
@@ -25,7 +27,7 @@ class BookmarkView extends StatelessWidget {
           backgroundColor: Colors.white,
           centerTitle: true,
           title: Text(
-            'Bookmark',
+            AppStrings.bookmark,
             style: TextStyle(
               color: Colors.black,
               fontWeight: FontWeight.bold,
@@ -71,7 +73,7 @@ class BookmarkView extends StatelessWidget {
                               const TextStyle(fontSize: 18, color: Colors.red)),
                     );
                   }
-                  return const Center(child: Text("No bookmarks available"));
+                  return const Center(child: Text(AppStrings.noBookmarksAvailable));
                 },
               ),
             ),
@@ -109,7 +111,7 @@ class BookmarkView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                     image: DecorationImage(
                       image: NetworkImage(
-                        news['urlToImage'] ?? 'https://via.placeholder.com/150',
+                        news['urlToImage'] ?? AppAssetStrings.placeholderImage,
                       ),
                       fit: BoxFit.cover,
                     ),
@@ -123,22 +125,22 @@ class BookmarkView extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            news['source']['name'] ?? 'Unknown Source',
+                            news['source']['name'] ?? AppStrings.unknownSource,
                             style: const TextStyle(
                               fontSize: 12,
                               color: Colors.grey,
                             ),
                           ),
                           const Spacer(),
-                          const Text(
-                            '14m ago',
+                          Text(
+                            AppStrings.timeAgo,
                             style: TextStyle(fontSize: 12, color: Colors.grey),
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        news['title'] ?? 'No Title Available',
+                        news['title'] ?? AppStrings.noTitleAvailable,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -152,7 +154,7 @@ class BookmarkView extends StatelessWidget {
                         child: IconButton(
                           icon: const Icon(Icons.more_vert),
                           onPressed: () {
-                            print('More options clicked');
+                            print(AppStrings.moreOptions);
                           },
                         ),
                       ),

@@ -2,6 +2,8 @@ import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_event.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_state.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class CommentsPage extends StatefulWidget {
   @override
@@ -46,7 +48,7 @@ class _CommentsPageState extends State<CommentsPage> {
             ),
           ),
           centerTitle: true,
-          title: const Text("Comments"),
+          title: const Text(AppStrings.comments),
         ),
         body: Column(
           children: [
@@ -72,7 +74,7 @@ class _CommentsPageState extends State<CommentsPage> {
                   if (state is CommentsError) {
                     return Center(child: Text(state.error));
                   }
-                  return const Center(child: Text("No comments yet."));
+                  return const Center(child: Text(AppStrings.noComments));
                 },
               ),
             ),
@@ -87,8 +89,8 @@ class _CommentsPageState extends State<CommentsPage> {
                         controller: _commentController,
                         decoration: InputDecoration(
                           hintText: _isReplying
-                              ? "Replying to $_replyingTo..."
-                              : "Type your comment",
+                              ? "${AppStrings.replyTo} $_replyingTo..."
+                              : AppStrings.typeComment,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -97,7 +99,7 @@ class _CommentsPageState extends State<CommentsPage> {
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      icon: Image.asset('assets/send_icon.png'),
+                      icon: Image.asset(AppAssetStrings.sendIcon),
                       onPressed: () {
                         if (_commentController.text.isNotEmpty) {
                           context.read<CommentsBloc>().add(
@@ -143,7 +145,7 @@ class CommentTile extends StatelessWidget {
               CircleAvatar(
                 radius: 24,
                 backgroundImage:
-                    AssetImage(comment['image'] ?? 'assets/default.jpg'),
+                    AssetImage(comment['image'] ?? AppAssetStrings.defaultImage),
               ),
               const SizedBox(width: 12),
               Text(
@@ -171,8 +173,8 @@ class CommentTile extends StatelessWidget {
                 const SizedBox(width: 16),
                 TextButton(
                   onPressed: onReplyTap,
-                  child: const Text("Reply",
-                      style: TextStyle(color: AppColors.primaryColor)),
+                  child: Text(AppStrings.reply,
+                      style: const TextStyle(color: AppColors.primaryColor)),
                 ),
               ],
             ),

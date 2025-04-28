@@ -2,6 +2,8 @@ import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
@@ -34,21 +36,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
-              if (value == "Settings") {
+              if (value == AppStrings.settings) {
                 Navigator.pushReplacementNamed(
                     context, RoutesName.settingsPage);
-              } else if (value == "Help") {
+              } else if (value == AppStrings.help) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text("Coming soon..."),
+                    content: Text(AppStrings.comingSoon),
                     duration: Duration(seconds: 2),
                   ),
                 );
               }
             },
             itemBuilder: (context) => [
-              PopupMenuItem(value: "Settings", child: Text("Settings")),
-              PopupMenuItem(value: "Help", child: Text("Help")),
+              PopupMenuItem(value: AppStrings.settings, child: Text(AppStrings.settings)),
+              PopupMenuItem(value: AppStrings.help, child: Text(AppStrings.help)),
             ],
             icon: Padding(
               padding: const EdgeInsets.only(right: 24.0),
@@ -70,16 +72,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   CircleAvatar(
                     radius: 40,
-                    backgroundImage: AssetImage('assets/bbcnews.png'),
+                    backgroundImage: AssetImage(AppAssetStrings.bbcNewsLogo),
                   ),
                   SizedBox(width: 16),
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildStat("1.2M", "Followers"),
-                        _buildStat("124K", "Following"),
-                        _buildStat("326", "News"),
+                        _buildStat(AppStrings.followerCount, AppStrings.followers),
+                        _buildStat(AppStrings.followingCount, AppStrings.following),
+                        _buildStat(AppStrings.newsCount, AppStrings.news),
                       ],
                     ),
                   ),
@@ -87,12 +89,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: 16),
               Text(
-                "BBC News",
+                AppStrings.bbcNews,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8),
               Text(
-                "is an operational business division of the British Broadcasting Corporation responsible for the gathering and broadcasting of news and current affairs.",
+                AppStrings.bbcDescription,
                 style: TextStyle(fontSize: 14, color: AppColors.textColor),
               ),
               SizedBox(height: 16),
@@ -117,7 +119,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         });
                       },
                       child: Text(
-                        isFollowing ? "Following" : "Follow",
+                        isFollowing ? AppStrings.following : AppStrings.follow,
                         style: TextStyle(
                           color: isFollowing
                               ? AppColors.backgroundColor
@@ -136,7 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         } else if (state is AuthorProfileError) {
                           return Center(
                               child: Text(
-                                  'Failed to load profile: ${state.message}'));
+                                  '${AppStrings.failedToLoadProfile} ${state.message}'));
                         } else if (state is AuthorProfileLoaded) {
                           return OutlinedButton(
                             style: OutlinedButton.styleFrom(
@@ -158,18 +160,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                         content:
-                                            Text("Invalid or unreachable URL")),
+                                            Text(AppStrings.invalidUrl)),
                                   );
                                 }
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                      content: Text("Website not available")),
+                                      content: Text(AppStrings.websiteNotAvailable)),
                                 );
                               }
                             },
                             child: Text(
-                              "Website",
+                              AppStrings.website,
                               style: TextStyle(
                                 color: AppColors.primaryColor,
                                 fontWeight: FontWeight.bold,
@@ -177,7 +179,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           );
                         }
-                        return Center(child: Text('No data available'));
+                        return Center(child: Text(AppStrings.noDataAvailable));
                       },
                     ),
                   ),
@@ -194,8 +196,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       unselectedLabelColor: AppColors.lightGrey,
                       indicatorColor: Theme.of(context).primaryColor,
                       tabs: [
-                        Tab(text: "News"),
-                        Tab(text: "Recent"),
+                        Tab(text: AppStrings.news),
+                        Tab(text: AppStrings.recent),
                       ],
                     ),
                     SizedBox(
@@ -216,7 +218,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ],
                             );
                           }
-                          return Center(child: Text('No articles available'));
+                          return Center(child: Text(AppStrings.noArticlesAvailable));
                         },
                       ),
                     ),
@@ -270,6 +272,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
       );
     }
-    return Center(child: Text('No articles available'));
+    return Center(child: Text(AppStrings.noArticlesAvailable));
   }
 }

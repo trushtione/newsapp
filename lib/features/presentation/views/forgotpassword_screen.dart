@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -16,11 +17,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   String? _validateInput(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter email or mobile number';
+      return AppStrings.emailOrMobile;
     }
 
     if (!emailRegex.hasMatch(value) && !mobileRegex.hasMatch(value)) {
-      return 'Please enter a valid email or mobile number';
+      return AppStrings.validEmailOrMobile;
     }
     return null;
   }
@@ -53,7 +54,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        "Forgot\nPassword ?",
+                        AppStrings.forgotPasswordTitle,
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
@@ -62,7 +63,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        "Don’t worry! It happens. Please enter the",
+                        AppStrings.itHappens,
                         style: TextStyle(
                           fontSize: 16,
                           color: AppColors.textColor,
@@ -70,7 +71,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        "address associated with your account.",
+                        AppStrings.addressAssociated,
                         style: TextStyle(
                           fontSize: 16,
                           color: AppColors.textColor,
@@ -78,7 +79,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 30),
                       const Text(
-                        "Email ID / Mobile number",
+                        AppStrings.emailMobile,
                         style: TextStyle(
                           fontSize: 14,
                           color: AppColors.textColor,
@@ -115,7 +116,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             return CircularProgressIndicator();
                           }
                           return CustomButton(
-                            text: "Submit",
+                            text: AppStrings.submit,
                             onPressed: () {
                               if (_formKey.currentState?.validate() ?? false) {
                                 String input = _controller.text.trim();
@@ -129,8 +130,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                       .add(SendPasswordResetEmail(input));
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text("Invalid input")),
+                                    SnackBar(
+                                        content: Text(AppStrings.invalidInput)),
                                   );
                                 }
                               }
