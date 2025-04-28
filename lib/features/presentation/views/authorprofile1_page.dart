@@ -18,159 +18,61 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
+    return AppPagePadding(
+      child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-        centerTitle: true,
-        title: Text("Profile"),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: IconButton(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: AppColors.backgroundColor,
+          centerTitle: true,
+          title: Text("Profile"),
+          actions: [
+            IconButton(
               icon: Image.asset('assets/setting.png',
                   width: 25, height: 25, fit: BoxFit.cover),
               onPressed: () {
                 Navigator.pushNamed(context, RoutesName.settingsPage);
               },
             ),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 40,
-                  backgroundImage: AssetImage('assets/author.png'),
-                ),
-                SizedBox(width: 16),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildStat("2156", "Followers"),
-                      _buildStat("560K", "Following"),
-                      _buildStat("23", "News"),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-            Text(
-              "Wilson Franci",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Text(
-              "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-              style: TextStyle(fontSize: 14, color: AppColors.textColor),
-            ),
-            SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-                    builder: (context, state) {
-                      if (state is AuthorProfileLoading) {
-                        return Center(child: CircularProgressIndicator());
-                      } else if (state is AuthorProfileError) {
-                        return Center(
-                            child: Text(
-                                'Failed to load profile: ${state.message}'));
-                      } else if (state is AuthorProfileLoaded) {
-                        return OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: AppColors.primaryColor,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                          ),
-                          onPressed: () async {
-                            final websiteUrl = state.authorData['website'];
-                            if (websiteUrl != null && websiteUrl.isNotEmpty) {
-                              final uri = Uri.tryParse(websiteUrl);
-                              if (uri != null && await canLaunchUrl(uri)) {
-                                await launchUrl(uri,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content:
-                                          Text("Invalid or unreachable URL")),
-                                );
-                              }
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                    content: Text("Website not available")),
-                              );
-                            }
-                          },
-                          child: Text(
-                            "Website",
-                            style: TextStyle(
-                              color: AppColors.primaryColor,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        );
-                      }
-                      return Center(child: Text('No data available'));
-                    },
-                  ),
-                ),
-                SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      side: BorderSide(
-                        color: AppColors.primaryColor,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
-                      Navigator.pushNamed(context, RoutesName.editprofilePage);
-                    },
-                    child: Text(
-                      "EditProfile",
-                      style: TextStyle(
-                        color: AppColors.backgroundColor,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-            DefaultTabController(
-              length: 2,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  TabBar(
-                    labelColor: Theme.of(context).primaryColor,
-                    unselectedLabelColor: AppColors.lightGrey,
-                    indicatorColor: Theme.of(context).primaryColor,
-                    tabs: [
-                      Tab(text: "News"),
-                      Tab(text: "Recent"),
-                    ],
+                  CircleAvatar(
+                    radius: 40,
+                    backgroundImage: AssetImage('assets/author.png'),
                   ),
-                  SizedBox(
-                    height: 400,
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _buildStat("2156", "Followers"),
+                        _buildStat("560K", "Following"),
+                        _buildStat("23", "News"),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16),
+              Text(
+                "Wilson Franci",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 8),
+              Text(
+                "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+                style: TextStyle(fontSize: 14, color: AppColors.textColor),
+              ),
+              SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
                     child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
                       builder: (context, state) {
                         if (state is AuthorProfileLoading) {
@@ -178,36 +80,129 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                         } else if (state is AuthorProfileError) {
                           return Center(
                               child: Text(
-                                  'Failed to load news: ${state.message}'));
+                                  'Failed to load profile: ${state.message}'));
                         } else if (state is AuthorProfileLoaded) {
-                          return TabBarView(
-                            children: [
-                              _buildNewsTab(state.authorNews),
-                              _buildNewsTab(state.recentNews),
-                            ],
+                          return OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            onPressed: () async {
+                              final websiteUrl = state.authorData['website'];
+                              if (websiteUrl != null && websiteUrl.isNotEmpty) {
+                                final uri = Uri.tryParse(websiteUrl);
+                                if (uri != null && await canLaunchUrl(uri)) {
+                                  await launchUrl(uri,
+                                      mode: LaunchMode.externalApplication);
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content:
+                                            Text("Invalid or unreachable URL")),
+                                  );
+                                }
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text("Website not available")),
+                                );
+                              }
+                            },
+                            child: Text(
+                              "Website",
+                              style: TextStyle(
+                                color: AppColors.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           );
                         }
-                        return Center(child: Text('No articles available'));
+                        return Center(child: Text('No data available'));
                       },
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: AppColors.primaryColor,
+                        side: BorderSide(
+                          color: AppColors.primaryColor,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.pushNamed(context, RoutesName.editprofilePage);
+                      },
+                      child: Text(
+                        "EditProfile",
+                        style: TextStyle(
+                          color: AppColors.backgroundColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
-            ),
-          ],
+              SizedBox(height: 16),
+              DefaultTabController(
+                length: 2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TabBar(
+                      labelColor: Theme.of(context).primaryColor,
+                      unselectedLabelColor: AppColors.lightGrey,
+                      indicatorColor: Theme.of(context).primaryColor,
+                      tabs: [
+                        Tab(text: "News"),
+                        Tab(text: "Recent"),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 400,
+                      child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                        builder: (context, state) {
+                          if (state is AuthorProfileLoading) {
+                            return Center(child: CircularProgressIndicator());
+                          } else if (state is AuthorProfileError) {
+                            return Center(
+                                child: Text(
+                                    'Failed to load news: ${state.message}'));
+                          } else if (state is AuthorProfileLoaded) {
+                            return TabBarView(
+                              children: [
+                                _buildNewsTab(state.authorNews),
+                                _buildNewsTab(state.recentNews),
+                              ],
+                            );
+                          }
+                          return Center(child: Text('No articles available'));
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(right: 0.0),
-        child: FloatingActionButton(
+        floatingActionButton: FloatingActionButton(
           onPressed: () {
-            Navigator.pushReplacementNamed(context, RoutesName.createNewsPage);
+            Navigator.pushNamed(context, RoutesName.createNewsPage);
           },
           backgroundColor: Theme.of(context).primaryColorDark,
           child: Icon(Icons.add, color: AppColors.backgroundColor),
         ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 

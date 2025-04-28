@@ -13,43 +13,40 @@ class BookmarkPage extends StatelessWidget {
 class BookmarkView extends StatelessWidget {
   final TextEditingController searchController = TextEditingController();
 
-  @override
+   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       behavior: HitTestBehavior.translucent,
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(
-            'Bookmark',
-            style: TextStyle(
-              color: Colors.black,
-              fontWeight: FontWeight.bold,
-              fontSize: 28,
-            ),
-          ),
-        ),
-        body: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.0),
-              child: CustomSearchBar(
-                controller: searchController,
-                onChanged: (query) {
-                  if (query.isEmpty) {
-                    context.read<BookmarkBloc>().add(FetchBookmarkedNews());
-                  } else {
-                    context
-                        .read<BookmarkBloc>()
-                        .add(SearchBookmarkedNews(query));
-                  }
-                },
-              ),
-            ),
+       body: SafeArea(
+          child: AppPagePadding( 
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Bookmark',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 28,
+                  ),
+                ),
+                const SizedBox(height: 16), 
+
+                CustomSearchBar(
+                  controller: searchController,
+                  onChanged: (query) {
+                    if (query.isEmpty) {
+                      context.read<BookmarkBloc>().add(FetchBookmarkedNews());
+                    } else {
+                      context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
+
             Expanded(
               child: BlocBuilder<BookmarkBloc, BookmarkState>(
                 builder: (context, state) {
@@ -78,7 +75,7 @@ class BookmarkView extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ),),);
   }
 
   Widget _buildBookmarkCard(BuildContext context, dynamic news) {
@@ -91,77 +88,71 @@ class BookmarkView extends StatelessWidget {
           arguments: article,
         );
       },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 8.0),
-        child: Card(
-          color: AppColors.backgroundColor,
-          elevation: 2,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        news['urlToImage'] ?? 'https://via.placeholder.com/150',
-                      ),
-                      fit: BoxFit.cover,
-                    ),
+      child: Card(
+        color: AppColors.backgroundColor,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 100,
+              height: 100,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                image: DecorationImage(
+                  image: NetworkImage(
+                    news['urlToImage'] ?? 'https://via.placeholder.com/150',
                   ),
+                  fit: BoxFit.cover,
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          Text(
-                            news['source']['name'] ?? 'Unknown Source',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey,
-                            ),
-                          ),
-                          const Spacer(),
-                          const Text(
-                            '14m ago',
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
                       Text(
-                        news['title'] ?? 'No Title Available',
+                        news['source']['name'] ?? 'Unknown Source',
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                          color: Colors.grey,
                         ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 8),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: IconButton(
-                          icon: const Icon(Icons.more_vert),
-                          onPressed: () {
-                            print('More options clicked');
-                          },
-                        ),
+                      const Spacer(),
+                      const Text(
+                        '14m ago',
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  Text(
+                    news['title'] ?? 'No Title Available',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      icon: const Icon(Icons.more_vert),
+                      onPressed: () {
+                        print('More options clicked');
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -22,97 +22,119 @@ class _SettingsPageState extends State<SettingsPage> {
           );
         }
       },
-      child:  Scaffold(
-          backgroundColor: AppColors.backgroundColor,
-          appBar: AppBar(
-            backgroundColor: AppColors.backgroundColor,
-            title: const Text('Settings'),
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          ),
-          body: ListView(
-            padding: const EdgeInsets.all(16.0),
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundColor,
+        body: SafeArea(
+          child: Column(
             children: [
-              ListTile(
-                leading: Image.asset(
-                  'assets/notification.png',
-                  color: isDarkMode ? Colors.white : Colors.black,
-                ),
-                title: const Text('Notification'),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  Navigator.pushReplacementNamed(
-                      context, RoutesName.notificationPage);
-                },
-              ),
-              ListTile(
-                leading: Image.asset(
-                  'assets/security.png',
-                  color: isDarkMode ? Colors.white : Colors.black,
-                ),
-                title: const Text('Security'),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Coming soon'),
-                      duration: Duration(seconds: 2),
+              AppPagePadding(
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: Image.asset(
-                  'assets/help.png',
-                  color: isDarkMode ? Colors.white : Colors.black,
-                ),
-                title: const Text('Help'),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Coming soon'),
-                      duration: Duration(seconds: 2),
+                    Expanded(
+                      child: Center(
+                        child: const Text(
+                          'Settings',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                     ),
-                  );
-                },
-              ),
-              SwitchListTile(
-                secondary: Image.asset(
-                  'assets/darkmode.png',
-                  color: isDarkMode ? Colors.white : Colors.black,
+                    const SizedBox(width: 48),
+                  ],
                 ),
-                title: const Text('Dark Mode'),
-                value: isDarkMode,
-                onChanged: (bool value) {
-                  setState(() {
-                    isDarkMode = value;
-                    if (isDarkMode) {
-                      ThemeMode.dark;
-                    } else {
-                      ThemeMode.light;
-                    }
-                  });
-                },
               ),
-              ListTile(
-                leading: Image.asset(
-                  'assets/logout.png',
-                  color: isDarkMode ? Colors.white : Colors.black,
+              Expanded(
+                child: AppPagePadding(
+                  child: ListView(
+                    children: [
+                      ListTile(
+                        leading: Image.asset(
+                          'assets/notification.png',
+                          color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                        ),
+                        title: const Text('Notification'),
+                        trailing: const Icon(Icons.arrow_forward_ios),
+                        onTap: () {
+                          Navigator.pushNamed(
+                              context, RoutesName.notificationPage);
+                        },
+                      ),
+                      ListTile(
+                        leading: Image.asset(
+                          'assets/security.png',
+                          color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                        ),
+                        title: const Text('Security'),
+                        trailing: const Icon(Icons.arrow_forward_ios),
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Coming soon'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      ListTile(
+                        leading: Image.asset(
+                          'assets/help.png',
+                          color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                        ),
+                        title: const Text('Help'),
+                        trailing: const Icon(Icons.arrow_forward_ios),
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Coming soon'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      SwitchListTile(
+                        secondary: Image.asset(
+                          'assets/darkmode.png',
+                          color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                        ),
+                        title: const Text('Dark Mode'),
+                        value: isDarkMode,
+                        onChanged: (bool value) {
+                          setState(() {
+                            isDarkMode = value;
+                            if (isDarkMode) {
+                              ThemeMode.dark;
+                            } else {
+                              ThemeMode.light;
+                            }
+                          });
+                        },
+                      ),
+                      ListTile(
+                        leading: Image.asset(
+                          'assets/logout.png',
+                          color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                        ),
+                        title: const Text('Logout'),
+                        onTap: () {
+                          context.read<AuthBloc>().add(AuthLogoutRequested());
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-                title: const Text('Logout'),
-                onTap: () {
-                  context.read<AuthBloc>().add(AuthLogoutRequested());
-                },
               ),
             ],
           ),
         ),
-      
+      ),
     );
   }
 }

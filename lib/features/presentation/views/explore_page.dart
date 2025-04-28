@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/config/routes/routes_name.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_state.dart';
-import 'package:news_app/features/data/model/news_article_model.dart';
-import 'package:news_app/features/domain/entities/colors.dart';
+import 'package:news_app/export.dart';
 
 class ExplorePage extends StatefulWidget {
   @override
@@ -57,8 +50,7 @@ class _ExplorePageState extends State<ExplorePage> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
+      body: AppPagePadding(
         child: BlocBuilder<ExploreBloc, ExploreState>(
           builder: (context, state) {
             if (state is ExploreLoading) {

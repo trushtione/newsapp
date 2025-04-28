@@ -155,7 +155,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
         appBar: AppBar(
           backgroundColor: AppColors.backgroundColor,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 24.0),
+            padding: const EdgeInsets.only(left: 16.0),
             child: IconButton(
               icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
               onPressed: () => Navigator.pop(context),
@@ -170,7 +170,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
               )),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 24.0),
+              padding: const EdgeInsets.only(right: 16.0),
               child: IconButton(
                 icon: const Icon(Icons.check, color: AppColors.textColor),
                 onPressed: _submitProfile,
@@ -179,35 +179,33 @@ class _EditProfilePageState extends State<EditprofilePage> {
           ],
         ),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Stack(
-                    children: [
-                      CircleAvatar(
-                        radius: 50,
-                        backgroundImage: _imageFile != null
-                            ? FileImage(_imageFile!)
-                            : AssetImage('assets/Profile.png') as ImageProvider,
-                        backgroundColor: AppColors.lightGrey,
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: GestureDetector(
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              builder: (context) => BottomSheet(
-                                onClosing: () {},
-                                builder: (context) {
-                                  return Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: Column(
+          child: AppPagePadding(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Stack(
+                      children: [
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundImage: _imageFile != null
+                              ? FileImage(_imageFile!)
+                              : AssetImage('assets/Profile.png') as ImageProvider,
+                          backgroundColor: AppColors.lightGrey,
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                builder: (context) => BottomSheet(
+                                  onClosing: () {},
+                                  builder: (context) {
+                                    return Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         ListTile(
@@ -228,43 +226,43 @@ class _EditProfilePageState extends State<EditprofilePage> {
                                           },
                                         ),
                                       ],
-                                    ),
-                                  );
-                                },
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                            child: Container(
+                              height: 30,
+                              width: 30,
+                              decoration: const BoxDecoration(
+                                color: AppColors.primaryColor,
+                                shape: BoxShape.circle,
                               ),
-                            );
-                          },
-                          child: Container(
-                            height: 30,
-                            width: 30,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryColor,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.camera_alt,
-                              color: AppColors.backgroundColor,
-                              size: 18,
+                              child: const Icon(
+                                Icons.camera_alt,
+                                color: AppColors.backgroundColor,
+                                size: 18,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                _buildTextField("Username", _usernameController,
-                    validator: _validateUsername),
-                _buildTextField("Full Name", _fullNameController,
-                    validator: _validateFullName),
-                _buildTextField("Email Address", _emailController,
-                    validator: _validateEmail),
-                _buildTextField("Phone Number", _phoneController,
-                    validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
-                _buildTextField("Bio", _bioController, validator: _validateBio),
-                _buildTextField("Website", _websiteController,
-                    validator: _validateWebsite),
-              ],
+                  const SizedBox(height: 20),
+                  _buildTextField("Username", _usernameController,
+                      validator: _validateUsername),
+                  _buildTextField("Full Name", _fullNameController,
+                      validator: _validateFullName),
+                  _buildTextField("Email Address", _emailController,
+                      validator: _validateEmail),
+                  _buildTextField("Phone Number", _phoneController,
+                      validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
+                  _buildTextField("Bio", _bioController, validator: _validateBio),
+                  _buildTextField("Website", _websiteController,
+                      validator: _validateWebsite),
+                ],
+              ),
             ),
           ),
         ),
