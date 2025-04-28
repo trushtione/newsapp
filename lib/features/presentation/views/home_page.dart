@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/config/routes/routes_name.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
@@ -60,13 +62,13 @@ class _HomePageState extends State<Homepage> {
                 automaticallyImplyLeading: false,
                 backgroundColor: AppColors.backgroundColor,
                 title: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Image.asset(
-                        'assets/kabar.png',
+                        AppAssetStrings.kabarLogo,
                         height: 35,
                       ),
                       GestureDetector(
@@ -75,7 +77,7 @@ class _HomePageState extends State<Homepage> {
                               context, RoutesName.notificationPage);
                         },
                         child: Image.asset(
-                          'assets/notification_icon.png',
+                          AppAssetStrings.notificationIcon,
                           height: 50,
                         ),
                       ),
@@ -84,7 +86,7 @@ class _HomePageState extends State<Homepage> {
                 ),
               ),
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 0.0),
           child: PageView(
             controller: _pageController,
             onPageChanged: (index) {
@@ -93,329 +95,334 @@ class _HomePageState extends State<Homepage> {
               });
             },
             children: [
-              Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: CustomSearchBar(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Column(
+                  children: [
+                    CustomSearchBar(
                       controller: searchController,
                       onChanged: (query) {
                         context.read<NewsBloc>().add(SearchNews(query));
                       },
                     ),
-                  ),
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        BlocProvider.of<NewsBloc>(context)
-                            .add(FetchTrendingNews());
-                      },
-                      child: BlocBuilder<NewsBloc, NewsState>(
-                        builder: (context, state) {
-                          if (!_isMounted) return SizedBox();
-                          if (state is NewsLoading) {
-                            return Center(child: CircularProgressIndicator());
-                          } else if (state is NewsLoaded) {
-                            return SingleChildScrollView(
-                              physics: AlwaysScrollableScrollPhysics(),
-                              child: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 16.0, vertical: 8.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Trending News',
-                                          style: TextStyle(
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        TextButton(
-                                          onPressed: () {
-                                            Navigator.pushNamed(context,
-                                                RoutesName.trendingNewsPage);
-                                          },
-                                          child: Text(
-                                            'See All',
-                                            style: TextStyle(
-                                                color: AppColors.textColor),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: 180,
-                                    child: Padding(
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          BlocProvider.of<NewsBloc>(context)
+                              .add(FetchTrendingNews());
+                        },
+                        child: BlocBuilder<NewsBloc, NewsState>(
+                          builder: (context, state) {
+                            if (!_isMounted) return SizedBox();
+                            if (state is NewsLoading) {
+                              return Center(child: Text(AppStrings.loading));
+                            } else if (state is NewsLoaded) {
+                              return SingleChildScrollView(
+                                physics: AlwaysScrollableScrollPhysics(),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 16.0),
-                                      child: ListView.builder(
-                                        padding:
-                                            const EdgeInsets.only(right: 16.0),
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount:
-                                            state.filteredTrendingNews.length,
-                                        itemBuilder: (context, index) {
-                                          final article =
-                                              state.filteredTrendingNews[index];
-                                          return GestureDetector(
-                                            onTap: () {
-                                              Navigator.pushNamed(
-                                                context,
-                                                RoutesName.newsScreen,
-                                                arguments: article,
-                                              );
-                                            },
-                                            child: Container(
-                                              margin:
-                                                  EdgeInsets.only(right: 16),
-                                              width: 280,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    child: article.urlToImage !=
-                                                                null &&
-                                                            article.urlToImage!
-                                                                .isNotEmpty
-                                                        ? Image.network(
-                                                            article.urlToImage!,
-                                                            height: 120,
-                                                            width:
-                                                                double.infinity,
-                                                            fit: BoxFit.cover,
-                                                            errorBuilder:
-                                                                (context, error,
-                                                                    stackTrace) {
-                                                              return Container(
-                                                                height: 120,
-                                                                width: double
-                                                                    .infinity,
-                                                                color: Colors
-                                                                    .grey[300],
-                                                                child: Icon(Icons
-                                                                    .broken_image),
-                                                              );
-                                                            },
-                                                          )
-                                                        : Container(
-                                                            height: 120,
-                                                            width:
-                                                                double.infinity,
-                                                            color: Colors
-                                                                .grey[300],
-                                                            child: Icon(Icons
-                                                                .image_not_supported),
-                                                          ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            top: 8),
-                                                    child: Text(
-                                                      article.title,
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
+                                        horizontal: 0.0,
+                                        vertical: 8.0,
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            AppStrings.trendingNews,
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.bold,
                                             ),
-                                          );
-                                        },
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pushNamed(context,
+                                                  RoutesName.trendingNewsPage);
+                                            },
+                                            child: Text(
+                                              AppStrings.seeAll,
+                                              style: TextStyle(
+                                                  color: AppColors.textColor),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 16.0, vertical: 8.0),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Latest News',
-                                              style: TextStyle(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            TextButton(
-                                              onPressed: () {
-                                                Navigator.pushNamed(context,
-                                                    RoutesName.latestNewsPage);
-                                              },
-                                              child: Text(
-                                                'See All',
-                                                style: TextStyle(
-                                                    color: AppColors.textColor),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        SingleChildScrollView(
+                                    SizedBox(
+                                      height: 180,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 0.0),
+                                        child: ListView.builder(
+                                          padding:
+                                              const EdgeInsets.only(right: 16.0),
                                           scrollDirection: Axis.horizontal,
-                                          child: Row(
-                                            children: [
-                                              _buildTabChip(
-                                                  'All', context, state),
-                                              _buildTabChip(
-                                                  'Sports', context, state),
-                                              _buildTabChip(
-                                                  'Politics', context, state),
-                                              _buildTabChip(
-                                                  'Business', context, state),
-                                              _buildTabChip(
-                                                  'Health', context, state),
-                                              _buildTabChip(
-                                                  'Travel', context, state),
-                                              _buildTabChip(
-                                                  'Science', context, state),
-                                              _buildTabChip(
-                                                  'Technology', context, state),
-                                              _buildTabChip(
-                                                  'Art', context, state),
-                                              _buildTabChip(
-                                                  'Money', context, state),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  ListView.builder(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 16.0),
-                                    shrinkWrap: true,
-                                    physics: ScrollPhysics(),
-                                    itemCount: state.filteredLatestNews.length,
-                                    itemBuilder: (context, index) {
-                                      final filteredNews = state.latestNews
-                                          .where((article) =>
-                                              state.selectedCategory == 'All' ||
-                                              article.category ==
-                                                  state.selectedCategory)
-                                          .toList();
-                                      final article =
-                                          state.filteredLatestNews[index];
-
-                                      return GestureDetector(
-                                        onTap: () {
-                                          Navigator.pushNamed(
-                                            context,
-                                            RoutesName.newsScreen,
-                                            arguments: article,
-                                          );
-                                        },
-                                        child: Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 16),
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                                child: article.urlToImage !=
-                                                            null &&
-                                                        article.urlToImage!
-                                                            .isNotEmpty
-                                                    ? Image.network(
-                                                        article.urlToImage!,
-                                                        width: 120,
-                                                        height: 100,
-                                                        fit: BoxFit.cover,
-                                                        errorBuilder: (context,
-                                                                error,
-                                                                stackTrace) =>
-                                                            Container(
-                                                          width: 120,
-                                                          height: 100,
-                                                          color:
-                                                              Colors.grey[300],
-                                                          child: Icon(Icons
-                                                              .broken_image),
-                                                        ),
-                                                      )
-                                                    : Container(
-                                                        width: 120,
-                                                        height: 100,
-                                                        color: Colors.grey[300],
-                                                        child: Icon(Icons
-                                                            .image_not_supported),
-                                                      ),
-                                              ),
-                                              SizedBox(width: 12),
-                                              Expanded(
+                                          itemCount:
+                                              state.filteredTrendingNews.length,
+                                          itemBuilder: (context, index) {
+                                            final article =
+                                                state.filteredTrendingNews[index];
+                                            return GestureDetector(
+                                              onTap: () {
+                                                Navigator.pushNamed(
+                                                  context,
+                                                  RoutesName.newsScreen,
+                                                  arguments: article,
+                                                );
+                                              },
+                                              child: Container(
+                                                margin:
+                                                    EdgeInsets.only(right: 16),
+                                                width: 280,
                                                 child: Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    Text(
-                                                      article.title,
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
+                                                    ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
+                                                      child: article.urlToImage !=
+                                                                  null &&
+                                                              article.urlToImage!
+                                                                  .isNotEmpty
+                                                          ? Image.network(
+                                                              article.urlToImage!,
+                                                              height: 120,
+                                                              width:
+                                                                  double.infinity,
+                                                              fit: BoxFit.cover,
+                                                              errorBuilder:
+                                                                  (context, error,
+                                                                      stackTrace) {
+                                                                return Container(
+                                                                  height: 120,
+                                                                  width: double
+                                                                      .infinity,
+                                                                  color: Colors
+                                                                      .grey[300],
+                                                                  child: Icon(Icons
+                                                                      .broken_image),
+                                                                );
+                                                              },
+                                                            )
+                                                          : Container(
+                                                              height: 120,
+                                                              width:
+                                                                  double.infinity,
+                                                              color: Colors
+                                                                  .grey[300],
+                                                              child: Icon(Icons
+                                                                  .image_not_supported),
+                                                            ),
                                                     ),
-                                                    SizedBox(height: 4),
-                                                    Text(
-                                                      article.description ?? '',
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      style: TextStyle(
-                                                        color: Colors.grey[700],
-                                                        fontSize: 14,
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              top: 8),
+                                                      child: Text(
+                                                        article.title,
+                                                        style: TextStyle(
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                        maxLines: 2,
+                                                        overflow:
+                                                            TextOverflow.ellipsis,
                                                       ),
                                                     ),
                                                   ],
                                                 ),
-                                              )
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 0.0, vertical: 8.0),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                AppStrings.latestNews,
+                                                style: TextStyle(
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              TextButton(
+                                                onPressed: () {
+                                                  Navigator.pushNamed(context,
+                                                      RoutesName.latestNewsPage);
+                                                },
+                                                child: Text(
+                                                  AppStrings.seeAll,
+                                                  style: TextStyle(
+                                                      color: AppColors.textColor),
+                                                ),
+                                              ),
                                             ],
                                           ),
-                                        ),
-                                      );
-                                    },
-                                  )
-                                ],
-                              ),
-                            );
-                          } else if (state is NewsError) {
+                                          SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              children: [
+                                                _buildTabChip(AppStrings.all,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.sports,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.politics,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.business,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.health,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.travel,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.science,
+                                                    context, state),
+                                                _buildTabChip(
+                                                    AppStrings.technology,
+                                                    context,
+                                                    state),
+                                                _buildTabChip(AppStrings.art,
+                                                    context, state),
+                                                _buildTabChip(AppStrings.money,
+                                                    context, state),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    ListView.builder(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 0.0),
+                                      shrinkWrap: true,
+                                      physics: ScrollPhysics(),
+                                      itemCount: state.filteredLatestNews.length,
+                                      itemBuilder: (context, index) {
+                                        final filteredNews = state.latestNews
+                                            .where((article) =>
+                                                state.selectedCategory == 'All' ||
+                                                article.category ==
+                                                    state.selectedCategory)
+                                            .toList();
+                                        final article =
+                                            state.filteredLatestNews[index];
+
+                                        return GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushNamed(
+                                              context,
+                                              RoutesName.newsScreen,
+                                              arguments: article,
+                                            );
+                                          },
+                                          child: Container(
+                                            margin:
+                                                const EdgeInsets.only(bottom: 16),
+                                            child: Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  child: article.urlToImage !=
+                                                              null &&
+                                                          article.urlToImage!
+                                                              .isNotEmpty
+                                                      ? Image.network(
+                                                          article.urlToImage!,
+                                                          width: 120,
+                                                          height: 100,
+                                                          fit: BoxFit.cover,
+                                                          errorBuilder: (context,
+                                                                  error,
+                                                                  stackTrace) =>
+                                                              Container(
+                                                            width: 120,
+                                                            height: 100,
+                                                            color:
+                                                                Colors.grey[300],
+                                                            child: Icon(Icons
+                                                                .broken_image),
+                                                          ),
+                                                        )
+                                                      : Container(
+                                                          width: 120,
+                                                          height: 100,
+                                                          color: Colors.grey[300],
+                                                          child: Icon(Icons
+                                                              .image_not_supported),
+                                                        ),
+                                                ),
+                                                SizedBox(width: 12),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        article.title,
+                                                        style: TextStyle(
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                        maxLines: 2,
+                                                        overflow:
+                                                            TextOverflow.ellipsis,
+                                                      ),
+                                                      SizedBox(height: 4),
+                                                      Text(
+                                                        article.description ?? '',
+                                                        maxLines: 2,
+                                                        overflow:
+                                                            TextOverflow.ellipsis,
+                                                        style: TextStyle(
+                                                          color: Colors.grey[700],
+                                                          fontSize: 14,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    )
+                                  ],
+                                ),
+                              );
+                            } else if (state is NewsError) {
+                              return Center(
+                                  child: Text('Error: ${state.message}'));
+                            }
                             return Center(
-                                child: Text('Error: ${state.message}'));
-                          }
-                          return Center(child: Text('No data available'));
-                        },
+                                child: Text(AppStrings.noDataAvailable));
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               ExplorePage(),
               BookmarkPage(),
@@ -430,20 +437,20 @@ class _HomePageState extends State<Homepage> {
           type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
-              icon: _buildColoredIcon('assets/home.png', 0),
-              label: 'Home',
+              icon: _buildColoredIcon(AppAssetStrings.homeIcon, 0),
+              label: AppStrings.home,
             ),
             BottomNavigationBarItem(
-              icon: _buildColoredIcon('assets/explore.png', 1),
-              label: 'Explore',
+              icon: _buildColoredIcon(AppAssetStrings.exploreIcon, 1),
+              label: AppStrings.explore,
             ),
             BottomNavigationBarItem(
-              icon: _buildColoredIcon('assets/bookmark.png', 2),
-              label: 'Bookmark',
+              icon: _buildColoredIcon(AppAssetStrings.bookmark, 2),
+              label: AppStrings.bookmarks,
             ),
             BottomNavigationBarItem(
-              icon: _buildColoredIcon('assets/profile1.png', 3),
-              label: 'Profile',
+              icon: _buildColoredIcon(AppAssetStrings.profileIcon, 3),
+              label: AppStrings.profile,
             ),
           ],
           selectedItemColor: AppColors.primaryColor,

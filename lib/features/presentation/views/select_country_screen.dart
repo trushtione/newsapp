@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class SelectCountryScreen extends StatefulWidget {
@@ -49,7 +50,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
               children: [
                 Center(
                   child: Text(
-                    'Select your Country',
+                    AppStrings.selectYourCountry,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -68,9 +69,9 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                     buildWhen: (previous, current) => current is! CountrySaved,
                     builder: (context, state) {
                       if (state is CountryLoading) {
-                        return Center(child: CircularProgressIndicator());
+                        return const Center(child: CircularProgressIndicator());
                       } else if (state is CountryError) {
-                        return Center(child: Text('Error: ${state.message}'));
+                        return Center(child: Text('${AppStrings.error}: ${state.message}'));
                       } else if (state is CountryLoaded) {
                         return ListView.builder(
                           itemCount: state.filteredCountries.length,
@@ -100,7 +101,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                           },
                         );
                       } else {
-                        return Center(child: Text('No countries found'));
+                        return Center(child: Text(AppStrings.noCountriesFound));
                       }
                     },
                   ),
@@ -120,13 +121,13 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                     }
                   },
                   child: CustomButton(
-                    text: 'Next',
+                    text: AppStrings.next,
                     onPressed: () {
                       final selectedCountry = searchController.text.trim();
 
                       if (selectedCountry.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Please select a country.')),
+                          SnackBar(content: Text(AppStrings.pleaseSelectCountry)),
                         );
                         return;
                       }
@@ -135,7 +136,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
 
                       if (uid == null) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('User not logged in.')),
+                          SnackBar(content: Text(AppStrings.userNotLoggedIn)),
                         );
                         return;
                       }

@@ -1,6 +1,7 @@
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_event.dart';
 import 'package:news_app/features/presentation/blocs/choose_topics/choose_topics_state.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 
 class ChooseTopicsScreen extends StatefulWidget {
   @override
@@ -33,7 +34,7 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                   onPressed: () => Navigator.of(context).pop(),
                 ),
                 title: Text(
-                  'Choose your Topics',
+                  AppStrings.chooseYourTopics,
                   style: TextStyle(
                     color: AppColors.textColor,
                     fontWeight: FontWeight.bold,
@@ -96,9 +97,9 @@ class _ChooseTopicsScreenState extends State<ChooseTopicsScreen> {
                         ),
                       ),
                       CustomButton(
-                        text: "Next",
+                        text: AppStrings.next,
                         onPressed: () {
-                          print('Selected topic: ${state.selectedTopics}');
+                          print('${AppStrings.selectedTopicsLog}${state.selectedTopics}');
                           Navigator.pushNamed(
                               context, RoutesName.newsSourceScreen);
                         },

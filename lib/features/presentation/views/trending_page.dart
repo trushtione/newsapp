@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
 import 'package:share_plus/share_plus.dart';
@@ -35,8 +36,8 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
-        title: const Text("Trending",
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(AppStrings.trending,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16.0),
@@ -58,18 +59,18 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                     fetchNews();
                     break;
                   case 'share':
-                    Share.share("Check out this trending news app!");
+                    Share.share(AppStrings.shareMessage);
                     break;
                 }
               },
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'refresh',
-                  child: Text("Refresh News"),
+                  child: Text(AppStrings.refreshNews),
                 ),
                 PopupMenuItem(
                   value: 'share',
-                  child: Text("Share News"),
+                  child: Text(AppStrings.shareNews),
                 ),
               ],
             ),

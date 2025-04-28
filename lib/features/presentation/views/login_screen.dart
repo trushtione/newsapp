@@ -1,3 +1,5 @@
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -130,14 +132,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           const SizedBox(height: 40),
                           const Text(
-                            "Hello",
+                            AppStrings.hello,
                             style: TextStyle(
                               fontSize: 50,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           const Text(
-                            "Again!",
+                            AppStrings.again,
                             style: TextStyle(
                               fontSize: 40,
                               fontWeight: FontWeight.bold,
@@ -146,28 +148,26 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 10),
                           const Text(
-                            "Welcome back you’ve",
-                            style: TextStyle(
-                                fontSize: 16, color: AppColors.textColor),
+                            AppStrings.welcomeBack,
+                            style: TextStyle(fontSize: 16, color: AppColors.textColor),
                           ),
                           const SizedBox(height: 10),
                           const Text(
-                            "been missed",
-                            style: TextStyle(
-                                fontSize: 16, color: AppColors.textColor),
+                            AppStrings.beenMissed,
+                            style: TextStyle(fontSize: 16, color: AppColors.textColor),
                           ),
                           const SizedBox(height: 30),
                           Row(
                             children: [
                               const Text(
-                                "EmailId",
+                                AppStrings.emailId,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: AppColors.textColor,
                                 ),
                               ),
                               Text(
-                                "*",
+                                AppStrings.star,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: AppColors.errorColor,
@@ -180,10 +180,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _emailidController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Username cannot be empty";
-                              } else if (!RegExp(emailPattern)
-                                  .hasMatch(value)) {
-                                return "Invalid email address";
+                                return AppStrings.usernameEmpty;
+                              } else if (!RegExp(emailPattern).hasMatch(value)) {
+                                return AppStrings.invalidEmail;
                               }
                               return null;
                             },
@@ -192,14 +191,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           Row(
                             children: [
                               const Text(
-                                "Password",
+                                AppStrings.password,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: AppColors.textColor,
                                 ),
                               ),
                               Text(
-                                "*",
+                                AppStrings.star,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: AppColors.errorColor,
@@ -211,10 +210,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _passwordController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Password cannot be empty";
-                              } else if (!RegExp(passwordPattern)
-                                  .hasMatch(value)) {
-                                return "Password must have 8 characters, 1 uppercase, 1 special character, and 1 number";
+                                return AppStrings.passwordEmpty;
+                              } else if (!RegExp(passwordPattern).hasMatch(value)) {
+                                return AppStrings.passwordValidation;
                               }
                               return null;
                             },
@@ -245,32 +243,27 @@ class _LoginScreenState extends State<LoginScreen> {
                                       });
                                     },
                                     activeColor: AppColors.primaryColor,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                    visualDensity: VisualDensity(
-                                        horizontal: -4, vertical: -4),
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    visualDensity: VisualDensity(horizontal: -4, vertical: -4),
                                   ),
-                                  Text("Remember me"),
+                                  Text(AppStrings.rememberMe),
                                 ],
                               ),
                               TextButton(
                                 onPressed: () {
-                                  Navigator.pushNamed(
-                                      context, RoutesName.forgotPasswordScreen);
+                                  Navigator.pushNamed(context, RoutesName.forgotPasswordScreen);
                                 },
-                                style: TextButton.styleFrom(
-                                    padding: EdgeInsets.zero),
+                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
                                 child: Text(
-                                  "Forgot the password?",
-                                  style:
-                                      TextStyle(color: AppColors.primaryColor),
+                                  AppStrings.forgotPassword,
+                                  style: TextStyle(color: AppColors.primaryColor),
                                 ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 20),
                           CustomButton(
-                            text: 'Login',
+                            text: AppStrings.login,
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 context.read<AuthBloc>().add(
@@ -284,7 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             },
                           ),
                           const SizedBox(height: 20),
-                          const Center(child: Text("or continue with")),
+                          const Center(child: Text(AppStrings.continueWith)),
                           const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -292,9 +285,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               ElevatedButton(
                                 onPressed: () {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content:
-                                          Text('Facebook login coming soon...'),
+                                    SnackBar(
+                                      content: Text(AppStrings.facebookComingSoon),
                                       duration: Duration(seconds: 2),
                                     ),
                                   );
@@ -311,21 +303,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Image.asset("assets/facebook.png",
-                                        height: 24),
+                                    Image.asset(AppAssetStrings.facebookIcon, height: 24),
                                     const SizedBox(width: 10),
-                                    const Text("Facebook",
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            color: AppColors.textColor)),
+                                    Text(AppStrings.facebook,
+                                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                                   ],
                                 ),
                               ),
                               ElevatedButton(
                                 onPressed: () {
-                                  context
-                                      .read<AuthBloc>()
-                                      .add(GoogleSignInRequested());
+                                  context.read<AuthBloc>().add(GoogleSignInRequested());
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.lightGrey,
@@ -339,13 +326,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Image.asset("assets/google.png",
-                                        height: 24),
+                                    Image.asset(AppAssetStrings.googleIcon, height: 24),
                                     const SizedBox(width: 10),
-                                    const Text("Google",
-                                        style: TextStyle(
-                                            fontSize: 16,
-                                            color: AppColors.textColor)),
+                                    Text(AppStrings.google,
+                                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
                                   ],
                                 ),
                               ),
@@ -356,14 +340,13 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text("don’t have an account? "),
+                                Text(AppStrings.noAccount),
                                 GestureDetector(
                                   onTap: () {
-                                    Navigator.pushReplacementNamed(
-                                        context, RoutesName.signupScreen);
+                                    Navigator.pushReplacementNamed(context, RoutesName.signupScreen);
                                   },
-                                  child: const Text(
-                                    "Sign Up",
+                                  child: Text(
+                                    AppStrings.signUp,
                                     style: TextStyle(
                                       color: AppColors.primaryColor,
                                       fontWeight: FontWeight.bold,

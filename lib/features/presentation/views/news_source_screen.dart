@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class NewsSourceScreen extends StatefulWidget {
@@ -26,14 +27,13 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
           backgroundColor: AppColors.backgroundColor,
           centerTitle: true,
           leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: Colors.black),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          
+            icon: Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
           title: Text(
-            'Choose your News Sources',
+            AppStrings.chooseNewsSource,
             style: TextStyle(
               color: AppColors.textColor,
               fontWeight: FontWeight.bold,
@@ -44,15 +44,13 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
         body: SafeArea(
           child: AppPagePadding(
             child: Column(
-              children: [ CustomSearchBar(
-                    controller: _searchController,
-                    onChanged: (value) {
-                      context
-                          .read<NewsSourceBloc>()
-                          .add(FilterNewsSources(value));
-                    },
-                  ),
-                
+              children: [
+                CustomSearchBar(
+                  controller: _searchController,
+                  onChanged: (value) {
+                    context.read<NewsSourceBloc>().add(FilterNewsSources(value));
+                  },
+                ),
                 const SizedBox(height: 16),
                 Expanded(
                   child: BlocBuilder<NewsSourceBloc, NewsSourceState>(
@@ -96,9 +94,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                                 SizedBox(height: 8.0),
                                 ElevatedButton(
                                   onPressed: () {
-                                    context
-                                        .read<NewsSourceBloc>()
-                                        .add(ToggleFollow(source['name']));
+                                    context.read<NewsSourceBloc>().add(ToggleFollow(source['name']));
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: source['isFollowing']
@@ -121,8 +117,8 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                                   ),
                                   child: Text(
                                     source['isFollowing']
-                                        ? 'Following'
-                                        : 'Follow',
+                                        ? AppStrings.following
+                                        : AppStrings.follow,
                                     style: TextStyle(fontSize: 12.0),
                                     textAlign: TextAlign.center,
                                   ),
@@ -135,13 +131,13 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                       return Center(child: CircularProgressIndicator());
                     },
                   ),
-                ),CustomButton(
-                      text: "Next",
-                      onPressed: () {
-                        Navigator.pushNamed(
-                            context, RoutesName.fillProfileScreen);
-                      }),
-                
+                ),
+                CustomButton(
+                  text: AppStrings.next,
+                  onPressed: () {
+                    Navigator.pushNamed(context, RoutesName.fillProfileScreen);
+                  }
+                ),
               ],
             ),
           ),

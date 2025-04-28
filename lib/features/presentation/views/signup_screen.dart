@@ -1,3 +1,4 @@
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -75,7 +76,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const Text(
-                                "Hello!",
+                                AppStrings.hello,
                                 style: TextStyle(
                                   fontSize: 50,
                                   fontWeight: FontWeight.bold,
@@ -84,7 +85,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                               ),
                               const SizedBox(height: 10),
                               const Text(
-                                "Signup to get Started",
+                                AppStrings.signupToGetStarted,
                                 style: TextStyle(
                                   fontSize: 24,
                                   color: AppColors.textColor,
@@ -94,7 +95,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                               Row(
                                 children: [
                                   const Text(
-                                    "EmailId",
+                                    AppStrings.emailId,
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: AppColors.textColor,
@@ -113,10 +114,10 @@ class _SignUpScreenState extends State<SignupScreen> {
                                   controller: _emailidController,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return "EmailId cannot be empty";
+                                      return AppStrings.emailEmpty;
                                     } else if (!RegExp(emailPattern)
                                         .hasMatch(value)) {
-                                      return "Invalid email address";
+                                      return AppStrings.invalidEmail;
                                     }
                                     return null;
                                   }),
@@ -229,7 +230,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                               const SizedBox(height: 20),
                               const Center(
                                 child: Text(
-                                  "or continue with",
+                                  AppStrings.continueWith,
                                   style: TextStyle(color: AppColors.textColor),
                                 ),
                               ),
@@ -267,7 +268,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                                         ),
                                         const SizedBox(width: 10),
                                         const Text(
-                                          "Facebook",
+                                          AppStrings.facebook,
                                           style: TextStyle(
                                             fontSize: 16,
                                             color: AppColors.textColor,
@@ -301,7 +302,7 @@ class _SignUpScreenState extends State<SignupScreen> {
                                         ),
                                         const SizedBox(width: 10),
                                         const Text(
-                                          "Google",
+                                          AppStrings.google,
                                           style: TextStyle(
                                             fontSize: 16,
                                             color: AppColors.textColor,
@@ -316,14 +317,14 @@ class _SignUpScreenState extends State<SignupScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Text("Already have an account? "),
+                                  Text(AppStrings.alreadyHaveAccount),
                                   GestureDetector(
                                     onTap: () {
                                       Navigator.pushReplacementNamed(
                                           context, RoutesName.loginScreen);
                                     },
-                                    child: const Text(
-                                      "Login",
+                                    child: Text(
+                                      AppStrings.login,
                                       style: TextStyle(
                                         color: AppColors.primaryColor,
                                         fontWeight: FontWeight.bold,

@@ -1,3 +1,6 @@
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_keys.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -13,19 +16,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<Map<String, String>> onboardingData = [
     {
-      'image': 'assets/onboarding1.png',
-      'title': 'Lorem Ipsum is simply\ndummy',
-      'description': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+      'image': AppAssetStrings.onboarding1,
+      'title': AppStrings.loremIpsumTitle,
+      'description': AppStrings.loremIpsumDescription,
     },
     {
-      'image': 'assets/onboarding2.png',
-      'title': 'Personalized Topics',
-      'description': 'Follow your favorite topics and authors.',
+      'image': AppAssetStrings.onboarding2,
+      'title': AppStrings.personalizedTopics,
+      'description': AppStrings.followFavoriteTopics,
     },
     {
-      'image': 'assets/onboarding3.png',
-      'title': 'Breaking Alerts',
-      'description': 'Receive notifications when major news breaks.',
+      'image': AppAssetStrings.onboarding3,
+      'title': AppStrings.breakingAlerts,
+      'description': AppStrings.breakingAlertsDescription,
     },
   ];
 
@@ -40,7 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     } else {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool('onboarding_done', true);
+      await prefs.setBool(AppKeys.onboardingDone, true);
       Navigator.pushReplacementNamed(context, RoutesName.loginScreen);
     }
   }
@@ -87,7 +90,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           height: double.infinity,
                         ),
                       ),
-
                       Expanded(
                         flex: 2,
                         child: Padding(
@@ -129,7 +131,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Row(
                     children: List.generate(
                       onboardingData.length,
-                      (dotIndex) => Padding(
+                          (dotIndex) => Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: Container(
                           width: 8,
@@ -160,7 +162,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             minimumSize: const Size(100, 50),
                           ),
                           child: Text(
-                            'Back',
+                            AppStrings.back,
                             style: TextStyle(
                               color: isBackSelected
                                   ? AppColors.backgroundColor
@@ -183,8 +185,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         child: Text(
                           currentIndex < onboardingData.length - 1
-                              ? 'Next'
-                              : 'Get Started',
+                              ? AppStrings.next
+                              : AppStrings.getStarted,
                           style: TextStyle(
                             color: isBackSelected
                                 ? AppColors.textColor

@@ -1,4 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -80,7 +82,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
     } catch (e) {
       print('Error loading profile: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Error loading profile')),
+        SnackBar(content: Text(AppStrings.errorLoadingProfile)),
       );
     }
   }
@@ -162,8 +164,8 @@ class _EditProfilePageState extends State<EditprofilePage> {
             ),
           ),
           centerTitle: true,
-          title: const Text('EditprofilePage',
-              style: TextStyle(
+          title: Text(AppStrings.editProfile,
+              style: const TextStyle(
                 color: AppColors.textColor,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -210,7 +212,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                                       children: [
                                         ListTile(
                                           leading: const Icon(Icons.camera_alt),
-                                          title: const Text('Take a Photo'),
+                                          title: Text(AppStrings.takePhoto),
                                           onTap: () {
                                             _pickImage(ImageSource.camera);
                                             Navigator.pop(context);
@@ -218,8 +220,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
                                         ),
                                         ListTile(
                                           leading: const Icon(Icons.photo_album),
-                                          title:
-                                              const Text('Choose from Gallery'),
+                                          title: Text(AppStrings.chooseFromGallery),
                                           onTap: () {
                                             _pickImage(ImageSource.gallery);
                                             Navigator.pop(context);
@@ -296,42 +297,38 @@ class _EditProfilePageState extends State<EditprofilePage> {
   }
 
   String? _validateUsername(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Username cannot be empty";
-    if (value.length < 3) return "Username must be at least 3 characters";
+    if (value == null || value.trim().isEmpty) return AppStrings.usernameEmpty;
+    if (value.length < 3) return AppStrings.usernameTooShort;
     return null;
   }
 
   String? _validateFullName(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Full Name cannot be empty";
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
-      return "Only letters and spaces allowed";
+    if (value == null || value.trim().isEmpty) return AppStrings.fullNameEmpty;
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return AppStrings.fullNameInvalid;
     return null;
   }
 
   String? _validateEmail(String? value) {
-    if (value == null || value.trim().isEmpty) return "Email cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.emailEmpty;
     if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
-        .hasMatch(value)) return "Enter a valid email";
+        .hasMatch(value)) return AppStrings.emailInvalid;
     return null;
   }
 
   String? _validatePhoneNumber(String? value) {
-    if (value == null || value.trim().isEmpty)
-      return "Phone Number cannot be empty";
-    if (!RegExp(r"^\d{10}$").hasMatch(value))
-      return "Enter a valid 10-digit phone number";
+    if (value == null || value.trim().isEmpty) return AppStrings.phoneEmpty;
+    if (!RegExp(r"^\d{10}$").hasMatch(value)) return AppStrings.phoneInvalid;
     return null;
   }
 
   String? _validateBio(String? value) {
-    if (value == null || value.trim().isEmpty) return "Bio cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.bioEmpty;
     return null;
   }
 
   String? _validateWebsite(String? value) {
-    if (value == null || value.trim().isEmpty) return "Website cannot be empty";
+    if (value == null || value.trim().isEmpty) return AppStrings.websiteEmpty;
+    if (!Uri.tryParse(value)!.hasAbsolutePath ?? false) return AppStrings.websiteInvalid;
     return null;
   }
 }

@@ -1,3 +1,5 @@
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -38,34 +40,34 @@ class _NewsScreenState extends State<NewsScreen> {
           ),
           actions: [
             IconButton(
-              icon: Image.asset('assets/details_share.png'),
+              icon: Image.asset(AppAssetStrings.detailShare),
               onPressed: () {
                 Share.share(
                   '${widget.article.title}\n\n${widget.article.url}',
-                  subject: 'Check out this news!',
+                  subject: AppStrings.checkOutNews,
                 );
               },
             ),
             Padding(
               padding: const EdgeInsets.only(right: 16.0),
               child: PopupMenuButton<String>(
-                icon: Image.asset('assets/three.png'),
+                icon: Image.asset(AppAssetStrings.three),
                 onSelected: (value) {
                   if (value == 'Report') {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Reported')),
+                      SnackBar(content: Text(AppStrings.reported)),
                     );
-                  } else if (value == 'Copy Link') {
+                  } else if (value == AppStrings.copyLink) {
                     Clipboard.setData(ClipboardData(text: widget.article.url));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Link copied to clipboard')),
+                      SnackBar(content: Text(AppStrings.linkCopied)),
                     );
                   }
                 },
                 itemBuilder: (BuildContext context) => [
-                  const PopupMenuItem(value: 'Report', child: Text('Report')),
+                  const PopupMenuItem(value: 'Report', child: Text(AppStrings.reported)),
                   const PopupMenuItem(
-                      value: 'Copy Link', child: Text('Copy Link')),
+                      value: AppStrings.copyLink, child: Text(AppStrings.copyLink)),
                 ],
               ),
             ),
@@ -149,7 +151,7 @@ class _NewsScreenState extends State<NewsScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  widget.article.category ?? "General",
+                  widget.article.category ?? AppStrings.general,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -193,12 +195,12 @@ class _NewsScreenState extends State<NewsScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Image.asset(
-                    isLiked ? 'assets/like_icon_filled.png' : 'assets/like_icon.png',
+                    isLiked ? AppAssetStrings.likeIconFilled : AppAssetStrings.likeIcon,
                     width: 24,
                     height: 24,
                   ),
                           const SizedBox(height: 6),
-                          const Text('24.5K', style: TextStyle(fontSize: 12)),
+                          Text(AppStrings.likeCount, style: TextStyle(fontSize: 12)),
                         ],
                       ),
                     ),
@@ -215,7 +217,7 @@ class _NewsScreenState extends State<NewsScreen> {
                               width: 24, height: 24),
                         ),
                         const SizedBox(height: 6),
-                        const Text('1K', style: TextStyle(fontSize: 12)),
+                        Text(AppStrings.commentCount, style: TextStyle(fontSize: 12)),
                       ],
                     ),
                   ],

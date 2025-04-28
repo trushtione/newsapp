@@ -6,20 +6,22 @@ import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_state.dart';
 import 'package:news_app/features/presentation/views/detailnews_page.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class LatestNewsPage extends StatelessWidget {
   const LatestNewsPage({Key? key}) : super(key: key);
 
   final List<String> categories = const [
-    'All',
-    'Sports',
-    'Politics',
-    'Business',
-    'Health',
-    'Travel',
-    'Science',
-    'Tech',
-    'Money'
+    AppStrings.all,
+    AppStrings.sports,
+    AppStrings.politics,
+    AppStrings.business,
+    AppStrings.health,
+    AppStrings.travel,
+    AppStrings.science,
+    AppStrings.technology,
+    AppStrings.money
   ];
 
   @override
@@ -45,7 +47,7 @@ class LatestNewsPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Image.asset(
-                        'assets/kabar.png',
+                        AppAssetStrings.kabarLogo,
                         height: 35,
                       ),
                       GestureDetector(
@@ -54,7 +56,7 @@ class LatestNewsPage extends StatelessWidget {
                               context, RoutesName.notificationPage);
                         },
                         child: Image.asset(
-                          'assets/notification_icon.png',
+                          AppAssetStrings.notificationIcon,
                           height: 50,
                         ),
                       ),
@@ -66,7 +68,7 @@ class LatestNewsPage extends StatelessWidget {
                       const Padding(
                         padding: EdgeInsets.only(left: 8),
                         child: Text(
-                          'Latest',
+                          AppStrings.latestNews,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -76,7 +78,7 @@ class LatestNewsPage extends StatelessWidget {
                       TextButton(
                         onPressed: () => Navigator.pop(context),
                         child: const Text(
-                          'See Less',
+                          AppStrings.seeLess,
                           style: TextStyle(
                             fontSize: 14,
                             color: AppColors.textColor,

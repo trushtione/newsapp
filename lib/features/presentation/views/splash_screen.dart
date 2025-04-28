@@ -1,3 +1,5 @@
+import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/core/app_strings/app_keys.dart';
 import 'package:news_app/export.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -26,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(seconds: 3), () async {
       final prefs = await SharedPreferences.getInstance();
-      final onboardingDone = prefs.getBool('onboarding_done') ?? false;
+      final onboardingDone = prefs.getBool(AppKeys.onboardingDone) ?? false;
 
       if (!mounted) return;
 
@@ -52,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen>
         child: Center(
           child: FadeTransition(
             opacity: _fadeAnimation,
-            child: Image.asset('assets/frame.png'),
+            child: Image.asset(AppAssetStrings.frameImage),
           ),
         ),
       ),

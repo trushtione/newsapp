@@ -1,4 +1,5 @@
 import 'package:dotted_border/dotted_border.dart';
+import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
@@ -47,20 +48,19 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Discard Post?'),
-        content: const Text(
-            'Are you sure you want to discard this post? All changes will be lost.'),
+        title: const Text(AppStrings.discardPost),
+        content: const Text(AppStrings.discardPostDes),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: const Text(AppStrings.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: const Text('Discard'),
+            child: const Text(AppStrings.discard),
           ),
         ],
       ),
@@ -93,7 +93,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
           children: [
             ListTile(
               leading: const Icon(Icons.image),
-              title: const Text('Gallery'),
+              title: const Text(AppStrings.gallery),
               onTap: () {
                 Navigator.pop(context);
                 _pickCoverPhoto(ImageSource.gallery);
@@ -101,7 +101,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
             ),
             ListTile(
               leading: const Icon(Icons.camera_alt),
-              title: const Text('Camera'),
+              title: const Text(AppStrings.camera),
               onTap: () {
                 Navigator.pop(context);
                 _pickCoverPhoto(ImageSource.camera);
@@ -164,7 +164,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
             backgroundColor: AppColors.backgroundColor,
             appBar: AppBar(
               backgroundColor: AppColors.backgroundColor,
-              title: const Text('Create News'),
+              title: const Text(AppStrings.createNews),
               leading: Padding(
                 padding: const EdgeInsets.only(left: 24.0),
                 child: IconButton(
@@ -483,9 +483,8 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('Publish',
-                          style: TextStyle(
-                              fontSize: 16, color: AppColors.backgroundColor)),
+                      child: const Text(AppStrings.publish,
+                          style: TextStyle(fontSize: 16, color: AppColors.backgroundColor)),
                     ),
                   ],
                 ),
