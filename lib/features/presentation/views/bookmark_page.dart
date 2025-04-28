@@ -15,49 +15,20 @@ class BookmarkPage extends StatelessWidget {
 class BookmarkView extends StatelessWidget {
   final TextEditingController searchController = TextEditingController();
 
-   @override
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       behavior: HitTestBehavior.translucent,
       child: Scaffold(
         backgroundColor: Colors.white,
-<<<<<<< HEAD
-       body: SafeArea(
-          child: AppPagePadding( 
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Bookmark',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 28,
-                  ),
-                ),
-                const SizedBox(height: 16), 
-
-                CustomSearchBar(
-                  controller: searchController,
-                  onChanged: (query) {
-                    if (query.isEmpty) {
-                      context.read<BookmarkBloc>().add(FetchBookmarkedNews());
-                    } else {
-                      context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-                    }
-                  },
-                ),
-                const SizedBox(height: 16),
-
-=======
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
           centerTitle: true,
           title: Text(
             AppStrings.bookmark,
-            style: TextStyle(
+            style: const TextStyle(
               color: Colors.black,
               fontWeight: FontWeight.bold,
               fontSize: 28,
@@ -67,21 +38,18 @@ class BookmarkView extends StatelessWidget {
         body: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.0),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
               child: CustomSearchBar(
                 controller: searchController,
                 onChanged: (query) {
                   if (query.isEmpty) {
                     context.read<BookmarkBloc>().add(FetchBookmarkedNews());
                   } else {
-                    context
-                        .read<BookmarkBloc>()
-                        .add(SearchBookmarkedNews(query));
+                    context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
                   }
                 },
               ),
             ),
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
             Expanded(
               child: BlocBuilder<BookmarkBloc, BookmarkState>(
                 builder: (context, state) {
@@ -98,19 +66,22 @@ class BookmarkView extends StatelessWidget {
                     );
                   } else if (state is BookmarkError) {
                     return Center(
-                      child: Text(state.message,
-                          style:
-                              const TextStyle(fontSize: 18, color: Colors.red)),
+                      child: Text(
+                        state.message,
+                        style: const TextStyle(fontSize: 18, color: Colors.red),
+                      ),
                     );
                   }
-                  return const Center(child: Text(AppStrings.noBookmarksAvailable));
+                  return const Center(
+                    child: Text(AppStrings.noBookmarksAvailable),
+                  );
                 },
               ),
             ),
           ],
         ),
       ),
-    ),),);
+    );
   }
 
   Widget _buildBookmarkCard(BuildContext context, dynamic news) {
@@ -123,130 +94,75 @@ class BookmarkView extends StatelessWidget {
           arguments: article,
         );
       },
-<<<<<<< HEAD
       child: Card(
         color: AppColors.backgroundColor,
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(6),
-                image: DecorationImage(
-                  image: NetworkImage(
-                    news['urlToImage'] ?? 'https://via.placeholder.com/150',
-=======
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 8.0),
-        child: Card(
-          color: AppColors.backgroundColor,
-          elevation: 2,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        news['urlToImage'] ?? AppAssetStrings.placeholderImage,
-                      ),
-                      fit: BoxFit.cover,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 8.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  image: DecorationImage(
+                    image: NetworkImage(
+                      news['urlToImage'] ?? AppAssetStrings.placeholderImage,
                     ),
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
+                    fit: BoxFit.cover,
                   ),
-                  fit: BoxFit.cover,
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-<<<<<<< HEAD
-                      Text(
-                        news['source']['name'] ?? 'Unknown Source',
-=======
-                      Row(
-                        children: [
-                          Text(
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
                             news['source']['name'] ?? AppStrings.unknownSource,
                             style: const TextStyle(
                               fontSize: 12,
                               color: Colors.grey,
                             ),
                           ),
-                          const Spacer(),
-                          Text(
-                            AppStrings.timeAgo,
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        news['title'] ?? AppStrings.noTitleAvailable,
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey,
                         ),
-                      ),
-<<<<<<< HEAD
-                      const Spacer(),
-                      const Text(
-                        '14m ago',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
-=======
-                      const SizedBox(height: 8),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: IconButton(
-                          icon: const Icon(Icons.more_vert),
-                          onPressed: () {
-                            print(AppStrings.moreOptions);
-                          },
+                        const Text(
+                          '14m ago',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      news['title'] ?? AppStrings.noTitleAvailable,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    news['title'] ?? 'No Title Available',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      icon: const Icon(Icons.more_vert),
-                      onPressed: () {
-                        print('More options clicked');
-                      },
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: IconButton(
+                        icon: const Icon(Icons.more_vert),
+                        onPressed: () {
+                          print('More options clicked');
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

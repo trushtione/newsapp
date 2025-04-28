@@ -1,16 +1,5 @@
-<<<<<<< HEAD
 import 'package:news_app/export.dart';
-=======
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/config/routes/routes_name.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_bloc.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_event.dart';
-import 'package:news_app/features/presentation/blocs/explore/explore_state.dart';
-import 'package:news_app/features/data/model/news_article_model.dart';
-import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
 
 class ExplorePage extends StatefulWidget {
   @override

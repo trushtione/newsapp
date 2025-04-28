@@ -116,3 +116,5 @@ export 'package:news_app/features/presentation/blocs/create_news/create_news_blo
 export 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
 export 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
 export 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
+
+export 'package:news_app/core/app_strings/app_asset_strings.dart';

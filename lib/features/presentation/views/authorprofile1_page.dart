@@ -13,6 +13,7 @@ class AuthorProfilePage extends StatefulWidget {
 
 class _AuthorProfilePageState extends State<AuthorProfilePage> {
   bool isFollowing = false;
+
   @override
   void initState() {
     super.initState();
@@ -24,33 +25,26 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
     return AppPagePadding(
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
-<<<<<<< HEAD
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: AppColors.backgroundColor,
           centerTitle: true,
-          title: Text("Profile"),
+          title: Text(AppStrings.profile),
           actions: [
-            IconButton(
-              icon: Image.asset('assets/setting.png',
-=======
-        centerTitle: true,
-        title: Text(AppStrings.profile),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: IconButton(
-              icon: Image.asset(AppAssetStrings.settingsIcon,
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
-                  width: 25, height: 25, fit: BoxFit.cover),
-              onPressed: () {
-                Navigator.pushNamed(context, RoutesName.settingsPage);
-              },
+            Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: IconButton(
+                icon: Image.asset(AppAssetStrings.settingsIcon,
+                    width: 25, height: 25, fit: BoxFit.cover),
+                onPressed: () {
+                  Navigator.pushNamed(context, RoutesName.settingsPage);
+                },
+              ),
             ),
-<<<<<<< HEAD
           ],
         ),
         body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -58,150 +52,16 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                 children: [
                   CircleAvatar(
                     radius: 40,
-                    backgroundImage: AssetImage('assets/author.png'),
-=======
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 40,
-                  backgroundImage: AssetImage(AppAssetStrings.authorImage),
-                ),
-                SizedBox(width: 16),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildStat("2156", AppStrings.followers),
-                      _buildStat("560K", AppStrings.following),
-                      _buildStat("23", AppStrings.news),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-            Text(
-              AppStrings.authorName,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8),
-            Text(
-              AppStrings.authorDescription,
-              style: TextStyle(fontSize: 14, color: AppColors.textColor),
-            ),
-            SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-                    builder: (context, state) {
-                      if (state is AuthorProfileLoading) {
-                        return Center(child: CircularProgressIndicator());
-                      } else if (state is AuthorProfileError) {
-                        return Center(
-                            child: Text(
-                                'Failed to load profile: ${state.message}'));
-                      } else if (state is AuthorProfileLoaded) {
-                        return OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: AppColors.primaryColor,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                          ),
-                          onPressed: () async {
-                            final websiteUrl = state.authorData['website'];
-                            if (websiteUrl != null && websiteUrl.isNotEmpty) {
-                              final uri = Uri.tryParse(websiteUrl);
-                              if (uri != null && await canLaunchUrl(uri)) {
-                                await launchUrl(uri,
-                                    mode: LaunchMode.externalApplication);
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(AppStrings.invalidUrl)),
-                                );
-                              }
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                    content: Text(AppStrings.websiteNotAvailable)),
-                              );
-                            }
-                          },
-                          child: Text(
-                            AppStrings.website,
-                            style: TextStyle(
-                              color: AppColors.primaryColor,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        );
-                      }
-                      return Center(child: Text(AppStrings.noDataAvailable));
-                    },
-                  ),
-                ),
-                SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      side: BorderSide(
-                        color: AppColors.primaryColor,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {
-                      Navigator.pushNamed(context, RoutesName.editprofilePage);
-                    },
-                    child: Text(
-                      AppStrings.editProfile,
-                      style: TextStyle(
-                        color: AppColors.backgroundColor,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-            DefaultTabController(
-              length: 2,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TabBar(
-                    labelColor: Theme.of(context).primaryColor,
-                    unselectedLabelColor: AppColors.lightGrey,
-                    indicatorColor: Theme.of(context).primaryColor,
-                    tabs: [
-                      Tab(text: AppStrings.news),
-                      Tab(text: AppStrings.recent),
-                    ],
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
+                    backgroundImage: AssetImage(AppAssetStrings.authorImage),
                   ),
                   SizedBox(width: 16),
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildStat("2156", "Followers"),
-                        _buildStat("560K", "Following"),
-                        _buildStat("23", "News"),
+                        _buildStat("2156", AppStrings.followers),
+                        _buildStat("560K", AppStrings.following),
+                        _buildStat("23", AppStrings.news),
                       ],
                     ),
                   ),
@@ -209,12 +69,12 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
               ),
               SizedBox(height: 16),
               Text(
-                "Wilson Franci",
+                AppStrings.authorName,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8),
               Text(
-                "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+                AppStrings.authorDescription,
                 style: TextStyle(fontSize: 14, color: AppColors.textColor),
               ),
               SizedBox(height: 16),
@@ -232,9 +92,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                         } else if (state is AuthorProfileLoaded) {
                           return OutlinedButton(
                             style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                color: AppColors.primaryColor,
-                              ),
+                              side: BorderSide(color: AppColors.primaryColor),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -249,19 +107,19 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                        content:
-                                            Text("Invalid or unreachable URL")),
+                                        content: Text(AppStrings.invalidUrl)),
                                   );
                                 }
                               } else {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                      content: Text("Website not available")),
+                                      content:
+                                          Text(AppStrings.websiteNotAvailable)),
                                 );
                               }
                             },
                             child: Text(
-                              "Website",
+                              AppStrings.website,
                               style: TextStyle(
                                 color: AppColors.primaryColor,
                                 fontWeight: FontWeight.bold,
@@ -269,11 +127,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                             ),
                           );
                         }
-<<<<<<< HEAD
-                        return Center(child: Text('No data available'));
-=======
-                        return Center(child: Text(AppStrings.noArticlesAvailable));
->>>>>>> a14ac6982e203076df8cdbe2bfc03de29c9ea0de
+                        return Center(child: Text(AppStrings.noDataAvailable));
                       },
                     ),
                   ),
@@ -282,9 +136,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         backgroundColor: AppColors.primaryColor,
-                        side: BorderSide(
-                          color: AppColors.primaryColor,
-                        ),
+                        side: BorderSide(color: AppColors.primaryColor),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -293,7 +145,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                         Navigator.pushNamed(context, RoutesName.editprofilePage);
                       },
                       child: Text(
-                        "EditProfile",
+                        AppStrings.editProfile,
                         style: TextStyle(
                           color: AppColors.backgroundColor,
                           fontWeight: FontWeight.bold,
@@ -314,8 +166,8 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                       unselectedLabelColor: AppColors.lightGrey,
                       indicatorColor: Theme.of(context).primaryColor,
                       tabs: [
-                        Tab(text: "News"),
-                        Tab(text: "Recent"),
+                        Tab(text: AppStrings.news),
+                        Tab(text: AppStrings.recent),
                       ],
                     ),
                     SizedBox(
@@ -336,7 +188,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                               ],
                             );
                           }
-                          return Center(child: Text('No articles available'));
+                          return Center(child: Text(AppStrings.noArticlesAvailable));
                         },
                       ),
                     ),

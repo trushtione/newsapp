@@ -1,9 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/create_news/create_news_bloc.dart';
-import 'package:news_app/features/presentation/blocs/create_news/create_news_event.dart';
-import 'package:news_app/features/presentation/blocs/create_news/create_news_state.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
@@ -18,11 +15,18 @@ class CreateNewsPage extends StatefulWidget {
 class _CreateNewsPageState extends State<CreateNewsPage> {
   late quill.QuillController _titleQuillController;
   late quill.QuillController _quillController;
+  late FocusNode _titleFocusNode;
+  late FocusNode _contentFocusNode;
+  bool _showToolbar = false;
+  bool _showAlignmentToolbar = false;
+
   String? _coverPhotoPath;
 
   @override
   void initState() {
     super.initState();
+    _titleFocusNode = FocusNode();
+    _contentFocusNode = FocusNode();
     _titleQuillController = quill.QuillController.basic();
     _quillController = quill.QuillController.basic();
     _titleQuillController.addListener(_onTextChanged);
@@ -31,6 +35,8 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
 
   @override
   void dispose() {
+    _titleFocusNode.dispose();
+    _contentFocusNode.dispose();
     _quillController.dispose();
     _titleQuillController.dispose();
     super.dispose();
@@ -153,6 +159,12 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
     }
   }
 
+  void _toggleAlignmentToolbar() {
+    setState(() {
+      _showAlignmentToolbar = !_showAlignmentToolbar;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CreateNewsBloc, CreateNewsState>(
@@ -200,8 +212,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 children: [
                   GestureDetector(
                     onTap: _showImageSourceBottomSheet,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(36, 8, 36, 0),
+                    child: AppPagePadding(
                       child: state.coverPhotoPath == null
                           ? DottedBorder(
                               borderType: BorderType.RRect,
@@ -267,7 +278,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 34.0),
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -288,13 +299,19 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                             ),
                           ),
                         ),
-                        Container(
-                          constraints: const BoxConstraints(
-                              minHeight: 20, maxHeight: 100),
-                          child: quill.QuillEditor(
-                            controller: _titleQuillController,
-                            scrollController: ScrollController(),
-                            focusNode: FocusNode(),
+                        GestureDetector(
+                          onTap: () {
+                            FocusScope.of(context)
+                                .requestFocus(_titleFocusNode);
+                          },
+                          child: Container(
+                            constraints: const BoxConstraints(
+                                minHeight: 20, maxHeight: 100),
+                            child: quill.QuillEditor(
+                              controller: _titleQuillController,
+                              scrollController: ScrollController(),
+                              focusNode: _titleFocusNode,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 1),
@@ -304,7 +321,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 34.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -334,7 +351,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               child: quill.QuillEditor(
                                 controller: _quillController,
                                 scrollController: ScrollController(),
-                                focusNode: FocusNode(),
+                                focusNode: _contentFocusNode,
                               ),
                             ),
                           ),
@@ -342,90 +359,92 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 16, bottom: 12),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Container(
-                        width: 300,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.textColor.withOpacity(0.1),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            IconButton(
-                              icon: const Text('B',
-                                  style:
-                                      TextStyle(fontWeight: FontWeight.bold)),
-                              onPressed: () {
-                                _titleQuillController
-                                    .formatSelection(quill.Attribute.bold);
-                                _quillController
-                                    .formatSelection(quill.Attribute.bold);
-                              },
-                            ),
-                            IconButton(
-                              icon: const Text('I',
-                                  style:
-                                      TextStyle(fontStyle: FontStyle.italic)),
-                              onPressed: () {
-                                _titleQuillController
-                                    .formatSelection(quill.Attribute.italic);
-                                _quillController
-                                    .formatSelection(quill.Attribute.italic);
-                              },
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.format_list_bulleted),
-                              onPressed: () => _quillController
-                                  .formatSelection(quill.Attribute.ul),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.format_list_numbered),
-                              onPressed: () => _quillController
-                                  .formatSelection(quill.Attribute.ol),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.link),
-                              onPressed: () async {
-                                String? url;
-                                url = await showDialog<String>(
-                                  context: context,
-                                  builder: (context) => AlertDialog(
-                                    title: const Text('Add Link'),
-                                    content: TextField(
-                                      autofocus: true,
-                                      decoration: const InputDecoration(
-                                          hintText: 'Enter URL'),
-                                      onChanged: (value) => url = value,
-                                    ),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () =>
-                                            Navigator.pop(context, url),
-                                        child: const Text('Add'),
+                  Visibility(
+                    visible: _showToolbar,
+                    child: AppPagePadding(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(
+                          width: 300,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(6),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.textColor.withOpacity(0.1),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              IconButton(
+                                icon: const Text('B',
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold)),
+                                onPressed: () {
+                                  _titleQuillController
+                                      .formatSelection(quill.Attribute.bold);
+                                  _quillController
+                                      .formatSelection(quill.Attribute.bold);
+                                },
+                              ),
+                              IconButton(
+                                icon: const Text('I',
+                                    style:
+                                        TextStyle(fontStyle: FontStyle.italic)),
+                                onPressed: () {
+                                  _titleQuillController
+                                      .formatSelection(quill.Attribute.italic);
+                                  _quillController
+                                      .formatSelection(quill.Attribute.italic);
+                                },
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.format_list_bulleted),
+                                onPressed: () => _quillController
+                                    .formatSelection(quill.Attribute.ul),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.format_list_numbered),
+                                onPressed: () => _quillController
+                                    .formatSelection(quill.Attribute.ol),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.link),
+                                onPressed: () async {
+                                  String? url;
+                                  url = await showDialog<String>(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: const Text('Add Link'),
+                                      content: TextField(
+                                        autofocus: true,
+                                        decoration: const InputDecoration(
+                                            hintText: 'Enter URL'),
+                                        onChanged: (value) => url = value,
                                       ),
-                                    ],
-                                  ),
-                                );
-                                if (url != null) {
-                                  _quillController.formatSelection(
-                                      quill.LinkAttribute(url));
-                                }
-                              },
-                            ),
-                          ],
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context, url),
+                                          child: const Text('Add'),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                  if (url != null) {
+                                    _quillController.formatSelection(
+                                        quill.LinkAttribute(url));
+                                  }
+                                },
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -434,60 +453,123 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
               ),
             ),
             bottomNavigationBar: SafeArea(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-                decoration: const BoxDecoration(
-                  border: Border(top: BorderSide(color: AppColors.lightGrey)),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          icon: Image.asset('assets/fonts.png'),
-                          onPressed: () {},
-                        ),
-                        IconButton(
-                          icon: Image.asset('assets/alignment.png'),
-                          onPressed: () {},
-                        ),
-                        IconButton(
-                          icon: Image.asset('assets/image.png'),
-                          onPressed: _showImageSourceBottomSheet,
-                        ),
-                        IconButton(
-                          icon: Image.asset('assets/threedots.png'),
-                          onPressed: () {},
-                        ),
-                      ],
+              child: Stack(
+                children: [
+                  AppPagePadding(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        border:
+                            Border(top: BorderSide(color: AppColors.lightGrey)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: Image.asset('assets/fonts.png'),
+                                onPressed: () {},
+                              ),
+                              IconButton(
+                                icon: Image.asset('assets/alignment.png'),
+                                onPressed: () {
+                                  _toggleAlignmentToolbar();
+                                  if (_showToolbar) {
+                                    setState(() => _showToolbar = false);
+                                  }
+                                },
+                              ),
+                              IconButton(
+                                icon: Image.asset('assets/image.png'),
+                                onPressed: _showImageSourceBottomSheet,
+                              ),
+                              IconButton(
+                                icon: Image.asset('assets/threedots.png'),
+                                onPressed: () {
+                                  setState(() {
+                                    _showToolbar = !_showToolbar;
+                                  });
+                                },
+                              ),
+                            ],
+                          ),
+                          ElevatedButton(
+                            onPressed: state.isPublishButtonEnabled
+                                ? () async {
+                                    await _uploadNewsToSupabase(
+                                      title: _titleQuillController.document
+                                          .toPlainText()
+                                          .trim(),
+                                      content: _quillController.document
+                                          .toPlainText(),
+                                      localImagePath: _coverPhotoPath,
+                                    );
+                                  }
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: state.isPublishButtonEnabled
+                                  ? AppColors.primaryColor
+                                  : AppColors.lightGrey,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: const Text(AppStrings.publish,
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.backgroundColor)),
+                          ),
+                        ],
+                      ),
                     ),
-                    ElevatedButton(
-                      onPressed: state.isPublishButtonEnabled
-                          ? () async {
-                              await _uploadNewsToSupabase(
-                                title: _titleQuillController.document
-                                    .toPlainText()
-                                    .trim(),
-                                content:
-                                    _quillController.document.toPlainText(),
-                                localImagePath: _coverPhotoPath,
-                              );
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: state.isPublishButtonEnabled
-                            ? AppColors.primaryColor
-                            : AppColors.lightGrey,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                  ),
+                  if (_showAlignmentToolbar)
+                    Positioned(
+                      bottom: kBottomNavigationBarHeight + 10,
+                      left: 100,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(6),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.format_align_left),
+                              onPressed: () {
+                                _quillController.formatSelection(
+                                    quill.Attribute.leftAlignment);
+                                setState(() => _showAlignmentToolbar = true);
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.format_align_center),
+                              onPressed: () {
+                                _quillController.formatSelection(
+                                    quill.Attribute.centerAlignment);
+                                setState(() => _showAlignmentToolbar = false);
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.format_align_right),
+                              onPressed: () {
+                                _quillController.formatSelection(
+                                    quill.Attribute.rightAlignment);
+                                setState(() => _showAlignmentToolbar = false);
+                              },
+                            ),
+                          ],
                         ),
                       ),
-                      child: const Text(AppStrings.publish,
-                          style: TextStyle(fontSize: 16, color: AppColors.backgroundColor)),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),
