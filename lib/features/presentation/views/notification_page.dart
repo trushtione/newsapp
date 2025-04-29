@@ -40,7 +40,7 @@ class _NotificationPageState extends State<NotificationPage> {
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 28.0),
+          padding: const EdgeInsets.only(left: 16.0),
           child: IconButton(
               icon: Icon(Icons.arrow_back, color: AppColors.textColor),
               onPressed: () {
@@ -84,7 +84,8 @@ class _NotificationPageState extends State<NotificationPage> {
             return Center(child: CircularProgressIndicator());
           } else if (state is NotificationLoaded) {
             return ListView.builder(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+              // padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+              padding: EdgeInsets.symmetric(horizontal: 24),
               physics: AlwaysScrollableScrollPhysics(),
               itemCount: state.notifications.length,
               itemBuilder: (context, index) {
@@ -98,79 +99,73 @@ class _NotificationPageState extends State<NotificationPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (isNewDate)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 0, 8),
-                        child: Text(
-                          date,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.subTextColor,
-                          ),
+                      Text(
+                        date,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.subTextColor,
                         ),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      child: Card(
-                        elevation: 2,
-                        color: AppColors.backgroundColor,
-                        child: ListTile(
-                          onTap: () {
-                            Navigator.pushNamed(
-                              context,
-                              RoutesName.newsScreen,
-                              arguments: notification,
-                            );
-                          },
-                          leading: CircleAvatar(
-                            radius: 24,
-                            backgroundColor: AppColors.backgroundColor,
-                            child: ClipOval(
-                              child: (notification.urlToImage != null &&
-                                      notification.urlToImage.isNotEmpty)
-                                  ? CachedNetworkImage(
-                                      imageUrl: notification.urlToImage,
-                                      fit: BoxFit.cover,
-                                      width: 48,
-                                      height: 48,
-                                      placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.article, size: 24),
-                                    )
-                                  : Icon(Icons.article, size: 24),
+                    Card(
+                      elevation: 2,
+                      color: AppColors.backgroundColor,
+                      child: ListTile(
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            RoutesName.newsScreen,
+                            arguments: notification,
+                          );
+                        },
+                        leading: CircleAvatar(
+                          radius: 24,
+                          backgroundColor: AppColors.backgroundColor,
+                          child: ClipOval(
+                            child: (notification.urlToImage != null &&
+                                    notification.urlToImage.isNotEmpty)
+                                ? CachedNetworkImage(
+                                    imageUrl: notification.urlToImage,
+                                    fit: BoxFit.cover,
+                                    width: 48,
+                                    height: 48,
+                                    placeholder: (context, url) =>
+                                        CircularProgressIndicator(),
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.article, size: 24),
+                                  )
+                                : Icon(Icons.article, size: 24),
+                          ),
+                        ),
+                        title: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                notification.source != null &&
+                                        notification.source.name != null
+                                    ? notification.source.name
+                                    : AppStrings.unknownSource,
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
-                          ),
-                          title: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  notification.source != null &&
-                                          notification.source.name != null
-                                      ? notification.source.name
-                                      : AppStrings.unknownSource,
-                                  style: TextStyle(fontWeight: FontWeight.bold),
+                            PopupMenuButton(
+                              onSelected: (value) {
+                                if (value == "delete") {
+                                  context
+                                      .read<NotificationBloc>()
+                                      .add(DeleteNotification(index));
+                                }
+                              },
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  value: "delete",
+                                  child: Text(AppStrings.delete),
                                 ),
-                              ),
-                              PopupMenuButton(
-                                onSelected: (value) {
-                                  if (value == "delete") {
-                                    context
-                                        .read<NotificationBloc>()
-                                        .add(DeleteNotification(index));
-                                  }
-                                },
-                                itemBuilder: (context) => [
-                                  PopupMenuItem(
-                                    value: "delete",
-                                    child: Text(AppStrings.delete),
-                                  ),
-                                ],
-                                icon: Icon(Icons.more_vert),
-                              ),
-                            ],
-                          ),
+                              ],
+                              icon: Icon(Icons.more_vert),
+                            ),
+                          ],
                         ),
                       ),
                     ),

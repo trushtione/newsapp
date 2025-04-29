@@ -31,20 +31,17 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
           centerTitle: true,
           title: Text(AppStrings.profile),
           actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 16.0),
-              child: IconButton(
-                icon: Image.asset(AppAssetStrings.settingsIcon,
-                    width: 25, height: 25, fit: BoxFit.cover),
-                onPressed: () {
-                  Navigator.pushNamed(context, RoutesName.settingsPage);
-                },
-              ),
+            IconButton(
+              icon: Image.asset(AppAssetStrings.settingsIcon,
+                  width: 25, height: 25, fit: BoxFit.cover),
+              onPressed: () {
+                Navigator.pushNamed(context, RoutesName.settingsPage);
+              },
             ),
           ],
         ),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          // padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -38,7 +38,7 @@ class LatestNewsPage extends StatelessWidget {
           backgroundColor: AppColors.backgroundColor,
           body: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(32, 24, 32, 8),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
