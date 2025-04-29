@@ -55,32 +55,7 @@ class BookmarkView extends StatelessWidget {
                   } else if (state is BookmarkLoaded) {
                     return AppPagePadding(
                       child: ListView.builder(
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: CustomSearchBar(
-                  controller: searchController,
-                  onChanged: (query) {
-                    if (query.isEmpty) {
-                      context.read<BookmarkBloc>().add(FetchBookmarkedNews());
-                    } else {
-                      context.read<BookmarkBloc>().add(SearchBookmarkedNews(query));
-                    }
-                  },
-                ),
-              ),
-              Expanded(
-                child: BlocBuilder<BookmarkBloc, BookmarkState>(
-                  builder: (context, state) {
-                    if (state is BookmarkLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state is BookmarkLoaded) {
-                      return ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 0.0),
->>>>>>> 6d4e851833d68f778da3f70b75949c0f87483183
+        
                         itemCount: state.bookmarkedNews.length,
                         itemBuilder: (context, index) {
                           final news = state.bookmarkedNews[index];
@@ -105,7 +80,6 @@ class BookmarkView extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 

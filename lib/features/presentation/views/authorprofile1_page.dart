@@ -38,12 +38,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                   Navigator.pushNamed(context, RoutesName.settingsPage);
                 },
               ),
-            IconButton(
-              icon: Image.asset(AppAssetStrings.settingsIcon,
-                  width: 25, height: 25, fit: BoxFit.cover),
-              onPressed: () {
-                Navigator.pushNamed(context, RoutesName.settingsPage);
-              },
+            
             ),
           ],
         ),
