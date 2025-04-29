@@ -71,6 +71,8 @@ class _NewsScreenState extends State<NewsScreen> {
         ),
         body: SingleChildScrollView(
           child: AppPagePadding(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

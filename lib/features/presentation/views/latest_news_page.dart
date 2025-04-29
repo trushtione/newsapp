@@ -40,6 +40,8 @@ class LatestNewsPage extends StatelessWidget {
           backgroundColor: AppColors.backgroundColor,
           body: SafeArea(
             child: AppPagePadding(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -257,6 +259,6 @@ class LatestNewsPage extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
