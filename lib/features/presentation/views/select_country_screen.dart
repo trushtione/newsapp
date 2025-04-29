@@ -14,14 +14,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
   @override
   void initState() {
     super.initState();
-    final bloc = context.read<CountryBloc>();
-    final state = bloc.state;
-
-    if (state is! CountryLoaded || state.filteredCountries.isEmpty) {
-      bloc.add(FetchCountries());
-    } else if (state is CountrySaved) {
-      bloc.add(FilterCountries(''));
-    }
+    context.read<CountryBloc>().add(FetchCountries());
   }
 
   void filterCountries(String query) {
@@ -112,7 +105,9 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                       Navigator.pushNamed(
                         context,
                         RoutesName.chooseTopicsScreen,
-                      );
+                      ).then((_) {
+                        context.read<CountryBloc>().add(ResetCountryState());
+                      });
                     } else if (state is CountryError) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(state.message)),

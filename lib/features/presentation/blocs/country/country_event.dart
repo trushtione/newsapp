@@ -15,6 +15,9 @@ class FilterCountries extends CountryEvent {
   @override
   List<Object> get props => [query];
 }
+
+class ResetCountryState extends CountryEvent {}
+
 class SaveSelectedCountry extends CountryEvent {
   final String countryName;
   final String uid;
