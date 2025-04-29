@@ -1,4 +1,3 @@
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class NotificationPage extends StatefulWidget {
@@ -40,7 +39,7 @@ class _NotificationPageState extends State<NotificationPage> {
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 28.0),
+          padding: const EdgeInsets.only(left: 16.0),
           child: IconButton(
               icon: Icon(Icons.arrow_back, color: AppColors.textColor),
               onPressed: () {
@@ -72,35 +71,33 @@ class _NotificationPageState extends State<NotificationPage> {
               PopupMenuItem(value: "clear_all", child: Text(AppStrings.clearAll)),
             ],
             icon: Padding(
-              padding: const EdgeInsets.only(right: 24.0),
+              padding: const EdgeInsets.only(right: 16.0),
               child: Icon(Icons.more_vert, color: AppColors.textColor),
             ),
           ),
         ],
       ),
-      body: BlocBuilder<NotificationBloc, NotificationState>(
-        builder: (context, state) {
-          if (state is NotificationLoading) {
-            return Center(child: CircularProgressIndicator());
-          } else if (state is NotificationLoaded) {
-            return ListView.builder(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
-              physics: AlwaysScrollableScrollPhysics(),
-              itemCount: state.notifications.length,
-              itemBuilder: (context, index) {
-                final notification = state.notifications[index];
-                final date = formatDate(notification.publishedAt);
-                bool isNewDate = index == 0 ||
-                    formatDate(state.notifications[index - 1].publishedAt) !=
-                        date;
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (isNewDate)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 0, 8),
-                        child: Text(
+      body: AppPagePadding(
+        child: BlocBuilder<NotificationBloc, NotificationState>(
+          builder: (context, state) {
+            if (state is NotificationLoading) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state is NotificationLoaded) {
+              return ListView.builder(
+                physics: AlwaysScrollableScrollPhysics(),
+                itemCount: state.notifications.length,
+                itemBuilder: (context, index) {
+                  final notification = state.notifications[index];
+                  final date = formatDate(notification.publishedAt);
+                  bool isNewDate = index == 0 ||
+                      formatDate(state.notifications[index - 1].publishedAt) !=
+                          date;
+        
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isNewDate)
+                        Text(
                           date,
                           style: TextStyle(
                             fontSize: 16,
@@ -108,10 +105,7 @@ class _NotificationPageState extends State<NotificationPage> {
                             color: AppColors.subTextColor,
                           ),
                         ),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      child: Card(
+                      Card(
                         elevation: 2,
                         color: AppColors.backgroundColor,
                         child: ListTile(
@@ -173,16 +167,16 @@ class _NotificationPageState extends State<NotificationPage> {
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
-            );
-          } else if (state is NotificationError) {
-            return Center(child: Text('${AppStrings.error}: ${state.message}'));
-          }
-          return Center(child: Text(AppStrings.noNotifications));
-        },
+                    ],
+                  );
+                },
+              );
+            } else if (state is NotificationError) {
+              return Center(child: Text('${AppStrings.error}: ${state.message}'));
+            }
+            return Center(child: Text(AppStrings.noNotifications));
+          },
+        ),
       ),
     );
   }

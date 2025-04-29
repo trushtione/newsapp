@@ -3,8 +3,6 @@ import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class AuthorProfilePage extends StatefulWidget {
   @override
@@ -32,7 +30,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
           title: Text(AppStrings.profile),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 16.0),
+              padding: const EdgeInsets.only(right: 2.0),
               child: IconButton(
                 icon: Image.asset(AppAssetStrings.settingsIcon,
                     width: 25, height: 25, fit: BoxFit.cover),
@@ -44,7 +42,6 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
           ],
         ),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

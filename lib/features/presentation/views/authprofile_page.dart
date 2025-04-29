@@ -2,8 +2,6 @@ import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
@@ -25,7 +23,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 24.0),
+          padding: const EdgeInsets.only(left: 16.0),
           child: IconButton(
             icon: Icon(Icons.arrow_back),
             onPressed: () {
@@ -53,7 +51,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               PopupMenuItem(value: AppStrings.help, child: Text(AppStrings.help)),
             ],
             icon: Padding(
-              padding: const EdgeInsets.only(right: 24.0),
+              padding: const EdgeInsets.only(right: 16.0),
               child: Icon(Icons.more_vert),
             ),
           ),
@@ -63,145 +61,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
         onRefresh: () async {
           context.read<AuthorProfileBloc>().add(FetchAuthorAndRecentNews());
         },
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 40,
-                    backgroundImage: AssetImage(AppAssetStrings.bbcNewsLogo),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        _buildStat(AppStrings.followerCount, AppStrings.followers),
-                        _buildStat(AppStrings.followingCount, AppStrings.following),
-                        _buildStat(AppStrings.newsCount, AppStrings.news),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16),
-              Text(
-                AppStrings.bbcNews,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 8),
-              Text(
-                AppStrings.bbcDescription,
-                style: TextStyle(fontSize: 14, color: AppColors.textColor),
-              ),
-              SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: isFollowing
-                            ? AppColors.primaryColor
-                            : AppColors.backgroundColor,
-                        side: BorderSide(
-                          color: AppColors.primaryColor,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          isFollowing = !isFollowing;
-                        });
-                      },
-                      child: Text(
-                        isFollowing ? AppStrings.following : AppStrings.follow,
-                        style: TextStyle(
-                          color: isFollowing
-                              ? AppColors.backgroundColor
-                              : AppColors.primaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-                      builder: (context, state) {
-                        if (state is AuthorProfileLoading) {
-                          return Center(child: CircularProgressIndicator());
-                        } else if (state is AuthorProfileError) {
-                          return Center(
-                              child: Text(
-                                  '${AppStrings.failedToLoadProfile} ${state.message}'));
-                        } else if (state is AuthorProfileLoaded) {
-                          return OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                color: AppColors.primaryColor,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                            onPressed: () async {
-                              final websiteUrl = state.authorData['website'];
-                              if (websiteUrl != null && websiteUrl.isNotEmpty) {
-                                final uri = Uri.tryParse(websiteUrl);
-                                if (uri != null && await canLaunchUrl(uri)) {
-                                  await launchUrl(uri,
-                                      mode: LaunchMode.externalApplication);
-                                } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content:
-                                            Text(AppStrings.invalidUrl)),
-                                  );
-                                }
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(AppStrings.websiteNotAvailable)),
-                                );
-                              }
-                            },
-                            child: Text(
-                              AppStrings.website,
-                              style: TextStyle(
-                                color: AppColors.primaryColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          );
-                        }
-                        return Center(child: Text(AppStrings.noDataAvailable));
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16),
-              DefaultTabController(
-                length: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: AppPagePadding(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    TabBar(
-                      labelColor: Theme.of(context).primaryColor,
-                      unselectedLabelColor: AppColors.lightGrey,
-                      indicatorColor: Theme.of(context).primaryColor,
-                      tabs: [
-                        Tab(text: AppStrings.news),
-                        Tab(text: AppStrings.recent),
-                      ],
+                    CircleAvatar(
+                      radius: 40,
+                      backgroundImage: AssetImage(AppAssetStrings.bbcNewsLogo),
                     ),
-                    SizedBox(
-                      height: 400,
+                    SizedBox(width: 16),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          _buildStat(AppStrings.followerCount, AppStrings.followers),
+                          _buildStat(AppStrings.followingCount, AppStrings.following),
+                          _buildStat(AppStrings.newsCount, AppStrings.news),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+                Text(
+                  AppStrings.bbcNews,
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  AppStrings.bbcDescription,
+                  style: TextStyle(fontSize: 14, color: AppColors.textColor),
+                ),
+                SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: isFollowing
+                              ? AppColors.primaryColor
+                              : AppColors.backgroundColor,
+                          side: BorderSide(
+                            color: AppColors.primaryColor,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            isFollowing = !isFollowing;
+                          });
+                        },
+                        child: Text(
+                          isFollowing ? AppStrings.following : AppStrings.follow,
+                          style: TextStyle(
+                            color: isFollowing
+                                ? AppColors.backgroundColor
+                                : AppColors.primaryColor,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
                       child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
                         builder: (context, state) {
                           if (state is AuthorProfileLoading) {
@@ -209,23 +136,95 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           } else if (state is AuthorProfileError) {
                             return Center(
                                 child: Text(
-                                    'Failed to load news: ${state.message}'));
+                                    '${AppStrings.failedToLoadProfile} ${state.message}'));
                           } else if (state is AuthorProfileLoaded) {
-                            return TabBarView(
-                              children: [
-                                _buildNewsTab(state.authorNews),
-                                _buildNewsTab(state.recentNews),
-                              ],
+                            return OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: AppColors.primaryColor,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                              ),
+                              onPressed: () async {
+                                final websiteUrl = state.authorData['website'];
+                                if (websiteUrl != null && websiteUrl.isNotEmpty) {
+                                  final uri = Uri.tryParse(websiteUrl);
+                                  if (uri != null && await canLaunchUrl(uri)) {
+                                    await launchUrl(uri,
+                                        mode: LaunchMode.externalApplication);
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                          content:
+                                              Text(AppStrings.invalidUrl)),
+                                    );
+                                  }
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(AppStrings.websiteNotAvailable)),
+                                  );
+                                }
+                              },
+                              child: Text(
+                                AppStrings.website,
+                                style: TextStyle(
+                                  color: AppColors.primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             );
                           }
-                          return Center(child: Text(AppStrings.noArticlesAvailable));
+                          return Center(child: Text(AppStrings.noDataAvailable));
                         },
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                SizedBox(height: 16),
+                DefaultTabController(
+                  length: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TabBar(
+                        labelColor: Theme.of(context).primaryColor,
+                        unselectedLabelColor: AppColors.lightGrey,
+                        indicatorColor: Theme.of(context).primaryColor,
+                        tabs: [
+                          Tab(text: AppStrings.news),
+                          Tab(text: AppStrings.recent),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 400,
+                        child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                          builder: (context, state) {
+                            if (state is AuthorProfileLoading) {
+                              return Center(child: CircularProgressIndicator());
+                            } else if (state is AuthorProfileError) {
+                              return Center(
+                                  child: Text(
+                                      'Failed to load news: ${state.message}'));
+                            } else if (state is AuthorProfileLoaded) {
+                              return TabBarView(
+                                children: [
+                                  _buildNewsTab(state.authorNews),
+                                  _buildNewsTab(state.recentNews),
+                                ],
+                              );
+                            }
+                            return Center(child: Text(AppStrings.noArticlesAvailable));
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

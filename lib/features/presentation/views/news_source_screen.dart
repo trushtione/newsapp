@@ -1,4 +1,3 @@
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class NewsSourceScreen extends StatefulWidget {
@@ -48,7 +47,9 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                 CustomSearchBar(
                   controller: _searchController,
                   onChanged: (value) {
-                    context.read<NewsSourceBloc>().add(FilterNewsSources(value));
+                    context
+                        .read<NewsSourceBloc>()
+                        .add(FilterNewsSources(value));
                   },
                 ),
                 const SizedBox(height: 16),
@@ -94,7 +95,14 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                                 SizedBox(height: 8.0),
                                 ElevatedButton(
                                   onPressed: () {
-                                    context.read<NewsSourceBloc>().add(ToggleFollow(source['name']));
+                                    final currentSearch =
+                                        _searchController.text;
+                                    final bloc = context.read<NewsSourceBloc>();
+                                    bloc.add(ToggleFollow(source['name']));
+                                    if (currentSearch.isNotEmpty) {
+                                      bloc.add(
+                                          FilterNewsSources(currentSearch));
+                                    }
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: source['isFollowing']
@@ -133,11 +141,11 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                   ),
                 ),
                 CustomButton(
-                  text: AppStrings.next,
-                  onPressed: () {
-                    Navigator.pushNamed(context, RoutesName.fillProfileScreen);
-                  }
-                ),
+                    text: AppStrings.next,
+                    onPressed: () {
+                      Navigator.pushNamed(
+                          context, RoutesName.fillProfileScreen);
+                    }),
               ],
             ),
           ),
@@ -146,4 +154,3 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
     );
   }
 }
-

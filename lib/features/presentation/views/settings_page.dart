@@ -1,5 +1,3 @@
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -43,83 +41,92 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         body: SafeArea(
-          child: AppPagePadding(
-            child: ListView(
-              children: [
-                ListTile(
-                  leading: Image.asset(
-                    AppAssetStrings.notificationIcon,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  title: Text(AppStrings.notification),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () {
-                    Navigator.pushReplacementNamed(
-                        context, RoutesName.notificationPage);
-                  },
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            children: [
+              ListTile(
+                leading: Image.asset(
+                  AppAssetStrings.notificationIcon,
+                  color: isDarkMode
+                      ? AppColors.backgroundColor
+                      : AppColors.textColor,
                 ),
-                ListTile(
-                  leading: Image.asset(
-                    AppAssetStrings.securityIcon,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  title: Text(AppStrings.security),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(AppStrings.comingSoon),
-                        duration: const Duration(seconds: 2),
-                      ),
-                    );
-                  },
+                title: Text(AppStrings.notification),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () {
+                  Navigator.pushNamed(
+                      context, RoutesName.notificationPage);
+                },
+              ),
+              ListTile(
+                leading: Image.asset(
+                  AppAssetStrings.securityIcon,
+                  color: isDarkMode
+                      ? AppColors.backgroundColor
+                      : AppColors.textColor,
                 ),
-                ListTile(
-                  leading: Image.asset(
-                    AppAssetStrings.helpIcon,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  title: Text(AppStrings.help),
-                  trailing: const Icon(Icons.arrow_forward_ios),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(AppStrings.comingSoon),
-                        duration: const Duration(seconds: 2),
-                      ),
-                    );
-                  },
+                title: Text(AppStrings.security),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: AppStrings.comingSoon,
+                    backgroundColor: AppColors.backgroundColor,
+                    textColor: AppColors.textColor,
+                  );
+                },
+              ),
+              ListTile(
+                leading: Image.asset(
+                  AppAssetStrings.helpIcon,
+                  color: isDarkMode
+                      ? AppColors.backgroundColor
+                      : AppColors.textColor,
                 ),
-                SwitchListTile(
-                  secondary: Image.asset(
-                    AppAssetStrings.darkModeIcon,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  title: Text(AppStrings.darkMode),
-                  value: isDarkMode,
-                  onChanged: (bool value) {
-                    setState(() {
-                      isDarkMode = value;
-                      if (isDarkMode) {
-                        ThemeMode.dark;
-                      } else {
-                        ThemeMode.light;
-                      }
-                    });
-                  },
+                title: Text(AppStrings.help),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: AppStrings.comingSoon,
+                    backgroundColor: AppColors.backgroundColor,
+                    textColor: AppColors.textColor,
+                  );
+                },
+              ),
+              SwitchListTile(
+                secondary: Image.asset(
+                  AppAssetStrings.darkModeIcon,
+                  color: isDarkMode
+                      ? AppColors.backgroundColor
+                      : AppColors.textColor,
                 ),
-                ListTile(
-                  leading: Image.asset(
-                    AppAssetStrings.logoutIcon,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  title: Text(AppStrings.logout),
-                  onTap: () {
-                    context.read<AuthBloc>().add(AuthLogoutRequested());
-                  },
+                title: Text(AppStrings.darkMode),
+                value: isDarkMode,
+                onChanged: (bool value) {
+                  setState(() {
+                    isDarkMode = value;
+                    if (isDarkMode) {
+                      ThemeMode.dark;
+                    } else {
+                      ThemeMode.light;
+                    }
+                  });
+                },
+              ),
+              ListTile(
+                leading: Image.asset(
+                  AppAssetStrings.logoutIcon,
+                  color: isDarkMode
+                      ? AppColors.backgroundColor
+                      : AppColors.textColor,
                 ),
-              ],
-            ),
+                title: Text(AppStrings.logout),
+                onTap: () {
+                  context.read<AuthBloc>().add(AuthLogoutRequested());
+                },
+              ),
+            ],
           ),
         ),
       ),

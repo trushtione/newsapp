@@ -1,6 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class BookmarkPage extends StatelessWidget {
   @override
@@ -37,8 +35,7 @@ class BookmarkView extends StatelessWidget {
         ),
         body: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+            AppPagePadding(
               child: CustomSearchBar(
                 controller: searchController,
                 onChanged: (query) {
@@ -56,13 +53,14 @@ class BookmarkView extends StatelessWidget {
                   if (state is BookmarkLoading) {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is BookmarkLoaded) {
-                    return ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      itemCount: state.bookmarkedNews.length,
-                      itemBuilder: (context, index) {
-                        final news = state.bookmarkedNews[index];
-                        return _buildBookmarkCard(context, news);
-                      },
+                    return AppPagePadding(
+                      child: ListView.builder(
+                        itemCount: state.bookmarkedNews.length,
+                        itemBuilder: (context, index) {
+                          final news = state.bookmarkedNews[index];
+                          return _buildBookmarkCard(context, news);
+                        },
+                      ),
                     );
                   } else if (state is BookmarkError) {
                     return Center(

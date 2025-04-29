@@ -1,7 +1,5 @@
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
-import 'package:share_plus/share_plus.dart';
 
 class TrendingNewsPage extends StatefulWidget {
   const TrendingNewsPage({super.key});
@@ -85,8 +83,7 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                 itemCount: articles.length,
                 itemBuilder: (context, index) {
                   var article = articles[index];
-                  return Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+                  return AppPagePadding(
                     child: GestureDetector(
                       onTap: () {
                         Navigator.push(

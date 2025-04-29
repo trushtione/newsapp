@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';

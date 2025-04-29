@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
+import 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_state.dart';
 import 'package:news_app/features/presentation/views/detailnews_page.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/core/app_strings/app_asset_strings.dart';
+
 
 class LatestNewsPage extends StatelessWidget {
   const LatestNewsPage({Key? key}) : super(key: key);
@@ -37,8 +39,7 @@ class LatestNewsPage extends StatelessWidget {
         child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
           body: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(32, 24, 32, 8),
+            child: AppPagePadding(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -65,14 +66,11 @@ class LatestNewsPage extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Padding(
-                        padding: EdgeInsets.only(left: 8),
-                        child: Text(
-                          AppStrings.latestNews,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
+                      Text(
+                        AppStrings.latestNews,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                       TextButton(
@@ -87,32 +85,29 @@ class LatestNewsPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: TabBar(
-                      isScrollable: true,
-                      indicatorPadding: EdgeInsets.zero,
-                      padding: EdgeInsets.zero,
-                      labelPadding: const EdgeInsets.only(right: 16),
-                      indicator: const BoxDecoration(),
-                      labelColor: AppColors.primaryColor,
-                      unselectedLabelColor: AppColors.darkGrey,
-                      labelStyle: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        height: 1.0,
-                      ),
-                      onTap: (index) => context
-                          .read<NewsBloc>()
-                          .add(ChangeCategory(categories[index])),
-                      tabs: categories
-                          .map(
-                            (category) => Tab(
-                              child: Text(category),
-                            ),
-                          )
-                          .toList(),
+                  TabBar(
+                    isScrollable: true,
+                    indicatorPadding: EdgeInsets.zero,
+                    padding: EdgeInsets.zero,
+                    labelPadding: const EdgeInsets.only(right: 16),
+                    indicator: const BoxDecoration(),
+                    labelColor: AppColors.primaryColor,
+                    unselectedLabelColor: AppColors.darkGrey,
+                    labelStyle: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                      height: 1.0,
                     ),
+                    onTap: (index) => context
+                        .read<NewsBloc>()
+                        .add(ChangeCategory(categories[index])),
+                    tabs: categories
+                        .map(
+                          (category) => Tab(
+                            child: Text(category),
+                          ),
+                        )
+                        .toList(),
                   ),
                   Expanded(
                     child: BlocBuilder<NewsBloc, NewsState>(
@@ -132,7 +127,7 @@ class LatestNewsPage extends StatelessWidget {
                               context.read<NewsBloc>().add(FetchLatestNews());
                             },
                             child: ListView.builder(
-                              padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
+                              padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
                               itemCount: filteredNews.length,
                               itemBuilder: (context, index) {
                                 final article = filteredNews[index];
@@ -148,7 +143,7 @@ class LatestNewsPage extends StatelessWidget {
                                   },
                                   child: Padding(
                                     padding:
-                                        const EdgeInsets.only(bottom: 20.0),
+                                        const EdgeInsets.only(bottom: 16.0),
                                     child: Row(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,

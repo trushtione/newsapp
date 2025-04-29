@@ -1,5 +1,3 @@
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -17,10 +15,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isPasswordVisible = false;
   bool isRememberMeChecked = false;
   bool isLoading = false;
-  final String passwordPattern =
-      r'^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
-  final String emailPattern =
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
 
   @override
   void initState() {
@@ -121,243 +115,260 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Stack(
             children: [
               LayoutBuilder(
-                builder: (context, constraints) => Container(
-                  padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 8.0),
-                  alignment: Alignment.center,
-                  child: SingleChildScrollView(
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(height: 40),
-                          const Text(
-                            AppStrings.hello,
-                            style: TextStyle(
-                              fontSize: 50,
-                              fontWeight: FontWeight.bold,
+                builder: (context, constraints) => AppPagePadding(
+                  child: Container(
+                    alignment: Alignment.center,
+                    child: SingleChildScrollView(
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 40),
+                            const Text(
+                              AppStrings.hello,
+                              style: TextStyle(
+                                fontSize: 50,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          const Text(
-                            AppStrings.again,
-                            style: TextStyle(
-                              fontSize: 40,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryColor,
+                            const Text(
+                              AppStrings.again,
+                              style: TextStyle(
+                                fontSize: 40,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryColor,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 10),
-                          const Text(
-                            AppStrings.welcomeBack,
-                            style: TextStyle(fontSize: 16, color: AppColors.textColor),
-                          ),
-                          const SizedBox(height: 10),
-                          const Text(
-                            AppStrings.beenMissed,
-                            style: TextStyle(fontSize: 16, color: AppColors.textColor),
-                          ),
-                          const SizedBox(height: 30),
-                          Row(
-                            children: [
-                              const Text(
-                                AppStrings.emailId,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: AppColors.textColor,
-                                ),
-                              ),
-                              Text(
-                                AppStrings.star,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: AppColors.errorColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 5),
-                          CustomTextField(
-                            controller: _emailidController,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return AppStrings.usernameEmpty;
-                              } else if (!RegExp(emailPattern).hasMatch(value)) {
-                                return AppStrings.invalidEmail;
-                              }
-                              return null;
-                            },
-                          ),
-                          const SizedBox(height: 20),
-                          Row(
-                            children: [
-                              const Text(
-                                AppStrings.password,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: AppColors.textColor,
-                                ),
-                              ),
-                              Text(
-                                AppStrings.star,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: AppColors.errorColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                          CustomTextField(
-                            controller: _passwordController,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return AppStrings.passwordEmpty;
-                              } else if (!RegExp(passwordPattern).hasMatch(value)) {
-                                return AppStrings.passwordValidation;
-                              }
-                              return null;
-                            },
-                            obscureText: !isPasswordVisible,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                isPasswordVisible
-                                    ? Icons.visibility
-                                    : Icons.visibility_off,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  isPasswordVisible = !isPasswordVisible;
-                                });
-                              },
+                            const SizedBox(height: 10),
+                            const Text(
+                              AppStrings.welcomeBack,
+                              style: TextStyle(
+                                  fontSize: 16, color: AppColors.textColor),
                             ),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  Checkbox(
-                                    value: isRememberMeChecked,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        isRememberMeChecked = value!;
-                                      });
-                                    },
-                                    activeColor: AppColors.primaryColor,
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    visualDensity: VisualDensity(horizontal: -4, vertical: -4),
-                                  ),
-                                  Text(AppStrings.rememberMe),
-                                ],
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pushNamed(context, RoutesName.forgotPasswordScreen);
-                                },
-                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                                child: Text(
-                                  AppStrings.forgotPassword,
-                                  style: TextStyle(color: AppColors.primaryColor),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          CustomButton(
-                            text: AppStrings.login,
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                context.read<AuthBloc>().add(
-                                      LoginSubmitted(
-                                        email: _emailidController.text.trim(),
-                                        password:
-                                            _passwordController.text.trim(),
-                                      ),
-                                    );
-                              }
-                            },
-                          ),
-                          const SizedBox(height: 20),
-                          const Center(child: Text(AppStrings.continueWith)),
-                          const SizedBox(height: 20),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              ElevatedButton(
-                                onPressed: () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(AppStrings.facebookComingSoon),
-                                      duration: Duration(seconds: 2),
-                                    ),
-                                  );
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.lightGrey,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 30,
-                                    vertical: 12,
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Image.asset(AppAssetStrings.facebookIcon, height: 24),
-                                    const SizedBox(width: 10),
-                                    Text(AppStrings.facebook,
-                                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
-                                  ],
-                                ),
-                              ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  context.read<AuthBloc>().add(GoogleSignInRequested());
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.lightGrey,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 30,
-                                    vertical: 12,
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Image.asset(AppAssetStrings.googleIcon, height: 24),
-                                    const SizedBox(width: 10),
-                                    Text(AppStrings.google,
-                                        style: TextStyle(fontSize: 16, color: AppColors.textColor)),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
+                            const SizedBox(height: 10),
+                            const Text(
+                              AppStrings.beenMissed,
+                              style: TextStyle(
+                                  fontSize: 16, color: AppColors.textColor),
+                            ),
+                            const SizedBox(height: 30),
+                            Row(
                               children: [
-                                Text(AppStrings.noAccount),
-                                GestureDetector(
-                                  onTap: () {
-                                    Navigator.pushReplacementNamed(context, RoutesName.signupScreen);
-                                  },
-                                  child: Text(
-                                    AppStrings.signUp,
-                                    style: TextStyle(
-                                      color: AppColors.primaryColor,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                const Text(
+                                  AppStrings.emailId,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.textColor,
+                                  ),
+                                ),
+                                Text(
+                                  AppStrings.star,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.errorColor,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 40),
-                        ],
+                            const SizedBox(height: 5),
+                            CustomTextField(
+                                controller: _emailidController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return AppStrings.emailEmpty;
+                                  } else if (!RegExp(RegexPatterns.emailPattern)
+                                      .hasMatch(value)) {
+                                    return AppStrings.invalidEmail;
+                                  }
+                                  return null;
+                                }),
+                            const SizedBox(height: 20),
+                            Row(
+                              children: [
+                                const Text(
+                                  AppStrings.password,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.textColor,
+                                  ),
+                                ),
+                                Text(
+                                  AppStrings.star,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.errorColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            CustomTextField(
+                              controller: _passwordController,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return AppStrings.passwordEmpty;
+                                } else if (!RegExp(
+                                        RegexPatterns.passwordPattern)
+                                    .hasMatch(value)) {
+                                  return AppStrings.passwordInvalid;
+                                }
+                                return null;
+                              },
+                              obscureText: !isPasswordVisible,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  isPasswordVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    isPasswordVisible = !isPasswordVisible;
+                                  });
+                                },
+                              ),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Checkbox(
+                                      value: isRememberMeChecked,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          isRememberMeChecked = value!;
+                                        });
+                                      },
+                                      activeColor: AppColors.primaryColor,
+                                      materialTapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      visualDensity: VisualDensity(
+                                          horizontal: -4, vertical: -4),
+                                    ),
+                                    Text(AppStrings.rememberMe),
+                                  ],
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pushNamed(context,
+                                        RoutesName.forgotPasswordScreen);
+                                  },
+                                  style: TextButton.styleFrom(
+                                      padding: EdgeInsets.zero),
+                                  child: Text(
+                                    AppStrings.forgotPassword,
+                                    style: TextStyle(
+                                        color: AppColors.primaryColor),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 20),
+                            CustomButton(
+                              text: AppStrings.login,
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  context.read<AuthBloc>().add(
+                                        LoginSubmitted(
+                                          email: _emailidController.text.trim(),
+                                          password:
+                                              _passwordController.text.trim(),
+                                        ),
+                                      );
+                                }
+                              },
+                            ),
+                            const SizedBox(height: 20),
+                            const Center(child: Text(AppStrings.continueWith)),
+                            const SizedBox(height: 20),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                ElevatedButton(
+                                  onPressed: () {
+                                    CustomSnackBar.show(
+                                      context: context,
+                                      message: AppStrings.comingSoon,
+                                    );
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.lightGrey,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 30,
+                                      vertical: 12,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Image.asset(AppAssetStrings.facebookIcon,
+                                          height: 24),
+                                      const SizedBox(width: 10),
+                                      Text(AppStrings.facebook,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: AppColors.textColor)),
+                                    ],
+                                  ),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    context
+                                        .read<AuthBloc>()
+                                        .add(GoogleSignInRequested());
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.lightGrey,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 30,
+                                      vertical: 12,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Image.asset(AppAssetStrings.googleIcon,
+                                          height: 24),
+                                      const SizedBox(width: 10),
+                                      Text(AppStrings.google,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: AppColors.textColor)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 20),
+                            Center(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(AppStrings.noAccount),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.pushReplacementNamed(
+                                          context, RoutesName.signupScreen);
+                                    },
+                                    child: Text(
+                                      AppStrings.signUp,
+                                      style: TextStyle(
+                                        color: AppColors.primaryColor,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 40),
+                          ],
+                        ),
                       ),
                     ),
                   ),

@@ -2,8 +2,6 @@ import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_event.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_state.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
 
 class CommentsPage extends StatefulWidget {
   @override
@@ -39,7 +37,7 @@ class _CommentsPageState extends State<CommentsPage> {
         appBar: AppBar(
           backgroundColor: AppColors.backgroundColor,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 24.0),
+            padding: const EdgeInsets.only(left: 12.0),
             child: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () {
@@ -50,38 +48,38 @@ class _CommentsPageState extends State<CommentsPage> {
           centerTitle: true,
           title: const Text(AppStrings.comments),
         ),
-        body: Column(
-          children: [
-            Expanded(
-              child: BlocBuilder<CommentsBloc, CommentsState>(
-                builder: (context, state) {
-                  if (state is CommentsLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  if (state is CommentsLoaded) {
-                    return ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-                      itemCount: state.comments.length,
-                      itemBuilder: (context, index) {
-                        final comment = state.comments[index];
-                        return CommentTile(
-                          comment: comment,
-                          onReplyTap: () => _activateReplyBox(comment['name']),
-                        );
-                      },
-                    );
-                  }
-                  if (state is CommentsError) {
-                    return Center(child: Text(state.error));
-                  }
-                  return const Center(child: Text(AppStrings.noComments));
-                },
+        body: AppPagePadding(
+          child: Column(
+            children: [
+              Expanded(
+                child: BlocBuilder<CommentsBloc, CommentsState>(
+                  builder: (context, state) {
+                    if (state is CommentsLoading) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (state is CommentsLoaded) {
+                      return AppPagePadding(
+                        child: ListView.builder(
+                          itemCount: state.comments.length,
+                          itemBuilder: (context, index) {
+                            final comment = state.comments[index];
+                            return CommentTile(
+                              comment: comment,
+                              onReplyTap: () => _activateReplyBox(comment['name']),
+                            );
+                          },
+                        ),
+                      );
+                    }
+                    if (state is CommentsError) {
+                      return Center(child: Text(state.error));
+                    }
+                    return const Center(child: Text(AppStrings.noComments));
+                  },
+                ),
               ),
-            ),
-            const Divider(),
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              const Divider(),
+              SafeArea(
                 child: Row(
                   children: [
                     Expanded(
@@ -118,8 +116,8 @@ class _CommentsPageState extends State<CommentsPage> {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -135,61 +133,49 @@ class CommentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 24, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 24,
-                backgroundImage:
-                    AssetImage(comment['image'] ?? AppAssetStrings.defaultImage),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                comment['name'],
-                style:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.only(left: 40.0),
-            child: Text(comment['comment']),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.only(left: 40.0),
-            child: Row(
-              children: [
-                const Icon(Icons.favorite,
-                    size: 16, color: AppColors.pinkColor),
-                const SizedBox(width: 4),
-                Text("${comment['likes']}",
-                    style: TextStyle(color: AppColors.lightGrey)),
-                const SizedBox(width: 16),
-                TextButton(
-                  onPressed: onReplyTap,
-                  child: Text(AppStrings.reply,
-                      style: const TextStyle(color: AppColors.primaryColor)),
-                ),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            CircleAvatar(
+              radius: 24,
+              backgroundImage:
+                  AssetImage(comment['image'] ?? AppAssetStrings.defaultImage),
             ),
-          ),
-          if (comment['replyingTo'] != null && comment['replyingTo'].isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(left: 40.0, top: 4.0),
-              child: Text(
-                "Replying to ${comment['replyingTo']}",
-                style: const TextStyle(color: Colors.blueGrey),
-              ),
+            const SizedBox(width: 12),
+            Text(
+              comment['name'],
+              style:
+                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
-          const Divider(),
-        ],
-      ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(comment['comment']),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            const Icon(Icons.favorite,
+                size: 16, color: AppColors.pinkColor),
+            const SizedBox(width: 4),
+            Text("${comment['likes']}",
+                style: TextStyle(color: AppColors.lightGrey)),
+            const SizedBox(width: 16),
+            TextButton(
+              onPressed: onReplyTap,
+              child: Text(AppStrings.reply,
+                  style: const TextStyle(color: AppColors.primaryColor)),
+            ),
+          ],
+        ),
+        if (comment['replyingTo'] != null && comment['replyingTo'].isNotEmpty)
+          Text(
+            "Replying to ${comment['replyingTo']}",
+            style: const TextStyle(color: Colors.blueGrey),
+          ),
+        const Divider(),
+      ],
     );
   }
 }

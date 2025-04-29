@@ -1,5 +1,4 @@
 import 'package:news_app/export.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
 
 class ExplorePage extends StatefulWidget {
   @override
@@ -35,7 +34,7 @@ class _ExplorePageState extends State<ExplorePage> {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(70),
         child: Padding(
-          padding: const EdgeInsets.only(left: 2, top: 16),
+          padding: const EdgeInsets.only(left: 8, top: 16),
           child: AppBar(
             backgroundColor: AppColors.backgroundColor,
             automaticallyImplyLeading: false,
@@ -171,50 +170,64 @@ class _ExplorePageState extends State<ExplorePage> {
                   arguments: news,
                 );
               },
-              child: Column(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  isTopic
-                      ? Image.asset(
-                          news.urlToImage,
-                          height: 120,
-                          width: 200,
-                          fit: BoxFit.cover,
-                        )
-                      : Image.network(
-                          news.urlToImage.isNotEmpty
-                              ? news.urlToImage
-                              : 'https://via.placeholder.com/150',
-                          height: 120,
-                          width: 200,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              height: 120,
-                              width: 200,
-                              color: Colors.grey,
-                              child: Icon(Icons.error, color: Colors.red),
-                            );
-                          },
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: isTopic
+                        ? Image.asset(
+                            news.urlToImage,
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.network(
+                            news.urlToImage.isNotEmpty
+                                ? news.urlToImage
+                                : 'https://via.placeholder.com/100',
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                height: 100,
+                                width: 100,
+                                color: Colors.grey,
+                                child: Icon(Icons.error, color: Colors.red),
+                              );
+                            },
+                          ),
+                  ),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          news.title,
+                          style: TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.bold),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                  SizedBox(height: 8),
-                  Text(
-                    news.title,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    news.source.name,
-                    style:
-                        TextStyle(fontSize: 12, color: AppColors.subTextColor),
-                  ),
-                  if (!isTopic && news.source.name.isNotEmpty)
-                    Text(
-                      news.source.name,
-                      style: TextStyle(
-                          fontSize: 12, color: AppColors.subTextColor),
+                        SizedBox(height: 4),
+                        Text(
+                          news.description ?? AppStrings.noDescriptionAvailable,
+                          style: TextStyle(
+                              fontSize: 13, color: AppColors.subTextColor),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          news.source.name,
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.subTextColor),
+                        ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),

@@ -1,8 +1,4 @@
-import 'package:news_app/core/app_strings/app_asset_strings.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
-import 'package:share_plus/share_plus.dart';
-
 class NewsScreen extends StatefulWidget {
   final NewsArticle article;
 
@@ -32,7 +28,7 @@ class _NewsScreenState extends State<NewsScreen> {
         appBar: AppBar(
           backgroundColor: AppColors.backgroundColor,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 18.0),
+            padding: const EdgeInsets.only(left: 8.0),
             child: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () => Navigator.pop(context),
@@ -49,7 +45,7 @@ class _NewsScreenState extends State<NewsScreen> {
               },
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 16.0),
+              padding: const EdgeInsets.only(right: 8.0),
               child: PopupMenuButton<String>(
                 icon: Image.asset(AppAssetStrings.three),
                 onSelected: (value) {
@@ -74,8 +70,7 @@ class _NewsScreenState extends State<NewsScreen> {
           ],
         ),
         body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(32, 0, 32, 0),
+          child: AppPagePadding(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -180,65 +175,66 @@ class _NewsScreenState extends State<NewsScreen> {
           ),
         ),
         bottomNavigationBar: SafeArea(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 12),
-            color: AppColors.backgroundColor,
-            child: Row(
-              children: [
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        setState(() => isLiked = !isLiked);
-                      },
-                      child: Column(
+          child: AppPagePadding(
+            child: Container(
+              color: AppColors.backgroundColor,
+              child: Row(
+                children: [
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          setState(() => isLiked = !isLiked);
+                        },
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                      isLiked ? AppAssetStrings.likeIconFilled : AppAssetStrings.likeIcon,
+                      width: 24,
+                      height: 24,
+                    ),
+                            const SizedBox(height: 6),
+                            Text(AppStrings.likeCount, style: TextStyle(fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 32),
+                      Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset(
-                    isLiked ? AppAssetStrings.likeIconFilled : AppAssetStrings.likeIcon,
-                    width: 24,
-                    height: 24,
-                  ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.pushNamed(
+                                  context, RoutesName.commentsPage);
+                            },
+                            child: Image.asset('assets/comment_icon.png',
+                                width: 24, height: 24),
+                          ),
                           const SizedBox(height: 6),
-                          Text(AppStrings.likeCount, style: TextStyle(fontSize: 12)),
+                          Text(AppStrings.commentCount, style: TextStyle(fontSize: 12)),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 32),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushNamed(
-                                context, RoutesName.commentsPage);
-                          },
-                          child: Image.asset('assets/comment_icon.png',
-                              width: 24, height: 24),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(AppStrings.commentCount, style: TextStyle(fontSize: 12)),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushReplacementNamed(
-                            context, RoutesName.bookmarkPage);
-                      },
-                      child: Image.asset('assets/bookmark_icon.png',
-                          width: 24, height: 24),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text('', style: TextStyle(fontSize: 12)),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  const Spacer(),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(
+                              context, RoutesName.bookmarkPage);
+                        },
+                        child: Image.asset('assets/bookmark_icon.png',
+                            width: 24, height: 24),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text('', style: TextStyle(fontSize: 12)),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

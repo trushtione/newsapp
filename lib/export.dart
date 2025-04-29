@@ -118,3 +118,7 @@ export 'package:news_app/features/presentation/blocs/create_news/create_news_sta
 export 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
 
 export 'package:news_app/core/app_strings/app_asset_strings.dart';
+export 'package:news_app/core/app_strings/app_strings.dart';
+export 'package:share_plus/share_plus.dart';
+export 'package:news_app/core/constants/custom_snackbar.dart';
+export 'package:news_app/core/constants/regex_patterns.dart';

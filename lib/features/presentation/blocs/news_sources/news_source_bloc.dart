@@ -22,6 +22,7 @@ class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
   ];
 
   List<Map<String, dynamic>> _allNewsSources = [];
+  String _currentQuery = '';
 
   NewsSourceBloc() : super(NewsSourceLoaded(newsSources: [])) {
     on<LoadNewsSources>(_onLoadNewsSources);
@@ -45,6 +46,7 @@ class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
 
   void _onFilterNewsSources(
       FilterNewsSources event, Emitter<NewsSourceState> emit) {
+        _currentQuery = event.query;
     final query = event.query.toLowerCase();
     final filteredList = _allNewsSources
         .where((source) => source['name'].toLowerCase().contains(query))
@@ -68,24 +70,33 @@ class NewsSourceBloc extends Bloc<NewsSourceEvent, NewsSourceState> {
         _allNewsSources[index]['isFollowing'],
       );
 
-      if (event.query != null && event.query!.isNotEmpty) {
-        add(FilterNewsSources(event.query!));
+      if (_currentQuery.isNotEmpty) {
+        add(FilterNewsSources(_currentQuery));
       } else {
         emit(NewsSourceLoaded(newsSources: List.from(_allNewsSources)));
       }
     }
   }
 
+
   Future<List<Map<String, dynamic>>> _getFollowStates() async {
-    final snapshot = await _firestore.collection('news_sources').get();
-    return snapshot.docs.map((doc) => doc.data()).toList();
+    try {
+      final snapshot = await _firestore.collection('news_sources').get();
+      return snapshot.docs.isEmpty
+          ? []
+          : snapshot.docs.map((doc) => doc.data()).toList();
+    } catch (e) {
+      return [];
+    }
   }
-
-  Future<void> _setFollowState(String sourceName, bool isFollowing) async {
-    await _firestore.collection('news_sources').doc(sourceName).set({
-  'name': sourceName,
-  'isFollowing': isFollowing,
-}, SetOptions(merge: true));
-
+ Future<void> _setFollowState(String sourceName, bool isFollowing) async {
+    try {
+      await _firestore.collection('news_sources').doc(sourceName).set({
+        'name': sourceName,
+        'isFollowing': isFollowing,
+      }, SetOptions(merge: true));
+    } catch (e) {
+      print('Error setting follow state: $e');
+    }
   }
 }

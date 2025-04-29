@@ -1,5 +1,4 @@
 import 'package:dotted_border/dotted_border.dart';
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -178,7 +177,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
               backgroundColor: AppColors.backgroundColor,
               title: const Text(AppStrings.createNews),
               leading: Padding(
-                padding: const EdgeInsets.only(left: 24.0),
+                padding: const EdgeInsets.only(left: 12.0),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () {
@@ -189,7 +188,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
               actions: [
                 PopupMenuButton<String>(
                   icon: Padding(
-                    padding: const EdgeInsets.only(right: 16.0),
+                    padding: const EdgeInsets.only(right: 8.0),
                     child: Icon(Icons.more_vert),
                   ),
                   onSelected: (value) {
@@ -454,6 +453,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
             ),
             bottomNavigationBar: SafeArea(
               child: Stack(
+                clipBehavior: Clip.none,
                 children: [
                   AppPagePadding(
                     child: Container(
@@ -471,14 +471,19 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                                 onPressed: () {},
                               ),
                               IconButton(
-                                icon: Image.asset('assets/alignment.png'),
-                                onPressed: () {
-                                  _toggleAlignmentToolbar();
-                                  if (_showToolbar) {
-                                    setState(() => _showToolbar = false);
-                                  }
-                                },
-                              ),
+                                  icon: Image.asset('assets/alignment.png'),
+                                  onPressed: () {
+                                    if (!_showAlignmentToolbar) {
+                                      setState(() {
+                                        _showAlignmentToolbar = true;
+                                        _showToolbar = false;
+                                      });
+                                    } else {
+                                      setState(() {
+                                        _showAlignmentToolbar = false;
+                                      });
+                                    }
+                                  }),
                               IconButton(
                                 icon: Image.asset('assets/image.png'),
                                 onPressed: _showImageSourceBottomSheet,
@@ -486,9 +491,16 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               IconButton(
                                 icon: Image.asset('assets/threedots.png'),
                                 onPressed: () {
-                                  setState(() {
-                                    _showToolbar = !_showToolbar;
-                                  });
+                                 if (!_showToolbar) {
+                                    setState(() {
+                                      _showToolbar = true;
+                                      _showAlignmentToolbar = false;
+                                    });
+                                  } else {
+                                    setState(() {
+                                      _showToolbar = false;
+                                    });
+                                  }
                                 },
                               ),
                             ],
@@ -530,7 +542,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(8),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.1),
@@ -542,15 +554,17 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                         child: Row(
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.format_align_left),
+                              icon: const Icon(Icons.format_align_left,
+                                  color: AppColors.textColor),
                               onPressed: () {
                                 _quillController.formatSelection(
                                     quill.Attribute.leftAlignment);
-                                setState(() => _showAlignmentToolbar = true);
+                                setState(() => _showAlignmentToolbar = false);
                               },
                             ),
                             IconButton(
-                              icon: const Icon(Icons.format_align_center),
+                              icon: const Icon(Icons.format_align_center,
+                                  color: AppColors.textColor),
                               onPressed: () {
                                 _quillController.formatSelection(
                                     quill.Attribute.centerAlignment);
@@ -558,7 +572,8 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               },
                             ),
                             IconButton(
-                              icon: const Icon(Icons.format_align_right),
+                              icon: const Icon(Icons.format_align_right,
+                                  color: AppColors.textColor),
                               onPressed: () {
                                 _quillController.formatSelection(
                                     quill.Attribute.rightAlignment);

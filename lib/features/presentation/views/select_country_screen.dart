@@ -1,4 +1,3 @@
-import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/export.dart';
 
 class SelectCountryScreen extends StatefulWidget {
