@@ -148,100 +148,63 @@ class LatestNewsPage extends StatelessWidget {
                                       ),
                                     );
                                   },
-                                  child: Padding(
-                                    padding:
-                                        const EdgeInsets.only(bottom: 16.0),
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 16),
                                     child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        if (article.urlToImage != null)
-                                          ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            child: article.urlToImage != null &&
-                                                    article
-                                                        .urlToImage!.isNotEmpty
-                                                ? Image.network(
-                                                    article.urlToImage!,
-                                                    width: 90,
-                                                    height: 90,
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                            error,
-                                                            stackTrace) =>
-                                                        const Icon(
-                                                            Icons.broken_image),
-                                                  )
-                                                : Container(
-                                                    width: 90,
-                                                    height: 90,
-                                                    color: Colors.grey[300],
-                                                    child: const Icon(Icons
-                                                        .image_not_supported),
-                                                  ),
-                                          ),
-                                        const SizedBox(width: 12),
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(8),
+                                          child: (article.urlToImage != null &&
+                                                  article.urlToImage!.isNotEmpty &&
+                                                  !(article.urlToImage!.contains('via.placeholder.com')))
+                                              ? Image.network(
+                                                  article.urlToImage!,
+                                                  width: 120,
+                                                  height: 100,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error, stackTrace) =>
+                                                      Container(
+                                                        width: 120,
+                                                        height: 100,
+                                                        color: Colors.grey[300],
+                                                        child: Icon(Icons.broken_image),
+                                                      ),
+                                                )
+                                              : Container(
+                                                  width: 120,
+                                                  height: 100,
+                                                  color: Colors.grey[300],
+                                                  child: Icon(Icons.image_not_supported),
+                                                ),
+                                        ),
+                                        SizedBox(width: 12),
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                article.category ?? '',
-                                                style: TextStyle(
-                                                  color: AppColors.primaryColor,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
                                                 article.title,
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.bold,
-                                                  color: AppColors.textColor,
                                                 ),
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
-                                              const SizedBox(height: 6),
-                                              Row(
-                                                children: [
-                                                  CircleAvatar(
-                                                    radius: 10,
-                                                    backgroundImage: AssetImage(
-                                                        'assets/bbc.png'),
-                                                  ),
-                                                  const SizedBox(width: 6),
-                                                  Text(
-                                                    article.source.name,
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      color:
-                                                          AppColors.lightGrey,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 10),
-                                                  const Icon(Icons.access_time,
-                                                      size: 14,
-                                                      color:
-                                                          AppColors.lightGrey),
-                                                  const SizedBox(width: 4),
-                                                  Text(
-                                                    '${article.publishedTime} ago',
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      color:
-                                                          AppColors.lightGrey,
-                                                    ),
-                                                  ),
-                                                ],
+                                              SizedBox(height: 4),
+                                              Text(
+                                                article.description ?? '',
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: Colors.grey[700],
+                                                  fontSize: 14,
+                                                ),
                                               ),
                                             ],
                                           ),
-                                        ),
+                                        )
                                       ],
                                     ),
                                   ),

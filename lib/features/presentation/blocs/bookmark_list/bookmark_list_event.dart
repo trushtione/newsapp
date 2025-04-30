@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:news_app/features/data/model/news_article_model.dart';
 
 abstract class BookmarkEvent extends Equatable {
   @override
@@ -13,4 +14,18 @@ class SearchBookmarkedNews extends BookmarkEvent {
 
   @override
   List<Object> get props => [query];
+}
+
+class AddBookmark extends BookmarkEvent {
+  final NewsArticle article;
+  AddBookmark(this.article);
+  @override
+  List<Object> get props => [article];
+}
+
+class RemoveBookmark extends BookmarkEvent {
+  final NewsArticle article;
+  RemoveBookmark(this.article);
+  @override
+  List<Object> get props => [article];
 }

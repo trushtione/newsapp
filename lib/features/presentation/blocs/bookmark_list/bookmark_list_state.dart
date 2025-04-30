@@ -10,7 +10,7 @@ class BookmarkInitial extends BookmarkState {}
 class BookmarkLoading extends BookmarkState {}
 
 class BookmarkLoaded extends BookmarkState {
-  final List<dynamic> bookmarkedNews;
+  final List<NewsArticle> bookmarkedNews;
   BookmarkLoaded(this.bookmarkedNews);
 
   @override

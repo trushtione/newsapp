@@ -221,13 +221,36 @@ class _NewsScreenState extends State<NewsScreen> {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(
-                            context, RoutesName.bookmarkPage);
+                    Builder(
+                      builder: (context) {
+                        final isBookmarked = context.select<BookmarkBloc, bool>((bloc) {
+                          final state = bloc.state;
+                          if (state is BookmarkLoaded) {
+                            return state.bookmarkedNews.contains(widget.article);
+                          }
+                          return false;
+                        });
+                        return GestureDetector(
+                          onTap: () {
+                            if (isBookmarked) {
+                              context.read<BookmarkBloc>().add(RemoveBookmark(widget.article));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Removed from bookmarks')),
+                              );
+                            } else {
+                              context.read<BookmarkBloc>().add(AddBookmark(widget.article));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Bookmarked!')),
+                              );
+                            }
+                          },
+                          child: Image.asset(
+                            isBookmarked ? 'assets/bookmark_icon.png' : 'assets/unbookmarked.png',
+                            width: 24,
+                            height: 24,
+                          ),
+                        );
                       },
-                      child: Image.asset('assets/bookmark_icon.png',
-                          width: 24, height: 24),
                     ),
                     const SizedBox(height: 6),
                     const Text('', style: TextStyle(fontSize: 12)),

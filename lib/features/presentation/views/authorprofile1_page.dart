@@ -129,7 +129,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                       },
                     ),
                   ),
-                  SizedBox(width: 8),
+                  SizedBox(width: 20),
                   Expanded(
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(

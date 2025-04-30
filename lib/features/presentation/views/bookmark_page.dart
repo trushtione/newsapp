@@ -3,10 +3,7 @@ import 'package:news_app/export.dart';
 class BookmarkPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => BookmarkBloc()..add(FetchBookmarkedNews()),
-      child: BookmarkView(),
-    );
+    return BookmarkView();
   }
 }
 
@@ -55,38 +52,36 @@ class BookmarkView extends StatelessWidget {
                   } else if (state is BookmarkLoaded) {
                     return AppPagePadding(
                       child: ListView.builder(
-        
                         itemCount: state.bookmarkedNews.length,
                         itemBuilder: (context, index) {
-                          final news = state.bookmarkedNews[index];
-                          return _buildBookmarkCard(context, news);
+                          final article = state.bookmarkedNews[index];
+                          return _buildBookmarkCard(context, article);
                         },
                       ),
-                      );
-                    } else if (state is BookmarkError) {
-                      return Center(
-                        child: Text(
-                          state.message,
-                          style: const TextStyle(fontSize: 18, color: Colors.red),
-                        ),
-                      );
-                    }
-                    return const Center(
-                      child: Text(AppStrings.noBookmarksAvailable),
                     );
-                  },
-                ),
+                  } else if (state is BookmarkError) {
+                    return Center(
+                      child: Text(
+                        state.message,
+                        style: const TextStyle(fontSize: 18, color: Colors.red),
+                      ),
+                    );
+                  }
+                  return const Center(
+                    child: Text(AppStrings.noBookmarksAvailable),
+                  );
+                },
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
     );
   }
 
-  Widget _buildBookmarkCard(BuildContext context, dynamic news) {
+  Widget _buildBookmarkCard(BuildContext context, NewsArticle article) {
     return GestureDetector(
       onTap: () {
-        NewsArticle article = NewsArticle.fromMap(news);
         Navigator.pushNamed(
           context,
           RoutesName.newsScreen,
@@ -100,62 +95,84 @@ class BookmarkView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0.0),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Container(
                 width: 100,
                 height: 100,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
-                  image: DecorationImage(
-                    image: NetworkImage(
-                      news['urlToImage'] ?? AppAssetStrings.placeholderImage,
-                    ),
-                    fit: BoxFit.cover,
-                  ),
+                  image: article.urlToImage.isNotEmpty
+                      ? DecorationImage(
+                          image: NetworkImage(article.urlToImage),
+                          fit: BoxFit.cover,
+                        )
+                      : null,
+                  color: article.urlToImage.isNotEmpty ? null : Colors.grey[300],
                 ),
+                child: article.urlToImage.isNotEmpty
+                    ? null
+                    : Icon(Icons.image_not_supported),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Text(
-                            news['source']['name'] ?? AppStrings.unknownSource,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                article.source.name,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
+                              ),
                             ),
-                          ),
+                            Text(
+                              article.publishedTime ?? '',
+                              style: TextStyle(fontSize: 12, color: Colors.grey),
+                            ),
+                          ],
                         ),
-                        const Text(
-                          '14m ago',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        const SizedBox(height: 8),
+                        Text(
+                          article.title,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      news['title'] ?? AppStrings.noTitleAvailable,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: IconButton(
-                        icon: const Icon(Icons.more_vert),
-                        onPressed: () {
-                          print('More options clicked');
-                        },
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        PopupMenuButton<String>(
+                          icon: const Icon(Icons.more_horiz),
+                          onSelected: (value) {
+                            if (value == 'remove') {
+                              context.read<BookmarkBloc>().add(RemoveBookmark(article));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Removed from bookmarks')),
+                              );
+                            }
+                          },
+                          itemBuilder: (context) => [
+                            const PopupMenuItem(
+                              value: 'remove',
+                              child: Text('Remove from bookmark'),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ],
                 ),

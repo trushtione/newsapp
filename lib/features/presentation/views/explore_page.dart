@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/views/topics_page.dart';
 
 class ExplorePage extends StatefulWidget {
   @override
@@ -59,8 +60,18 @@ class _ExplorePageState extends State<ExplorePage> {
               return SingleChildScrollView(
                 child: Column(
                   children: [
-                    _buildSectionHeader(AppStrings.topics),
-                    _buildTopicList(state.topicList),
+                    _buildSectionHeader(
+                      AppStrings.topics,
+                      onSeeAll: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TopicsPage(topics: state.topicList),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildTopicList(state.topicList.take(3).toList()),
                     _buildSectionHeader(AppStrings.popularTopics),
                     _buildNewsList(state.popularTopicNews, false),
                   ],
@@ -76,16 +87,25 @@ class _ExplorePageState extends State<ExplorePage> {
     );
   }
 
-  Widget _buildSectionHeader(String title) {
+  Widget _buildSectionHeader(String title, {VoidCallback? onSeeAll}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             title,
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
+          if (onSeeAll != null)
+            TextButton(
+              onPressed: onSeeAll,
+              child: Text('See All',
+                style: TextStyle(
+                  color: AppColors.textColor,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -182,21 +202,27 @@ class _ExplorePageState extends State<ExplorePage> {
                             width: 100,
                             fit: BoxFit.cover,
                           )
-                        : Image.network(
-                            news.urlToImage.isNotEmpty
-                                ? news.urlToImage
-                                : 'https://via.placeholder.com/100',
-                            height: 100,
-                            width: 100,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
+                        : (news.urlToImage.isNotEmpty && !news.urlToImage.contains('via.placeholder.com')
+                            ? Image.network(
+                                news.urlToImage,
+                                height: 100,
+                                width: 100,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    height: 100,
+                                    width: 100,
+                                    color: Colors.grey,
+                                    child: Icon(Icons.error, color: Colors.red),
+                                  );
+                                },
+                              )
+                            : Container(
                                 height: 100,
                                 width: 100,
                                 color: Colors.grey,
-                                child: Icon(Icons.error, color: Colors.red),
-                              );
-                            },
+                                child: Icon(Icons.image_not_supported),
+                              )
                           ),
                   ),
                   SizedBox(width: 12),

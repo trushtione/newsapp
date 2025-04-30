@@ -3,6 +3,7 @@ import 'package:news_app/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
+import 'package:google_fonts/google_fonts.dart';
 
 class CreateNewsPage extends StatefulWidget {
   const CreateNewsPage({Key? key}) : super(key: key);
@@ -20,6 +21,15 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
   bool _showAlignmentToolbar = false;
 
   String? _coverPhotoPath;
+
+  // Add a list of Google Fonts
+  final List<Map<String, String>> _fontFamilies = [
+    {'name': 'Roboto', 'value': 'Roboto'},
+    {'name': 'Lato', 'value': 'Lato'},
+    {'name': 'Montserrat', 'value': 'Montserrat'},
+    {'name': 'Open Sans', 'value': 'OpenSans'},
+    {'name': 'Oswald', 'value': 'Oswald'},
+  ];
 
   @override
   void initState() {
@@ -164,6 +174,40 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
     });
   }
 
+  void _showFontFamilyPicker() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+      ),
+      builder: (context) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Text('Select Font Family', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            ..._fontFamilies.map((font) => ListTile(
+                  title: Text(
+                    font['name']!,
+                    style: GoogleFonts.getFont(font['value']!),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    // Apply font family to selected text in content editor
+                    _quillController.formatSelection(
+                      quill.Attribute.fromKeyValue('font', font['value']!),
+                    );
+                  },
+                )),
+            const SizedBox(height: 16),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CreateNewsBloc, CreateNewsState>(
@@ -281,37 +325,38 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Visibility(
-                          visible: _titleQuillController.document.isEmpty() ||
-                              _titleQuillController.document
-                                  .toPlainText()
-                                  .trim()
-                                  .isEmpty,
-                          child: const Padding(
-                            padding: EdgeInsets.only(bottom: 1.0),
-                            child: Text(
-                              'News Title',
-                              style: TextStyle(
-                                color: AppColors.subTextColor,
-                                fontSize: 16,
+                        Stack(
+                          children: [
+                            Container(
+                              constraints: const BoxConstraints(minHeight: 20, maxHeight: 100),
+                              child: quill.QuillEditor(
+                                controller: _titleQuillController,
+                                scrollController: ScrollController(),
+                                focusNode: _titleFocusNode,
                               ),
                             ),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            FocusScope.of(context)
-                                .requestFocus(_titleFocusNode);
-                          },
-                          child: Container(
-                            constraints: const BoxConstraints(
-                                minHeight: 20, maxHeight: 100),
-                            child: quill.QuillEditor(
-                              controller: _titleQuillController,
-                              scrollController: ScrollController(),
-                              focusNode: _titleFocusNode,
-                            ),
-                          ),
+                            if (_titleQuillController.document.isEmpty() ||
+                                _titleQuillController.document.toPlainText().trim().isEmpty)
+                              Positioned.fill(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    FocusScope.of(context).requestFocus(_titleFocusNode);
+                                  },
+                                  child: Container(
+                                    alignment: Alignment.centerLeft,
+                                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                                    color: Colors.transparent,
+                                    child: const Text(
+                                      'News Title',
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                         const SizedBox(height: 1),
                         const Divider(color: AppColors.lightGrey),
@@ -321,39 +366,42 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Stack(
                         children: [
-                          Visibility(
-                            visible: _quillController.document.isEmpty() ||
-                                _quillController.document
-                                    .toPlainText()
-                                    .trim()
-                                    .isEmpty,
-                            child: const Padding(
-                              padding: EdgeInsets.only(bottom: 8.0),
-                              child: Text(
-                                'Add News/Article',
-                                style: TextStyle(
-                                  color: AppColors.subTextColor,
-                                  fontSize: 16,
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: quill.QuillEditor(
+                              controller: _quillController,
+                              scrollController: ScrollController(),
+                              focusNode: _contentFocusNode,
+                            ),
+                          ),
+                          if (_quillController.document.isEmpty() ||
+                              _quillController.document.toPlainText().trim().isEmpty)
+                            Positioned(
+                              left: 0,
+                              top: -2,
+                              child: GestureDetector(
+                                onTap: () {
+                                  FocusScope.of(context).requestFocus(_contentFocusNode);
+                                },
+                                child: Container(
+                                  color: Colors.transparent,
+                                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                                  alignment: Alignment.centerLeft,
+                                  child: const Text(
+                                    'Add News/Article',
+                                    style: TextStyle(
+                                      color: AppColors.subTextColor,
+                                      fontSize: 16,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          Expanded(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: quill.QuillEditor(
-                                controller: _quillController,
-                                scrollController: ScrollController(),
-                                focusNode: _contentFocusNode,
-                              ),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -468,7 +516,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                             children: [
                               IconButton(
                                 icon: Image.asset('assets/fonts.png'),
-                                onPressed: () {},
+                                onPressed: _showFontFamilyPicker,
                               ),
                               IconButton(
                                   icon: Image.asset('assets/alignment.png'),

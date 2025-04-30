@@ -49,6 +49,7 @@ dependencies:
   flutter_quill_extensions: ^11.0.0
   timeago: ^3.7.0
   uuid: ^4.5.1
+  google_fonts: ^6.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
