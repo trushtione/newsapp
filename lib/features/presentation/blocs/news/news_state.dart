@@ -27,26 +27,20 @@ class NewsLoaded extends NewsState {
 
   List<NewsArticle> get filteredTrendingNews {
     if (searchQuery.isEmpty) {
-      return trendingNews.where((article) =>
-          selectedCategory == 'All' || article.category == selectedCategory)
-          .toList();
+      return trendingNews;
     } else {
       return trendingNews.where((article) =>
-          article.title.toLowerCase().contains(searchQuery.toLowerCase()) &&
-          (selectedCategory == 'All' || article.category == selectedCategory))
+          article.title.toLowerCase().contains(searchQuery.toLowerCase()))
           .toList();
     }
   }
 
   List<NewsArticle> get filteredLatestNews {
     if (searchQuery.isEmpty) {
-      return latestNews.where((article) =>
-          selectedCategory == 'All' || article.category == selectedCategory)
-          .toList();
+      return latestNews;
     } else {
       return latestNews.where((article) =>
-          article.title.toLowerCase().contains(searchQuery.toLowerCase()) &&
-          (selectedCategory == 'All' || article.category == selectedCategory))
+          article.title.toLowerCase().contains(searchQuery.toLowerCase()))
           .toList();
     }
   }

@@ -50,6 +50,8 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
             child: PopupMenuButton<String>(
+              offset: const Offset(0, 60),
+              color: AppColors.backgroundColor,
               icon: const Icon(Icons.more_vert, color: AppColors.textColor),
               onSelected: (value) async {
                 switch (value) {

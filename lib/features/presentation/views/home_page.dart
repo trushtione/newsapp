@@ -475,7 +475,9 @@ class _HomePageState extends State<Homepage> {
 
     return GestureDetector(
       onTap: () {
-        context.read<NewsBloc>().add(ChangeCategory(label));
+        if (!isSelected) {
+          context.read<NewsBloc>().add(ChangeCategory(label));
+        }
       },
       child: Container(
         margin: EdgeInsets.only(right: 8),

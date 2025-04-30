@@ -39,55 +39,61 @@ class LatestNewsPage extends StatelessWidget {
         child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
           body: SafeArea(
-            child: AppPagePadding(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppPagePadding(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset(
-                        AppAssetStrings.kabarLogo,
-                        height: 35,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pushNamed(
-                              context, RoutesName.notificationPage);
-                        },
-                        child: Image.asset(
-                          AppAssetStrings.notificationIcon,
-                          height: 50,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        AppStrings.latestNews,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text(
-                          AppStrings.seeLess,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: AppColors.textColor,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Image.asset(
+                            AppAssetStrings.kabarLogo,
+                            height: 35,
                           ),
-                        ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.pushNamed(
+                                  context, RoutesName.notificationPage);
+                            },
+                            child: Image.asset(
+                              AppAssetStrings.notificationIcon,
+                              height: 50,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            AppStrings.latestNews,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text(
+                              AppStrings.seeLess,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: AppColors.textColor,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                  TabBar(
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: TabBar(
                     isScrollable: true,
                     indicatorPadding: EdgeInsets.zero,
                     padding: EdgeInsets.zero,
@@ -100,9 +106,10 @@ class LatestNewsPage extends StatelessWidget {
                       fontSize: 14,
                       height: 1.0,
                     ),
-                    onTap: (index) => context
-                        .read<NewsBloc>()
-                        .add(ChangeCategory(categories[index])),
+                    onTap: (index) {
+                      final category = categories[index];
+                      context.read<NewsBloc>().add(ChangeCategory(category));
+                    },
                     tabs: categories
                         .map(
                           (category) => Tab(
@@ -111,22 +118,20 @@ class LatestNewsPage extends StatelessWidget {
                         )
                         .toList(),
                   ),
-                  Expanded(
+                ),
+                Expanded(
+                  child: AppPagePadding(
                     child: BlocBuilder<NewsBloc, NewsState>(
                       builder: (context, state) {
                         if (state is NewsLoading) {
                           return const Center(
                               child: CircularProgressIndicator());
                         } else if (state is NewsLoaded) {
-                          final filteredNews =
-                              state.latestNews.where((article) {
-                            return state.selectedCategory == 'All' ||
-                                article.category == state.selectedCategory;
-                          }).toList();
-
+                          final filteredNews = state.latestNews;
                           return RefreshIndicator(
                             onRefresh: () async {
-                              context.read<NewsBloc>().add(FetchLatestNews());
+                              final selectedCategory = (state as NewsLoaded).selectedCategory;
+                              context.read<NewsBloc>().add(FetchLatestNews(category: selectedCategory));
                             },
                             child: ListView.builder(
                               padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
@@ -253,12 +258,12 @@ class LatestNewsPage extends StatelessWidget {
                       },
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
       ),
-    ));
+    );
   }
 }

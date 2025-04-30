@@ -19,8 +19,16 @@ class NewsRepositoryImpl implements NewsRepository {
   }
 
   @override
-  Future<List<NewsArticle>> fetchLatestNews() async {
-    final response = await http.get(Uri.parse('$latestUrl$apiKey'));
+  Future<List<NewsArticle>> fetchLatestNews({String? category}) async {
+    String url = 'https://newsapi.org/v2/top-headlines?country=us';
+    if (category != null && category.toLowerCase() != 'all') {
+      url += '&category=${category.toLowerCase()}';
+    }
+    url += '&apiKey=$apiKey';
+
+    print('Fetching category news from: $url');
+    final response = await http.get(Uri.parse(url));
+    print('API response: ${response.body}'); 
 
     if (response.statusCode == 200) {
       return NewsArticle.fromJsonList(response.body);

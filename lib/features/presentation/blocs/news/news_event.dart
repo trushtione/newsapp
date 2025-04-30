@@ -9,12 +9,19 @@ abstract class NewsEvent extends Equatable {
 
 class FetchTrendingNews extends NewsEvent {}
 
-class FetchLatestNews extends NewsEvent {}
+class FetchLatestNews extends NewsEvent {
+  final String? category;
+  const FetchLatestNews({this.category});
+  @override
+  List<Object> get props => [category ?? 'all'];
+}
+
 class ChangeCategory extends NewsEvent {
   final String category;
 
   ChangeCategory(this.category);
 }
+
 class UpdateSelectedCategory extends NewsEvent {
   final String category;
 
@@ -23,6 +30,7 @@ class UpdateSelectedCategory extends NewsEvent {
   @override
   List<Object> get props => [category];
 }
+
 class SearchNews extends NewsEvent {
   final String query;
 

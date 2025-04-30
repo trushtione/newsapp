@@ -42,7 +42,7 @@ class NewsArticle {
       title: json['title']?.toString() ?? 'No Title',
       description: json['description']?.toString() ?? 'No Description',
       url: json['url']?.toString() ?? '',
-      urlToImage: json['urlToImage']?.toString() ?? '',
+      urlToImage: (json['image'] ?? json['urlToImage'])?.toString() ?? '',
       publishedAt: json['publishedAt']?.toString() ?? '',
       source: NewsSource.fromJson(
         json['source'] is Map<String, dynamic>

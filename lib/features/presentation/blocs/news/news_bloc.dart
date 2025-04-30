@@ -28,28 +28,33 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
     emit(NewsLoading());
     try {
       final trendingNews = await newsRepository.fetchTrendingNews();
-      final latestNews = await newsRepository.fetchLatestNews();
-      emit(NewsLoaded(trendingNews: trendingNews, latestNews: latestNews));
+      final latestNews = await newsRepository.fetchLatestNews(category: event.category);
+      emit(NewsLoaded(trendingNews: trendingNews, latestNews: latestNews, selectedCategory: event.category ?? 'All'));
     } catch (e) {
       emit(NewsError(message: e.toString()));
     }
   }
-  void _onChangeCategory(ChangeCategory event, Emitter<NewsState> emit) {
-  if (state is NewsLoaded) {
-    final currentState = state as NewsLoaded;
-    emit(currentState.copyWith(selectedCategory: event.category));
+
+  void _onChangeCategory(ChangeCategory event, Emitter<NewsState> emit) async {
+    try {
+      final trendingNews = await newsRepository.fetchTrendingNews();
+      final latestNews = await newsRepository.fetchLatestNews(category: event.category);
+      emit(NewsLoaded(
+        trendingNews: trendingNews,
+        latestNews: latestNews,
+        selectedCategory: event.category,
+      ));
+    } catch (e) {
+      emit(NewsError(message: e.toString()));
+    }
   }
-}
 
-
-void _onSearchNews(SearchNews event, Emitter<NewsState> emit) {
-  if (state is NewsLoaded) {
-    final currentState = state as NewsLoaded;
-    emit(currentState.copyWith(
-      searchQuery: event.query,
-    ));
+  void _onSearchNews(SearchNews event, Emitter<NewsState> emit) {
+    if (state is NewsLoaded) {
+      final currentState = state as NewsLoaded;
+      emit(currentState.copyWith(
+        searchQuery: event.query,
+      ));
+    }
   }
-}
-
-
 }
