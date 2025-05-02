@@ -61,6 +61,16 @@ flutter:
   assets:
     - assets/
     - assets/countries.json
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/Lato-Regular.ttf
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
 
 flutter_native_splash:
   color: "#FFFFFF"

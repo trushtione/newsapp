@@ -9,7 +9,6 @@ import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list
 
 
 class BookmarkBloc extends Bloc<BookmarkEvent, BookmarkState> {
-  // In-memory list of bookmarks
   final List<NewsArticle> _bookmarkedArticles = [];
 
   BookmarkBloc() : super(BookmarkInitial()) {

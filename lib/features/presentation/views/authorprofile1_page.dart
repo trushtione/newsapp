@@ -1,7 +1,5 @@
 import 'package:news_app/core/app_strings/app_keys.dart';
 import 'package:news_app/export.dart';
-import 'package:news_app/features/presentation/blocs/author/author_event.dart';
-import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AuthorProfilePage extends StatefulWidget {
@@ -42,7 +40,8 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
             ),
           ],
         ),
-        body: SingleChildScrollView(
+        body: DefaultTabController(
+          length: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -154,43 +153,32 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                 ],
               ),
               SizedBox(height: 16),
-              DefaultTabController(
-                length: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TabBar(
-                      labelColor: Theme.of(context).primaryColor,
-                      unselectedLabelColor: AppColors.lightGrey,
-                      indicatorColor: Theme.of(context).primaryColor,
-                      tabs: [
-                        Tab(text: AppStrings.news),
-                        Tab(text: AppStrings.recent),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 400,
-                      child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
-                        builder: (context, state) {
-                          if (state is AuthorProfileLoading) {
-                            return Center(child: CircularProgressIndicator());
-                          } else if (state is AuthorProfileError) {
-                            return Center(
-                                child: Text(
-                                    'Failed to load news: ${state.message}'));
-                          } else if (state is AuthorProfileLoaded) {
-                            return TabBarView(
-                              children: [
-                                _buildNewsTab(state.authorNews),
-                                _buildNewsTab(state.recentNews),
-                              ],
-                            );
-                          }
-                          return Center(child: Text(AppStrings.noArticlesAvailable));
-                        },
-                      ),
-                    ),
-                  ],
+              TabBar(
+                labelColor: Theme.of(context).primaryColor,
+                unselectedLabelColor: AppColors.lightGrey,
+                indicatorColor: Theme.of(context).primaryColor,
+                tabs: [
+                  Tab(text: AppStrings.news),
+                  Tab(text: AppStrings.recent),
+                ],
+              ),
+              Expanded(
+                child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
+                  builder: (context, state) {
+                    if (state is AuthorProfileLoading) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is AuthorProfileError) {
+                      return Center(child: Text('Failed to load news: \\${state.message}'));
+                    } else if (state is AuthorProfileLoaded) {
+                      return TabBarView(
+                        children: [
+                          _buildNewsTab(state.authorNews),
+                          _buildNewsTab(state.recentNews),
+                        ],
+                      );
+                    }
+                    return Center(child: Text(AppStrings.noArticlesAvailable));
+                  },
                 ),
               ),
             ],
@@ -229,23 +217,122 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
       return ListView.builder(
         key: PageStorageKey<String>(AppKeys.authorNewsList),
         itemCount: articles.length,
+        padding: const EdgeInsets.symmetric(vertical: 8),
         itemBuilder: (context, index) {
           final article = articles[index];
-          return ListTile(
-            key: ValueKey(article['id'] ?? index),
-            leading: article['urlToImage'] != null
-                ? Image.network(article['urlToImage'],
-                    width: 80, height: 80, fit: BoxFit.cover)
-                : Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
-            title: Text(article['title'] ?? AppStrings.noTitle),
-            onTap: () {
-              final newsArticle = NewsArticle.fromMap(article);
-              Navigator.pushNamed(
-                context,
-                RoutesName.newsScreen,
-                arguments: newsArticle,
-              );
-            },
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: InkWell(
+              onTap: () {
+                final newsArticle = NewsArticle.fromMap(article);
+                Navigator.pushNamed(
+                  context,
+                  RoutesName.newsScreen,
+                  arguments: newsArticle,
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: article['urlToImage'] != null
+                          ? Image.network(
+                              article['urlToImage'],
+                              width: 120,
+                              height: 120,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  width: 120,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[300],
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Image.asset(
+                                    AppAssetStrings.authorImage,
+                                    fit: BoxFit.cover,
+                                  ),
+                                );
+                              },
+                            )
+                          : Container(
+                              width: 120,
+                              height: 120,
+                              color: Colors.grey[300],
+                              child: Image.asset(
+                                AppAssetStrings.authorImage,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: SizedBox(
+                        height: 120,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              article['category'] ?? 'News',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Expanded(
+                              child: Text(
+                                article['title'] ?? AppStrings.noTitle,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.3,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 12,
+                                  backgroundImage: AssetImage(AppAssetStrings.authorImage),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    AppStrings.authorName,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.more_horiz),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  iconSize: 20,
+                                  onPressed: () {},
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           );
         },
       );

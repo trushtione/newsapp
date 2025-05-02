@@ -29,6 +29,12 @@ class AuthorProfileRepository {
 
         List<dynamic> articles = data['articles'];
 
+        for (int i = 0; i < articles.length; i++) {
+          if (articles[i]['urlToImage'] == null || articles[i]['urlToImage'].toString().isEmpty) {
+            articles[i]['urlToImage'] = 'https://picsum.photos/400/300?random=$i';
+          }
+        }
+
         print("Fetched ${articles.length} articles");
         
         for (int i = 0; i < articles.length && i < 5; i++) {

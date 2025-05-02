@@ -3,8 +3,6 @@ import 'package:news_app/export.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
-import 'package:google_fonts/google_fonts.dart';
-
 class CreateNewsPage extends StatefulWidget {
   const CreateNewsPage({Key? key}) : super(key: key);
 
@@ -21,15 +19,6 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
   bool _showAlignmentToolbar = false;
 
   String? _coverPhotoPath;
-
-  // Add a list of Google Fonts
-  final List<Map<String, String>> _fontFamilies = [
-    {'name': 'Roboto', 'value': 'Roboto'},
-    {'name': 'Lato', 'value': 'Lato'},
-    {'name': 'Montserrat', 'value': 'Montserrat'},
-    {'name': 'Open Sans', 'value': 'OpenSans'},
-    {'name': 'Oswald', 'value': 'Oswald'},
-  ];
 
   @override
   void initState() {
@@ -177,33 +166,71 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
   void _showFontFamilyPicker() {
     showModalBottomSheet(
       context: context,
+      backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
       ),
       builder: (context) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Text('Select Font Family', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            ),
-            ..._fontFamilies.map((font) => ListTile(
-                  title: Text(
-                    font['name']!,
-                    style: GoogleFonts.getFont(font['value']!),
+        return Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(16.0),
+                child: Text(
+                  'Select Font',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      _buildFontTile(
+                        'Default',
+                        'Lorem ipsum dolor sit amet',
+                        const TextStyle(fontSize: 16),
+                      ),
+                      _buildFontTile(
+                        'Roboto',
+                        'Lorem ipsum dolor sit amet',
+                        TextStyle(fontFamily: 'Roboto', fontSize: 16),
+                      ),
+                      _buildFontTile(
+                        'Lato',
+                        'Lorem ipsum dolor sit amet',
+                        TextStyle(fontFamily: 'Lato', fontSize: 16),
+                      ),
+                      _buildFontTile(
+                        'Poppins',
+                        'Lorem ipsum dolor sit amet',
+                        TextStyle(fontFamily: 'Poppins', fontSize: 16),
+                      ),
+                    ],
                   ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    // Apply font family to selected text in content editor
-                    _quillController.formatSelection(
-                      quill.Attribute.fromKeyValue('font', font['value']!),
-                    );
-                  },
-                )),
-            const SizedBox(height: 16),
-          ],
+                ),
+              ),
+            ],
+          ),
         );
+      },
+    );
+  }
+
+  Widget _buildFontTile(String fontName, String sampleText, TextStyle style) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      title: Text(sampleText, style: style),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(fontName, style: const TextStyle(color: Colors.grey)),
+      ),
+      onTap: () {
+        _quillController.formatSelection(
+          quill.Attribute.fromKeyValue('font', fontName == 'Default' ? null : fontName),
+        );
+        Navigator.pop(context);
       },
     );
   }
