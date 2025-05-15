@@ -33,9 +33,9 @@ class _ExplorePageState extends State<ExplorePage> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(70),
+        preferredSize: Size.fromHeight(50), 
         child: Padding(
-          padding: const EdgeInsets.only(left: 8, top: 16),
+          padding: const EdgeInsets.only(left: 8, top: 8), 
           child: AppBar(
             backgroundColor: AppColors.backgroundColor,
             automaticallyImplyLeading: false,
@@ -71,7 +71,7 @@ class _ExplorePageState extends State<ExplorePage> {
                         );
                       },
                     ),
-                    _buildTopicList(state.topicList.take(3).toList()),
+                    _buildTopicList(state.topicList), // Removed .take(3).toList()
                     _buildSectionHeader(AppStrings.popularTopics),
                     _buildNewsList(state.popularTopicNews, false),
                   ],
@@ -89,7 +89,7 @@ class _ExplorePageState extends State<ExplorePage> {
 
   Widget _buildSectionHeader(String title, {VoidCallback? onSeeAll}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 4.0), // Reduced from 8.0
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

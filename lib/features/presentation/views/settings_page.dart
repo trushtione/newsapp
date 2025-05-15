@@ -51,7 +51,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ListTile(
                 leading: Image.asset(
                   AppAssetStrings.notificationIcon,
-                  color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                  color: isDarkMode ? Theme.of(context).scaffoldBackgroundColor : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
                 title: Text(AppStrings.notification),
                 trailing: const Icon(Icons.arrow_forward_ios),
@@ -63,7 +63,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ListTile(
                 leading: Image.asset(
                   AppAssetStrings.securityIcon,
-                  color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                  color: isDarkMode ? Theme.of(context).colorScheme.background : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
                 title: Text(AppStrings.security),
                 trailing: const Icon(Icons.arrow_forward_ios),
@@ -77,7 +77,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ListTile(
                 leading: Image.asset(
                   AppAssetStrings.helpIcon,
-                  color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                  color: isDarkMode ? Theme.of(context).colorScheme.background : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
                 title: Text(AppStrings.help),
                 trailing: const Icon(Icons.arrow_forward_ios),
@@ -91,7 +91,7 @@ class _SettingsPageState extends State<SettingsPage> {
               SwitchListTile(
                 secondary: Image.asset(
                   AppAssetStrings.darkModeIcon,
-                  color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                  color: isDarkMode ? Theme.of(context).colorScheme.background : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
                 title: Text(AppStrings.darkMode),
                 value: isDarkMode,
@@ -109,7 +109,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ListTile(
                 leading: Image.asset(
                   AppAssetStrings.logoutIcon,
-                  color: isDarkMode ? AppColors.backgroundColor : AppColors.textColor,
+                  color: isDarkMode ? Theme.of(context).colorScheme.background : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
                 title: Text(AppStrings.logout),
                 onTap: () {
