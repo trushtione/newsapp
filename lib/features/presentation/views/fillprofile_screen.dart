@@ -1,6 +1,7 @@
 import 'dart:io';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:news_app/config/routes/routes_name.dart';
@@ -10,7 +11,6 @@ import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
 import 'package:news_app/features/presentation/Widgets/custom_button.dart';
 import 'package:news_app/features/presentation/Widgets/custom_text_field.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FillProfileScreen extends StatefulWidget {
   const FillProfileScreen({Key? key}) : super(key: key);
@@ -85,7 +85,12 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
         if (data['profileImage'] != null &&
             data['profileImage'].toString().isNotEmpty) {
-          _imageFile = File(data['profileImage']);
+          final imageUrl = data['profileImage'].toString();
+          if (imageUrl.startsWith('http')) {
+            _imageFile = null;
+          } else if (File(imageUrl).existsSync()) {
+            _imageFile = File(imageUrl);
+          }
         }
       });
     } catch (e) {
@@ -107,24 +112,45 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   Future<String?> _uploadImage(File imageFile) async {
     try {
-      firebase_auth.User? user =
-          firebase_auth.FirebaseAuth.instance.currentUser;
+      final user = firebase_auth.FirebaseAuth.instance.currentUser;
       if (user == null) return null;
 
       final supabase = Supabase.instance.client;
-      String filePath = 'profile-images/${user.uid}.jpg';
-      final bytes = imageFile.readAsBytesSync();
-      final response = await supabase.storage
-          .from('profile-images')
-          .uploadBinary(filePath, bytes,
-              fileOptions:
-                  const FileOptions(cacheControl: '3600', upsert: true));
+      final fileName =
+          '${user.uid}_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      final filePath = 'profile-images/$fileName';
 
-      if (response.isNotEmpty) {
-        return supabase.storage.from('profile-images').getPublicUrl(filePath);
-      } else {
-        throw Exception("Upload failed: Empty response");
+      print('Uploading image to Supabase: $filePath');
+
+      await supabase.storage.from('profile-images').upload(filePath, imageFile,
+          fileOptions: const FileOptions(cacheControl: '3600', upsert: true));
+
+      final imageUrl =
+          supabase.storage.from('profile-images').getPublicUrl(filePath);
+      print('Generated Supabase public URL: $imageUrl');
+
+      if (imageUrl.isNotEmpty) {
+        try {
+          await user.updatePhotoURL(imageUrl);
+          await user.reload();
+          print('Updated Firebase Auth photoURL successfully');
+
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(user.uid)
+              .update({
+            'profileImage': imageUrl,
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+          print('Updated Firestore profile image successfully');
+
+          return imageUrl;
+        } catch (authError) {
+          print('Error updating auth/firestore: $authError');
+          return imageUrl;
+        }
       }
+      return null;
     } catch (e) {
       print("Image upload failed: $e");
       return null;
@@ -133,25 +159,65 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   void _submitProfile() async {
     if (_formKey.currentState!.validate()) {
-      firebase_auth.User? user =
-          firebase_auth.FirebaseAuth.instance.currentUser;
-      if (user != null) {
+      try {
+        setState(() {});
+        firebase_auth.User? user =
+            firebase_auth.FirebaseAuth.instance.currentUser;
+        if (user == null) return;
+
         String? imageUrl;
+
         if (_imageFile != null) {
+          print('Uploading new profile image...');
           imageUrl = await _uploadImage(_imageFile!);
+
+          if (imageUrl != null) {
+            print('Profile image uploaded successfully: $imageUrl');
+          } else {
+            print('Failed to upload profile image');
+          }
+        } else {
+          imageUrl = user.photoURL;
+          print('Using existing profile image: $imageUrl');
         }
 
-        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+        print('Saving user data to Firestore...');
+        final userData = {
           'username': _usernameController.text.trim(),
           'fullName': _fullNameController.text.trim(),
           'email': _emailController.text.trim(),
           'phone': _phoneController.text.trim(),
-          'profileImage': imageUrl ?? '',
           'bio': _bioController.text.trim(),
           'website': _websiteController.text.trim(),
-        }, SetOptions(merge: true));
+          'updatedAt': FieldValue.serverTimestamp(),
+        };
 
-        Navigator.pushReplacementNamed(context, RoutesName.congratulationsScreen);
+        if (imageUrl != null && imageUrl.isNotEmpty) {
+          userData['profileImage'] = imageUrl;
+        }
+
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user.uid)
+            .set(userData, SetOptions(merge: true));
+
+        print('Profile update complete. Navigating to congratulations screen.');
+        if (mounted) {
+          Navigator.pushReplacementNamed(
+              context, RoutesName.congratulationsScreen);
+        }
+      } catch (e) {
+        print('Error in _submitProfile: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+                content: Text('Failed to update profile: ${e.toString()}')),
+          );
+        }
+      } finally {
+        if (mounted) {
+          setState(() {});
+        }
       }
     }
   }
@@ -165,16 +231,21 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
         backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
           backgroundColor: AppColors.backgroundColor,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          surfaceTintColor: Colors.transparent,
           leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
-              onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back, color: AppColors.textColor),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: Text(
+            AppStrings.fillYourProfile,
+            style: const TextStyle(
+              color: AppColors.textColor,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
             ),
-          title: Text(AppStrings.fillYourProfile,
-              style: const TextStyle(
-                color: AppColors.textColor,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              )),
+          ),
           centerTitle: true,
         ),
         body: SafeArea(
@@ -190,10 +261,82 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                         children: [
                           CircleAvatar(
                             radius: 50,
-                            backgroundImage: _imageFile != null
-                                ? FileImage(_imageFile!)
-                                : AssetImage(AppAssetStrings.profileImage)
-                                    as ImageProvider,
+                            child: _imageFile != null
+                                ? ClipOval(
+                                    child: Image.file(
+                                      _imageFile!,
+                                      width: 100,
+                                      height: 100,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                : FutureBuilder<DocumentSnapshot>(
+                                    future: FirebaseFirestore.instance
+                                        .collection('users')
+                                        .doc(firebase_auth.FirebaseAuth.instance
+                                            .currentUser?.uid)
+                                        .get(),
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState ==
+                                          ConnectionState.waiting) {
+                                        return Image.asset(
+                                          AppAssetStrings.profileImage,
+                                          width: 100,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                        );
+                                      }
+
+                                      if (snapshot.hasError) {
+                                        return Image.asset(
+                                          AppAssetStrings.profileImage,
+                                          width: 100,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                        );
+                                      }
+
+                                      if (!snapshot.hasData ||
+                                          !snapshot.data!.exists) {
+                                        return Image.asset(
+                                          AppAssetStrings.profileImage,
+                                          width: 100,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                        );
+                                      }
+
+                                      final profileImage =
+                                          snapshot.data!.get('profileImage');
+                                      if (profileImage == null ||
+                                          profileImage.toString().isEmpty) {
+                                        return Image.asset(
+                                          AppAssetStrings.profileImage,
+                                          width: 100,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                        );
+                                      }
+
+                                      return ClipOval(
+                                        child: Image.network(
+                                          profileImage.toString(),
+                                          width: 100,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                            return Image.asset(
+                                              AppAssetStrings.profileImage,
+                                              width: 100,
+                                              height: 100,
+                                              fit: BoxFit.cover,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
                             backgroundColor: AppColors.lightGrey,
                           ),
                           Positioned(
@@ -207,30 +350,29 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
                                     onClosing: () {},
                                     builder: (context) {
                                       return Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            ListTile(
-                                              leading:
-                                                  const Icon(Icons.camera_alt),
-                                              title: Text(AppStrings.takePhoto),
-                                              onTap: () {
-                                                _pickImage(ImageSource.camera);
-                                                Navigator.pop(context);
-                                              },
-                                            ),
-                                            ListTile(
-                                              leading: const Icon(
-                                                  Icons.photo_album),
-                                              title: Text(
-                                                  AppStrings.chooseFromGallery),
-                                              onTap: () {
-                                                _pickImage(
-                                                    ImageSource.gallery);
-                                                Navigator.pop(context);
-                                              },
-                                            ),
-                                          ],
-                                        );
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ListTile(
+                                            leading:
+                                                const Icon(Icons.camera_alt),
+                                            title: Text(AppStrings.takePhoto),
+                                            onTap: () {
+                                              _pickImage(ImageSource.camera);
+                                              Navigator.pop(context);
+                                            },
+                                          ),
+                                          ListTile(
+                                            leading:
+                                                const Icon(Icons.photo_album),
+                                            title: Text(
+                                                AppStrings.chooseFromGallery),
+                                            onTap: () {
+                                              _pickImage(ImageSource.gallery);
+                                              Navigator.pop(context);
+                                            },
+                                          ),
+                                        ],
+                                      );
                                     },
                                   ),
                                 );
@@ -274,13 +416,12 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
           ),
         ),
         bottomNavigationBar: SafeArea(
-          child:AppPagePadding(
+          child: AppPagePadding(
             child: CustomButton(
-                text: AppStrings.next,
-                onPressed: _submitProfile,
-              ),
+              text: AppStrings.next,
+              onPressed: _submitProfile,
+            ),
           ),
-          
         ),
       ),
     );
@@ -321,15 +462,16 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   String? _validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) return AppStrings.fullNameEmpty;
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return AppStrings.fullNameInvalid;
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
+      return AppStrings.fullNameInvalid;
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) return AppStrings.emailEmpty;
     value = value.trim();
-    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(value)) 
-      return AppStrings.emailInvalid;
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+        .hasMatch(value)) return AppStrings.emailInvalid;
     return null;
   }
 
@@ -346,6 +488,31 @@ class _FillProfileScreenState extends State<FillProfileScreen> {
 
   String? _validateWebsite(String? value) {
     if (value == null || value.trim().isEmpty) return AppStrings.websiteEmpty;
+
+    final urlPattern = r'^(https?:\/\/)?'
+        r'?((([a-z\d]([a-z\d-]*[a-z\d])*)\.)+[a-z]{2,}|'
+        r'((\d{1,3}\.){3}\d{1,3}))'
+        r'(\:\d+)?(\/[-a-z\d%_.~+]*)*'
+        r'(\?[;&a-z\d%_.~+=-]*)?'
+        r'(\#[-a-z\d_]*)?\s*$';
+
+    final match = RegExp(urlPattern, caseSensitive: false).hasMatch(value);
+
+    if (!match) {
+      if (!value.contains('.')) {
+        return AppStrings.websiteInvalid;
+      }
+
+      if (!value.startsWith('http://') && !value.startsWith('https://')) {
+        final fixedUrl = 'https://$value';
+        if (RegExp(urlPattern, caseSensitive: false).hasMatch(fixedUrl)) {
+          return null;
+        }
+      }
+
+      return AppStrings.websiteInvalid;
+    }
+
     return null;
   }
 }

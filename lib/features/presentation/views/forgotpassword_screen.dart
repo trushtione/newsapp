@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'password_reset_success_screen.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -91,18 +92,38 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       const Spacer(),
                       BlocConsumer<AuthVerificationBloc, AuthVerificationState>(
                         listener: (context, state) {
+                          final input = _controller.text.trim();
                           if (state is AuthVerificationCodeSent) {
                             Navigator.pushNamed(
                               context,
                               RoutesName.verificationScreen,
                               arguments: {
                                 'verificationId': state.verificationId,
-                                'phoneNumber': _controller.text.toString(),
+                                'phoneNumber': input,
+                                'isEmail': false,
                               },
                             );
                           } else if (state is AuthVerificationSuccess) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(state.message)),
+                            Navigator.pushNamed(
+                              context,
+                              RoutesName.verificationScreen,
+                              arguments: mobileRegex.hasMatch(input)
+                                  ? {
+                                      'verificationId': state.verificationId,
+                                      'phoneNumber': input,
+                                      'isEmail': false,
+                                    }
+                                  : {
+                                      'email': input,
+                                      'isEmail': true,
+                                    },
+                            );
+                          } else if (state is PasswordResetEmailSent) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PasswordResetSuccessScreen(email: state.email),
+                              ),
                             );
                           } else if (state is AuthVerificationFailure) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -112,7 +133,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         },
                         builder: (context, state) {
                           if (state is AuthVerificationLoading) {
-                            return CircularProgressIndicator();
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
                           }
                           return CustomButton(
                             text: AppStrings.submit,

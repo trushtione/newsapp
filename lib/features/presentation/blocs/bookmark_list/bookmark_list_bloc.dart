@@ -1,39 +1,56 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:http/http.dart' as http;
 import 'package:news_app/features/data/model/news_article_model.dart';
-import 'dart:convert';
+import 'package:news_app/features/domain/repository/bookmark_repository.dart';
 
 import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_event.dart';
 import 'package:news_app/features/presentation/blocs/bookmark_list/bookmark_list_state.dart';
 
 
 class BookmarkBloc extends Bloc<BookmarkEvent, BookmarkState> {
-  final List<NewsArticle> _bookmarkedArticles = [];
+  final BookmarkRepository _bookmarkRepository;
+  List<NewsArticle> _bookmarkedArticles = [];
 
-  BookmarkBloc() : super(BookmarkInitial()) {
+  BookmarkBloc({required BookmarkRepository repository}) 
+      : _bookmarkRepository = repository, 
+        super(BookmarkInitial()) {
     on<FetchBookmarkedNews>(_onFetchBookmarkedNews);
     on<SearchBookmarkedNews>(_onSearchBookmarkedNews);
     on<AddBookmark>(_onAddBookmark);
     on<RemoveBookmark>(_onRemoveBookmark);
   }
 
-  void _onFetchBookmarkedNews(
+  Future<void> _onFetchBookmarkedNews(
       FetchBookmarkedNews event, Emitter<BookmarkState> emit) async {
     emit(BookmarkLoading());
-    emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
-  }
-
-  void _onAddBookmark(AddBookmark event, Emitter<BookmarkState> emit) {
-    if (!_bookmarkedArticles.any((a) => a.url == event.article.url)) {
-      _bookmarkedArticles.add(event.article);
+    try {
+      _bookmarkedArticles = await _bookmarkRepository.fetchBookmarks();
+      emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
+    } catch (e) {
+      emit(BookmarkError('Failed to load bookmarks'));
     }
-    emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
   }
 
-  void _onRemoveBookmark(RemoveBookmark event, Emitter<BookmarkState> emit) {
-    _bookmarkedArticles.removeWhere((a) => a.url == event.article.url);
-    emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
+  Future<void> _onAddBookmark(AddBookmark event, Emitter<BookmarkState> emit) async {
+    try {
+      if (!_bookmarkedArticles.any((a) => a.url == event.article.url)) {
+        await _bookmarkRepository.addBookmark(event.article);
+        _bookmarkedArticles = await _bookmarkRepository.fetchBookmarks();
+        emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
+      }
+    } catch (e) {
+      emit(BookmarkError('Failed to add bookmark'));
+    }
+  }
+
+  Future<void> _onRemoveBookmark(RemoveBookmark event, Emitter<BookmarkState> emit) async {
+    try {
+      await _bookmarkRepository.removeBookmark(event.article);
+      _bookmarkedArticles = await _bookmarkRepository.fetchBookmarks();
+      emit(BookmarkLoaded(List.from(_bookmarkedArticles)));
+    } catch (e) {
+      emit(BookmarkError('Failed to remove bookmark'));
+    }
   }
 
   void _onSearchBookmarkedNews(

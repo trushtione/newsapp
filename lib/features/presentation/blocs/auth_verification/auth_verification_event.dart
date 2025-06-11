@@ -7,30 +7,55 @@ abstract class AuthVerificationEvent extends Equatable {
 
 class SendVerificationCode extends AuthVerificationEvent {
   final String phoneNumber;
+
   SendVerificationCode(this.phoneNumber);
 
   @override
   List<Object?> get props => [phoneNumber];
 }
 
-class VerifyCode extends AuthVerificationEvent {
+class VerifyPhoneCode extends AuthVerificationEvent {
   final String verificationId;
-  final String smsCode;
-  VerifyCode(this.verificationId, this.smsCode);
+  final String code;
+
+  VerifyPhoneCode(this.verificationId, this.code);
 
   @override
-  List<Object?> get props => [verificationId];
+  List<Object?> get props => [verificationId, code];
 }
 
-class ResendCode extends AuthVerificationEvent {
+class ResendPhoneCode extends AuthVerificationEvent {
   final String phoneNumber;
-  ResendCode(this.phoneNumber);
+
+  ResendPhoneCode(this.phoneNumber);
 
   @override
   List<Object?> get props => [phoneNumber];
 }
+
+class SendEmailOtp extends AuthVerificationEvent {
+  final String email;
+
+  SendEmailOtp(this.email);
+
+  @override
+  List<Object?> get props => [email];
+}
+
+class VerifyEmailOtp extends AuthVerificationEvent {
+  final String otp;
+
+  VerifyEmailOtp(this.otp);
+
+  @override
+  List<Object?> get props => [otp];
+}
+
 class SendPasswordResetEmail extends AuthVerificationEvent {
   final String email;
 
   SendPasswordResetEmail(this.email);
+
+  @override
+  List<Object?> get props => [email];
 }

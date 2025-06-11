@@ -17,6 +17,8 @@ class _ResetPasswordPageState extends State<ResetPasswordScreen> {
   final String passwordPattern =
       r'^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>])(?=.*\d)[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$';
 
+  bool _isLoading = false;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

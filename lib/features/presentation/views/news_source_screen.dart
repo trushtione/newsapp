@@ -24,9 +24,12 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: AppColors.backgroundColor,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          surfaceTintColor: Colors.transparent,
           centerTitle: true,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.black),
+            icon: Icon(Icons.arrow_back, color: AppColors.textColor),
             onPressed: () {
               Navigator.pop(context);
             },

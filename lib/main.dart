@@ -2,15 +2,16 @@ import 'package:news_app/config/routes/routes.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
 import 'package:news_app/features/presentation/blocs/details/details_bloc.dart';
+import 'package:news_app/features/data/repository/bookmark_repository_impl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Supabase.initialize(
     url: 'https://idsfrcrrdlnkuoirclpm.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkc2ZyY3JyZGxua3VvaXJjbHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NTgxODIsImV4cCI6MjA1OTIzNDE4Mn0.SnXSDJQ7kZqTi7kZHJ8f77tR6tJb2hYnYA7r9K8IcC8', 
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlkc2ZyY3JyZGxua3VvaXJjbHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM2NTgxODIsImV4cCI6MjA1OTIzNDE4Mn0.SnXSDJQ7kZqTi7kZHJ8f77tR6tJb2hYnYA7r9K8IcC8',
   );
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool onboardingDone = prefs.getBool('onboarding_done') ?? false;
@@ -20,7 +21,7 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   final bool onboardingDone;
-  
+
   const MyApp({super.key, required this.onboardingDone});
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => RemoteArticleBloc()),
         BlocProvider(
-            create: (context) => BookmarkBloc()..add(FetchBookmarkedNews())),
+            create: (context) => BookmarkBloc(repository: BookmarkRepositoryImpl())..add(FetchBookmarkedNews())),
         BlocProvider(
             create: (context) => NewsBloc(newsRepository: newsRepository)),
         BlocProvider(
@@ -65,7 +66,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.system,
-        initialRoute:RoutesName.homepage,
+        initialRoute: RoutesName.splashScreen,
         onGenerateRoute: Routes.generateRoute,
       ),
     );

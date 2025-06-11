@@ -19,6 +19,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
   final TextEditingController _bioController = TextEditingController();
   final TextEditingController _websiteController = TextEditingController();
   File? _imageFile;
+  String? _profileImageUrl;
 
   @override
   void initState() {
@@ -45,10 +46,22 @@ class _EditProfilePageState extends State<EditprofilePage> {
     }
 
     try {
+      print('Loading profile for user: ${user.uid}');
+
+      if (user.photoURL != null && user.photoURL!.isNotEmpty) {
+        print('Found photoURL in Firebase Auth: ${user.photoURL}');
+        setState(() {
+          _profileImageUrl = user.photoURL;
+        });
+      } else {
+        print('No photoURL found in Firebase Auth');
+      }
+
       DocumentSnapshot userData = await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
           .get();
+
       if (!userData.exists) {
         print('Creating new user profile');
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
@@ -56,7 +69,7 @@ class _EditProfilePageState extends State<EditprofilePage> {
           'fullName': '',
           'email': user.email ?? '',
           'phone': '',
-          'profileImage': '',
+          'profileImage': _profileImageUrl ?? '',
           'bio': '',
           'website': '',
         });
@@ -73,9 +86,14 @@ class _EditProfilePageState extends State<EditprofilePage> {
         _bioController.text = data['bio']?.toString().trim() ?? '';
         _websiteController.text = data['website']?.toString().trim() ?? '';
 
-        if (data['profileImage'] != null &&
+        if ((_profileImageUrl == null || _profileImageUrl!.isEmpty) &&
+            data['profileImage'] != null &&
             data['profileImage'].toString().isNotEmpty) {
-          _imageFile = File(data['profileImage']);
+          print(
+              'Setting profile image from Firestore: ${data['profileImage']}');
+          _profileImageUrl = data['profileImage'].toString();
+        } else {
+          print('Using existing profile image: $_profileImageUrl');
         }
       });
     } catch (e) {
@@ -87,35 +105,66 @@ class _EditProfilePageState extends State<EditprofilePage> {
   }
 
   Future<void> _pickImage(ImageSource source) async {
-    final pickedFile = await ImagePicker().pickImage(source: source);
-    if (pickedFile != null) {
-      setState(() {
-        _imageFile = File(pickedFile.path);
-      });
+    try {
+      final pickedFile = await ImagePicker().pickImage(source: source);
+      if (pickedFile != null) {
+        setState(() {
+          _imageFile = File(pickedFile.path);
+
+          _profileImageUrl = null;
+        });
+      }
+    } catch (e) {
+      print('Error picking image: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to pick image: ${e.toString()}')),
+        );
+      }
     }
   }
 
   Future<String?> _uploadImage(File imageFile) async {
     try {
-      firebase_auth.User? user =
-          firebase_auth.FirebaseAuth.instance.currentUser;
+      final user = firebase_auth.FirebaseAuth.instance.currentUser;
       if (user == null) return null;
 
       final supabase = Supabase.instance.client;
-      String filePath = 'profile-images/${user.uid}.jpg';
-      final bytes = imageFile.readAsBytesSync();
-      final response = await supabase.storage
-          .from('profile-images')
-          .uploadBinary(
-              filePath, bytes,
-              fileOptions:
-                  const FileOptions(cacheControl: '3600', upsert: true));
+      final fileName =
+          '${user.uid}_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      final filePath = 'profile-images/$fileName';
 
-      if (response.isNotEmpty) {
-        return supabase.storage.from('profile-images').getPublicUrl(filePath);
-      } else {
-        throw Exception("Upload failed: Empty response");
+      print('Uploading image to Supabase: $filePath');
+
+      await supabase.storage.from('profile-images').upload(filePath, imageFile,
+          fileOptions: const FileOptions(cacheControl: '3600', upsert: true));
+
+      final imageUrl =
+          supabase.storage.from('profile-images').getPublicUrl(filePath);
+      print('Generated Supabase public URL: $imageUrl');
+
+      if (imageUrl.isNotEmpty) {
+        try {
+          await user.updatePhotoURL(imageUrl);
+          await user.reload();
+          print('Updated Firebase Auth photoURL successfully');
+
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(user.uid)
+              .update({
+            'profileImage': imageUrl,
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+          print('Updated Firestore profile image successfully');
+
+          return imageUrl;
+        } catch (authError) {
+          print('Error updating auth/firestore: $authError');
+          return imageUrl;
+        }
       }
+      return null;
     } catch (e) {
       print("Image upload failed: $e");
       return null;
@@ -124,24 +173,60 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   void _submitProfile() async {
     if (_formKey.currentState!.validate()) {
-      firebase_auth.User? user = FirebaseAuth.instance.currentUser;
-      if (user != null) {
-        String? imageUrl;
-        if (_imageFile != null) {
-          imageUrl = await _uploadImage(_imageFile!);
+      try {
+        final user = firebase_auth.FirebaseAuth.instance.currentUser;
+        if (user == null) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('User not authenticated')),
+            );
+          }
+          return;
         }
 
+        String? imageUrl = _profileImageUrl;
+
+        if (_imageFile != null) {
+          print('Uploading new profile image...');
+          imageUrl = await _uploadImage(_imageFile!);
+
+          if (imageUrl != null) {
+            print('Profile image uploaded successfully: $imageUrl');
+            setState(() {
+              _profileImageUrl = imageUrl;
+            });
+          } else {
+            print('Failed to upload profile image');
+          }
+        }
+
+        print('Saving profile data to Firestore...');
         await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-          'username': _usernameController.text,
-          'fullName': _fullNameController.text,
-          'email': user.email ?? '',
-          'phone': _phoneController.text,
-          'profileImage': imageUrl ?? '',
-          'bio': _bioController.text,
-          'website': _websiteController.text,
+          'username': _usernameController.text.trim(),
+          'fullName': _fullNameController.text.trim(),
+          'email': _emailController.text.trim(),
+          'phone': _phoneController.text.trim(),
+          'profileImage': _profileImageUrl ?? '',
+          'bio': _bioController.text.trim(),
+          'website': _websiteController.text.trim(),
+          'updatedAt': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
 
-        Navigator.pop(context);
+        print('Profile update complete');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Profile updated successfully')),
+          );
+          Navigator.pop(context);
+        }
+      } catch (e) {
+        print('Error updating profile: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+                content: Text('Failed to update profile: ${e.toString()}')),
+          );
+        }
       }
     }
   }
@@ -191,9 +276,95 @@ class _EditProfilePageState extends State<EditprofilePage> {
                       children: [
                         CircleAvatar(
                           radius: 50,
-                          backgroundImage: _imageFile != null
-                              ? FileImage(_imageFile!)
-                              : AssetImage('assets/Profile.png') as ImageProvider,
+                          child: _imageFile != null
+                              ? ClipOval(
+                                  child: Image.file(
+                                    _imageFile!,
+                                    width: 100,
+                                    height: 100,
+                                    fit: BoxFit.cover,
+                                  ),
+                                )
+                              : _profileImageUrl != null
+                                  ? ClipOval(
+                                      child: Image.network(
+                                        _profileImageUrl!,
+                                        width: 100,
+                                        height: 100,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                          return Image.asset(
+                                            'assets/Profile.png',
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                          );
+                                        },
+                                      ),
+                                    )
+                                  : FutureBuilder<DocumentSnapshot>(
+                                      future: FirebaseFirestore.instance
+                                          .collection('users')
+                                          .doc(firebase_auth.FirebaseAuth
+                                              .instance.currentUser?.uid)
+                                          .get(),
+                                      builder: (context, snapshot) {
+                                        if (snapshot.connectionState ==
+                                            ConnectionState.waiting) {
+                                          return Image.asset(
+                                            'assets/Profile.png',
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                          );
+                                        }
+
+                                        if (snapshot.hasError ||
+                                            !snapshot.hasData ||
+                                            !snapshot.data!.exists) {
+                                          return Image.asset(
+                                            'assets/Profile.png',
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                          );
+                                        }
+
+                                        final profileImage =
+                                            snapshot.data!.get('profileImage');
+                                        if (profileImage == null ||
+                                            profileImage.toString().isEmpty) {
+                                          return Image.asset(
+                                            'assets/Profile.png',
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                          );
+                                        }
+
+                                        _profileImageUrl =
+                                            profileImage.toString();
+
+                                        return ClipOval(
+                                          child: Image.network(
+                                            _profileImageUrl!,
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                            errorBuilder:
+                                                (context, error, stackTrace) {
+                                              return Image.asset(
+                                                'assets/Profile.png',
+                                                width: 100,
+                                                height: 100,
+                                                fit: BoxFit.cover,
+                                              );
+                                            },
+                                          ),
+                                        );
+                                      },
+                                    ),
                           backgroundColor: AppColors.lightGrey,
                         ),
                         Positioned(
@@ -218,8 +389,10 @@ class _EditProfilePageState extends State<EditprofilePage> {
                                           },
                                         ),
                                         ListTile(
-                                          leading: const Icon(Icons.photo_album),
-                                          title: Text(AppStrings.chooseFromGallery),
+                                          leading:
+                                              const Icon(Icons.photo_album),
+                                          title: Text(
+                                              AppStrings.chooseFromGallery),
                                           onTap: () {
                                             _pickImage(ImageSource.gallery);
                                             Navigator.pop(context);
@@ -257,8 +430,10 @@ class _EditProfilePageState extends State<EditprofilePage> {
                   _buildTextField("Email Address", _emailController,
                       validator: _validateEmail),
                   _buildTextField("Phone Number", _phoneController,
-                      validator: _validatePhoneNumber,keyboardType: TextInputType.phone),
-                  _buildTextField("Bio", _bioController, validator: _validateBio),
+                      validator: _validatePhoneNumber,
+                      keyboardType: TextInputType.phone),
+                  _buildTextField("Bio", _bioController,
+                      validator: _validateBio),
                   _buildTextField("Website", _websiteController,
                       validator: _validateWebsite),
                 ],
@@ -271,7 +446,9 @@ class _EditProfilePageState extends State<EditprofilePage> {
   }
 
   Widget _buildTextField(String label, TextEditingController controller,
-      {bool isRequired = true, String? Function(String?)? validator, TextInputType keyboardType = TextInputType.text}) {
+      {bool isRequired = true,
+      String? Function(String?)? validator,
+      TextInputType keyboardType = TextInputType.text}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -303,7 +480,8 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   String? _validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) return AppStrings.fullNameEmpty;
-    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value)) return AppStrings.fullNameInvalid;
+    if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(value))
+      return AppStrings.fullNameInvalid;
     return null;
   }
 
@@ -327,7 +505,31 @@ class _EditProfilePageState extends State<EditprofilePage> {
 
   String? _validateWebsite(String? value) {
     if (value == null || value.trim().isEmpty) return AppStrings.websiteEmpty;
-    if (!Uri.tryParse(value)!.hasAbsolutePath ?? false) return AppStrings.websiteInvalid;
+
+    final urlPattern = r'^(https?:\/\/)?'
+        r'?((([a-z\d]([a-z\d-]*[a-z\d])*)\.)+[a-z]{2,}|'
+        r'((\d{1,3}\.){3}\d{1,3}))'
+        r'(\:\d+)?(\/[-a-z\d%_.~+]*)*'
+        r'(\?[;&a-z\d%_.~+=-]*)?'
+        r'(\#[-a-z\d_]*)?\s*$';
+
+    final match = RegExp(urlPattern, caseSensitive: false).hasMatch(value);
+
+    if (!match) {
+      if (!value.contains('.')) {
+        return AppStrings.websiteInvalid;
+      }
+
+      if (!value.startsWith('http://') && !value.startsWith('https://')) {
+        final fixedUrl = 'https://$value';
+        if (RegExp(urlPattern, caseSensitive: false).hasMatch(fixedUrl)) {
+          return null;
+        }
+      }
+
+      return AppStrings.websiteInvalid;
+    }
+
     return null;
   }
 }

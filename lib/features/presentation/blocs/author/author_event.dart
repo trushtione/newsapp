@@ -8,7 +8,14 @@ abstract class AuthorProfileEvent extends Equatable {
 class FetchAuthorNews extends AuthorProfileEvent {}
 
 class FetchRecentNews extends AuthorProfileEvent {}
-class FetchAuthorAndRecentNews extends AuthorProfileEvent {}
+class FetchAuthorAndRecentNews extends AuthorProfileEvent {
+  final bool forceRefresh;
+  
+  FetchAuthorAndRecentNews({this.forceRefresh = false});
+  
+  @override
+  List<Object> get props => [forceRefresh];
+}
 
 class RemoveNews extends AuthorProfileEvent {
   final String newsId;

@@ -12,19 +12,46 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
   final String apiUrl =
       "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372";
   List articles = [];
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    fetchNews();
+    _loadNews();
   }
 
-  Future<void> fetchNews() async {
-    final response = await http.get(Uri.parse(apiUrl));
-    if (response.statusCode == 200) {
-      setState(() {
-        articles = json.decode(response.body)['articles'];
-      });
+  Future<void> _loadNews() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final response = await http.get(Uri.parse(apiUrl));
+      if (mounted) {
+        if (response.statusCode == 200) {
+          setState(() {
+            articles = json.decode(response.body)['articles'];
+          });
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Failed to load news. Please try again.')),
+          );
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: ${e.toString()}')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -33,10 +60,13 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: AppColors.backgroundColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
         title: Text(AppStrings.trending,
             style: const TextStyle(fontWeight: FontWeight.bold)),
-        centerTitle: true,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: IconButton(
@@ -56,7 +86,13 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
               onSelected: (value) async {
                 switch (value) {
                   case 'refresh':
-                    fetchNews();
+                    await _loadNews();
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('News refreshed successfully')),
+                      );
+                    }
                     break;
                   case 'share':
                     Share.share(AppStrings.shareMessage);
@@ -66,21 +102,43 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'refresh',
-                  child: Text(AppStrings.refreshNews),
+                  child: Row(
+                    children: [
+                      _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    AppColors.primaryColor),
+                              ),
+                            )
+                          : const Icon(Icons.refresh, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.refreshNews),
+                    ],
+                  ),
                 ),
                 PopupMenuItem(
                   value: 'share',
-                  child: Text(AppStrings.shareNews),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.share, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.shareNews),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ],
       ),
-      body: articles.isEmpty
+      body: _isLoading && articles.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
-              onRefresh: fetchNews,
+              onRefresh: _loadNews,
               child: ListView.builder(
                 itemCount: articles.length,
                 itemBuilder: (context, index) {

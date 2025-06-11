@@ -20,6 +20,8 @@ class BookmarkView extends StatelessWidget {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
+          elevation: 0,
+          scrolledUnderElevation: 0,
           centerTitle: true,
           title: Text(
             AppStrings.bookmark,

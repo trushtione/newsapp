@@ -5,7 +5,7 @@ import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 
 class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
   final AuthorProfileRepository repository;
-  List<dynamic> authorNews = []; 
+  List<dynamic> authorNews = [];
   List<dynamic> recentNews = [];
   Map<String, dynamic> authorData = {};
 
@@ -17,7 +17,8 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     on<UndoRemoveNews>(_onUndoRemoveNews);
   }
 
-  void _onFetchAuthorNews(FetchAuthorNews event, Emitter<AuthorProfileState> emit) async {
+  void _onFetchAuthorNews(
+      FetchAuthorNews event, Emitter<AuthorProfileState> emit) async {
     emit(AuthorProfileLoading());
     try {
       authorNews = await repository.fetchAuthorNews();
@@ -27,10 +28,11 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     }
   }
 
-  void _onFetchRecentNews(FetchRecentNews event, Emitter<AuthorProfileState> emit) async {
+  void _onFetchRecentNews(
+      FetchRecentNews event, Emitter<AuthorProfileState> emit) async {
     emit(AuthorProfileLoading());
     try {
-      recentNews = await repository.fetchRecentNews(); 
+      recentNews = await repository.fetchRecentNews();
       emit(AuthorProfileLoaded(authorNews, recentNews, {
         'website': 'https://www.bbc.com/news',
       }));
@@ -39,14 +41,19 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     }
   }
 
-  void _onFetchAuthorAndRecentNews(FetchAuthorAndRecentNews event, Emitter<AuthorProfileState> emit) async {
-    emit(AuthorProfileLoading());
+  void _onFetchAuthorAndRecentNews(
+      FetchAuthorAndRecentNews event, Emitter<AuthorProfileState> emit) async {
+    if (!event.forceRefresh) {
+      emit(AuthorProfileLoading());
+    }
+
     try {
       final fetchedAuthorNews = await repository.fetchAuthorNews();
       final fetchedRecentNews = await repository.fetchRecentNews();
       final fetchedAuthorData = await repository.fetchAuthorData();
-      
-      emit(AuthorProfileLoaded(fetchedAuthorNews, fetchedRecentNews, fetchedAuthorData));
+
+      emit(AuthorProfileLoaded(
+          fetchedAuthorNews, fetchedRecentNews, fetchedAuthorData));
     } catch (e) {
       emit(AuthorProfileError(e.toString()));
     }
@@ -55,10 +62,11 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
   void _onRemoveNews(RemoveNews event, Emitter<AuthorProfileState> emit) {
     if (state is AuthorProfileLoaded) {
       final currentState = state as AuthorProfileLoaded;
-      final updatedNews = List<Map<String, dynamic>>.from(currentState.authorNews)
-          .where((article) => article['id']?.toString() != event.newsId)
-          .toList();
-      
+      final updatedNews =
+          List<Map<String, dynamic>>.from(currentState.authorNews)
+              .where((article) => article['id']?.toString() != event.newsId)
+              .toList();
+
       emit(AuthorProfileLoaded(
         updatedNews,
         currentState.recentNews,
@@ -67,12 +75,14 @@ class AuthorProfileBloc extends Bloc<AuthorProfileEvent, AuthorProfileState> {
     }
   }
 
-  void _onUndoRemoveNews(UndoRemoveNews event, Emitter<AuthorProfileState> emit) {
+  void _onUndoRemoveNews(
+      UndoRemoveNews event, Emitter<AuthorProfileState> emit) {
     if (state is AuthorProfileLoaded) {
       final currentState = state as AuthorProfileLoaded;
-      final updatedNews = List<Map<String, dynamic>>.from(currentState.authorNews)
-        ..add(event.article);
-      
+      final updatedNews =
+          List<Map<String, dynamic>>.from(currentState.authorNews)
+            ..add(event.article);
+
       emit(AuthorProfileLoaded(
         updatedNews,
         currentState.recentNews,
