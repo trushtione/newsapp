@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'password_reset_success_screen.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -134,7 +135,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         builder: (context, state) {
                           if (state is AuthVerificationLoading) {
                             return const Center(
-                              child: CircularProgressIndicator(),
+                              child: AppLoadingIndicator(),
                             );
                           }
                           return CustomButton(

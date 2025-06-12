@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/features/presentation/blocs/author/author_event.dart';
 import 'package:news_app/features/presentation/blocs/author/author_state.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -132,7 +133,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
                         builder: (context, state) {
                           if (state is AuthorProfileLoading) {
-                            return Center(child: CircularProgressIndicator());
+                            return Center(child: AppLoadingIndicator());
                           } else if (state is AuthorProfileError) {
                             return Center(
                                 child: Text(
@@ -203,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: BlocBuilder<AuthorProfileBloc, AuthorProfileState>(
                           builder: (context, state) {
                             if (state is AuthorProfileLoading) {
-                              return Center(child: CircularProgressIndicator());
+                              return Center(child: AppLoadingIndicator());
                             } else if (state is AuthorProfileError) {
                               return Center(
                                   child: Text(

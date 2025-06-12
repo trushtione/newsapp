@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class NotificationPage extends StatefulWidget {
   @override
@@ -82,7 +83,7 @@ class _NotificationPageState extends State<NotificationPage> {
       body: BlocBuilder<NotificationBloc, NotificationState>(
         builder: (context, state) {
           if (state is NotificationLoading) {
-            return Center(child: CircularProgressIndicator());
+            return Center(child: AppLoadingIndicator());
           } else if (state is NotificationLoaded) {
             return ListView.builder(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
@@ -130,7 +131,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                     width: 48,
                                     height: 48,
                                     placeholder: (context, url) =>
-                                        CircularProgressIndicator(),
+                                        AppLoadingIndicator(),
                                     errorWidget: (context, url, error) =>
                                         Icon(Icons.article, size: 24),
                                   )

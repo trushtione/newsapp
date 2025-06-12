@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'dart:async';
 
 class VerificationScreen extends StatefulWidget {
@@ -208,7 +209,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                       ),
                       const Spacer(),
                       if (state is AuthVerificationLoading)
-                        CircularProgressIndicator()
+                        AppLoadingIndicator()
                       else
                         CustomButton(
                           text: "Verify",

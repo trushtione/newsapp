@@ -1,4 +1,5 @@
 import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/search/search_event.dart';
 
@@ -75,7 +76,7 @@ class _SearchByAuthorPageState extends State<SearchByAuthorPage> {
               child: BlocBuilder<SearchBloc, SearchState>(
                 builder: (context, state) {
                   if (state is SearchLoading) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(child: AppLoadingIndicator());
                   } else if (state is SearchAuthorsLoaded) {
                     return ListView.builder(
                       itemCount: state.authors.length,

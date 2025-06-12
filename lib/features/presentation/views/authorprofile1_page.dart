@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:news_app/core/app_strings/app_keys.dart';
 import 'package:news_app/export.dart';
@@ -333,7 +334,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage> {
                   builder: (context, state) {
                     if (state is AuthorProfileLoading &&
                         !(state is AuthorProfileLoaded)) {
-                      return Center(child: CircularProgressIndicator());
+                      return Center(child: AppLoadingIndicator());
                     } else if (state is AuthorProfileError) {
                       return Center(
                           child:

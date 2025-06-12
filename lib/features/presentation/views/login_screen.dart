@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -375,11 +376,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               if (isLoading)
-                Positioned.fill(
-                  child: const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primaryColor,
-                    ),
+                const Positioned.fill(
+                  child: Center(
+                    child: AppLoadingIndicator(),
                   ),
                 ),
             ],

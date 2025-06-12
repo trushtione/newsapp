@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -328,11 +329,9 @@ class _SignUpScreenState extends State<SignupScreen> {
                       ),
                     ),
                     if (isLoading)
-                      Positioned.fill(
-                        child: const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primaryColor,
-                          ),
+                      const Positioned.fill(
+                        child: Center(
+                          child: AppLoadingIndicator(),
                         ),
                       ),
                   ],

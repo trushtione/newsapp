@@ -1,4 +1,5 @@
 import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/blocs/search/search_event.dart';
 
@@ -53,7 +54,7 @@ class _SearchByTopicsViewState extends State<SearchByTopicsView> {
         body: BlocBuilder<SearchBloc, SearchState>(
           builder: (context, state) {
             if (state is SearchLoading && state.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: AppLoadingIndicator());
             }
             if (state is SearchTopicsLoaded) {
               return Column(

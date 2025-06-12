@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/features/presentation/blocs/search/search_event.dart'as search;
 
 class SearchByNewsPage extends StatefulWidget {
@@ -38,7 +39,7 @@ class _SearchByNewsPageState extends State<SearchByNewsPage> {
         body: BlocBuilder<SearchBloc, SearchState>(
           builder: (context, state) {
             if (state is SearchLoading) {
-              return Center(child: CircularProgressIndicator());
+              return Center(child: AppLoadingIndicator());
             }
             if (state is SearchError) {
               return Center(child: Text('Error: ${state.message}'));

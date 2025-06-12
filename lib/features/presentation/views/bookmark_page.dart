@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class BookmarkPage extends StatelessWidget {
   @override
@@ -50,7 +51,7 @@ class BookmarkView extends StatelessWidget {
               child: BlocBuilder<BookmarkBloc, BookmarkState>(
                 builder: (context, state) {
                   if (state is BookmarkLoading) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const AppLoadingIndicator();
                   } else if (state is BookmarkLoaded) {
                     return AppPagePadding(
                       child: ListView.builder(

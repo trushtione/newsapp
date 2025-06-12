@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_bloc.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_event.dart';
 import 'package:news_app/features/presentation/blocs/comment/comments_state.dart';
@@ -55,7 +56,7 @@ class _CommentsPageState extends State<CommentsPage> {
                 child: BlocBuilder<CommentsBloc, CommentsState>(
                   builder: (context, state) {
                     if (state is CommentsLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(child: AppLoadingIndicator());
                     }
                     if (state is CommentsLoaded) {
                       return AppPagePadding(

@@ -8,6 +8,7 @@ import 'package:news_app/features/presentation/blocs/news/news_state.dart';
 import 'package:news_app/features/presentation/views/detailnews_page.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/core/app_strings/app_asset_strings.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class LatestNewsPage extends StatelessWidget {
   const LatestNewsPage({Key? key}) : super(key: key);
@@ -133,11 +134,12 @@ class LatestNewsPage extends StatelessWidget {
                     child: BlocBuilder<NewsBloc, NewsState>(
                       builder: (context, state) {
                         if (state is NewsLoading) {
-                          return const Center(
-                              child: CircularProgressIndicator());
+                          return const AppLoadingIndicator();
                         } else if (state is NewsLoaded) {
                           final filteredNews = state.latestNews;
                           return RefreshIndicator(
+                            color: AppColors.primaryColor,
+                            backgroundColor: AppColors.backgroundColor,
                             onRefresh: () async {
                               final selectedCategory =
                                   (state as NewsLoaded).selectedCategory;

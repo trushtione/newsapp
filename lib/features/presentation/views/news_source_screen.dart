@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class NewsSourceScreen extends StatefulWidget {
   @override
@@ -139,7 +140,7 @@ class _NewsSourceScreenState extends State<NewsSourceScreen> {
                           },
                         );
                       }
-                      return Center(child: CircularProgressIndicator());
+                      return Center(child: AppLoadingIndicator());
                     },
                   ),
                 ),

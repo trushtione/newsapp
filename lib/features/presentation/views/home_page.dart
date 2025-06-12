@@ -8,9 +8,10 @@ import 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_state.dart';
-import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/features/presentation/views/bookmark_page.dart';
 import 'package:news_app/features/presentation/views/explore_page.dart';
+import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
 
 class Homepage extends StatefulWidget {
   @override
@@ -102,6 +103,8 @@ class _HomePageState extends State<Homepage> {
                   ),
                   Expanded(
                     child: RefreshIndicator(
+                      color: AppColors.primaryColor,
+                      backgroundColor: AppColors.backgroundColor,
                       onRefresh: () async {
                         BlocProvider.of<NewsBloc>(context)
                             .add(FetchTrendingNews());
@@ -110,7 +113,7 @@ class _HomePageState extends State<Homepage> {
                         builder: (context, state) {
                           if (!_isMounted) return SizedBox();
                           if (state is NewsLoading) {
-                            return Center(child: Text(AppStrings.loading));
+                            return const AppLoadingIndicator();
                           } else if (state is NewsLoaded) {
                             return SingleChildScrollView(
                               physics: AlwaysScrollableScrollPhysics(),

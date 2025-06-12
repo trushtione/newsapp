@@ -1,5 +1,6 @@
 import 'package:news_app/export.dart';
 import 'package:http/http.dart' as http;
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class TrendingNewsPage extends StatefulWidget {
   const TrendingNewsPage({super.key});
@@ -108,10 +109,9 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
+                              child: AppLoadingIndicator(
+                                size: 20,
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                    AppColors.primaryColor),
                               ),
                             )
                           : const Icon(Icons.refresh, size: 20),
@@ -136,8 +136,10 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
         ],
       ),
       body: _isLoading && articles.isEmpty
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoadingIndicator()
           : RefreshIndicator(
+              color: AppColors.primaryColor,
+              backgroundColor: AppColors.backgroundColor,
               onRefresh: _loadNews,
               child: ListView.builder(
                 itemCount: articles.length,

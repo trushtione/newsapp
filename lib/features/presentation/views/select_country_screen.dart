@@ -1,4 +1,5 @@
 import 'package:news_app/export.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
 class SelectCountryScreen extends StatefulWidget {
   const SelectCountryScreen({super.key});
@@ -61,7 +62,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
                     buildWhen: (previous, current) => current is! CountrySaved,
                     builder: (context, state) {
                       if (state is CountryLoading) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const Center(child: AppLoadingIndicator());
                       } else if (state is CountryError) {
                         return Center(child: Text('${AppStrings.error}: ${state.message}'));
                       } else if (state is CountryLoaded) {

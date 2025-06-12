@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/export.dart';
 import 'package:news_app/features/presentation/views/topics_page.dart';
@@ -67,7 +68,7 @@ class _ExplorePageState extends State<ExplorePage> {
             child: BlocBuilder<ExploreBloc, ExploreState>(
               builder: (context, state) {
                 if (state is ExploreLoading) {
-                  return Center(child: CircularProgressIndicator());
+                  return Center(child: AppLoadingIndicator());
                 } else if (state is ExploreLoaded) {
                   return Column(
                     children: [
