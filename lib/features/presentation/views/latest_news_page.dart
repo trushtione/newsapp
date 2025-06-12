@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
-import 'package:news_app/features/presentation/Widgets/app_page_padding.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
 import 'package:news_app/features/presentation/blocs/news/news_state.dart';
 import 'package:news_app/features/presentation/views/detailnews_page.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/core/app_strings/app_asset_strings.dart';
-
 
 class LatestNewsPage extends StatelessWidget {
   const LatestNewsPage({Key? key}) : super(key: key);
@@ -42,7 +40,8 @@ class LatestNewsPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppPagePadding(
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -66,6 +65,7 @@ class LatestNewsPage extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -91,36 +91,45 @@ class LatestNewsPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: TabBar(
-                    isScrollable: true,
-                    indicatorPadding: EdgeInsets.zero,
-                    padding: EdgeInsets.zero,
-                    labelPadding: const EdgeInsets.only(right: 16),
-                    indicator: const BoxDecoration(),
-                    labelColor: AppColors.primaryColor,
-                    unselectedLabelColor: AppColors.darkGrey,
-                    labelStyle: const TextStyle(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      height: 1.0,
-                    ),
-                    onTap: (index) {
-                      final category = categories[index];
-                      context.read<NewsBloc>().add(ChangeCategory(category));
-                    },
-                    tabs: categories
-                        .map(
-                          (category) => Tab(
-                            child: Text(category),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.only(left: 24.0, right: 24.0),
+                    children: categories.map((category) {
+                      bool isSelected = category ==
+                          (context.read<NewsBloc>().state is NewsLoaded
+                              ? (context.read<NewsBloc>().state as NewsLoaded)
+                                  .selectedCategory
+                              : 'All');
+                      return GestureDetector(
+                        onTap: () {
+                          context
+                              .read<NewsBloc>()
+                              .add(ChangeCategory(category));
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 12.0),
+                          child: Text(
+                            category,
+                            style: TextStyle(
+                              color: isSelected
+                                  ? AppColors.primaryColor
+                                  : AppColors.darkGrey,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14,
+                              height: 1.0,
+                            ),
                           ),
-                        )
-                        .toList(),
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ),
                 Expanded(
-                  child: AppPagePadding(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: BlocBuilder<NewsBloc, NewsState>(
                       builder: (context, state) {
                         if (state is NewsLoading) {
@@ -130,8 +139,10 @@ class LatestNewsPage extends StatelessWidget {
                           final filteredNews = state.latestNews;
                           return RefreshIndicator(
                             onRefresh: () async {
-                              final selectedCategory = (state as NewsLoaded).selectedCategory;
-                              context.read<NewsBloc>().add(FetchLatestNews(category: selectedCategory));
+                              final selectedCategory =
+                                  (state as NewsLoaded).selectedCategory;
+                              context.read<NewsBloc>().add(
+                                  FetchLatestNews(category: selectedCategory));
                             },
                             child: ListView.builder(
                               padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
@@ -151,37 +162,45 @@ class LatestNewsPage extends StatelessWidget {
                                   child: Container(
                                     margin: const EdgeInsets.only(bottom: 16),
                                     child: Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         ClipRRect(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
                                           child: (article.urlToImage != null &&
-                                                  article.urlToImage!.isNotEmpty &&
-                                                  !(article.urlToImage!.contains('via.placeholder.com')))
+                                                  article
+                                                      .urlToImage!.isNotEmpty &&
+                                                  !(article.urlToImage!.contains(
+                                                      'via.placeholder.com')))
                                               ? Image.network(
                                                   article.urlToImage!,
                                                   width: 120,
                                                   height: 100,
                                                   fit: BoxFit.cover,
-                                                  errorBuilder: (context, error, stackTrace) =>
+                                                  errorBuilder: (context, error,
+                                                          stackTrace) =>
                                                       Container(
-                                                        width: 120,
-                                                        height: 100,
-                                                        color: Colors.grey[300],
-                                                        child: Icon(Icons.broken_image),
-                                                      ),
+                                                    width: 120,
+                                                    height: 100,
+                                                    color: Colors.grey[300],
+                                                    child: Icon(
+                                                        Icons.broken_image),
+                                                  ),
                                                 )
                                               : Container(
                                                   width: 120,
                                                   height: 100,
                                                   color: Colors.grey[300],
-                                                  child: Icon(Icons.image_not_supported),
+                                                  child: Icon(Icons
+                                                      .image_not_supported),
                                                 ),
                                         ),
                                         SizedBox(width: 12),
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 article.title,
