@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/config/routes/routes_name.dart';
+import 'package:news_app/features/data/model/news_article_model.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
 import 'package:news_app/features/presentation/blocs/news/news_event.dart';
@@ -10,9 +11,14 @@ import 'package:news_app/core/app_strings/app_strings.dart';
 import 'package:news_app/core/app_strings/app_asset_strings.dart';
 import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
-class LatestNewsPage extends StatelessWidget {
+class LatestNewsPage extends StatefulWidget {
   const LatestNewsPage({Key? key}) : super(key: key);
 
+  @override
+  State<LatestNewsPage> createState() => _LatestNewsPageState();
+}
+
+class _LatestNewsPageState extends State<LatestNewsPage> {
   final List<String> categories = const [
     AppStrings.all,
     AppStrings.sports,
@@ -136,7 +142,8 @@ class LatestNewsPage extends StatelessWidget {
                         if (state is NewsLoading) {
                           return const AppLoadingIndicator();
                         } else if (state is NewsLoaded) {
-                          final filteredNews = state.latestNews;
+                          List<NewsArticle> filteredNews =
+                              List.from(state.latestNews);
                           return RefreshIndicator(
                             color: AppColors.primaryColor,
                             backgroundColor: AppColors.backgroundColor,
@@ -152,14 +159,27 @@ class LatestNewsPage extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 final article = filteredNews[index];
                                 return GestureDetector(
-                                  onTap: () {
-                                    Navigator.push(
+                                  onTap: () async {
+                                    final result = await Navigator.push(
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) =>
                                             NewsScreen(article: article),
                                       ),
                                     );
+                                    if (result != null &&
+                                        result is Map &&
+                                        result['reported'] == true) {
+                                      context.read<NewsBloc>().add(
+                                          RemoveNewsArticle(
+                                              result['article'] as NewsArticle));
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content: Text(
+                                                'News reported and removed from latest news.')),
+                                      );
+                                    }
                                   },
                                   child: Container(
                                     margin: const EdgeInsets.only(bottom: 16),

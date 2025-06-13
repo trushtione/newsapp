@@ -1,60 +1,10 @@
 import 'package:news_app/export.dart';
-import 'package:http/http.dart' as http;
+import 'package:news_app/features/presentation/blocs/news/news_state.dart'
+    as news_state;
 import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 
-class TrendingNewsPage extends StatefulWidget {
+class TrendingNewsPage extends StatelessWidget {
   const TrendingNewsPage({super.key});
-
-  @override
-  State<TrendingNewsPage> createState() => _TrendingNewsPageState();
-}
-
-class _TrendingNewsPageState extends State<TrendingNewsPage> {
-  final String apiUrl =
-      "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=da2a7aea0ad0402a858f161a02d95372";
-  List articles = [];
-  bool _isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadNews();
-  }
-
-  Future<void> _loadNews() async {
-    if (_isLoading) return;
-
-    setState(() {
-      _isLoading = true;
-    });
-
-    try {
-      final response = await http.get(Uri.parse(apiUrl));
-      if (mounted) {
-        if (response.statusCode == 200) {
-          setState(() {
-            articles = json.decode(response.body)['articles'];
-          });
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Failed to load news. Please try again.')),
-          );
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: ${e.toString()}')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,8 +37,8 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
               onSelected: (value) async {
                 switch (value) {
                   case 'refresh':
-                    await _loadNews();
-                    if (mounted) {
+                    context.read<NewsBloc>().add(FetchTrendingNews());
+                    if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                             content: Text('News refreshed successfully')),
@@ -105,16 +55,7 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                   value: 'refresh',
                   child: Row(
                     children: [
-                      _isLoading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: AppLoadingIndicator(
-                                size: 20,
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Icon(Icons.refresh, size: 20),
+                      const Icon(Icons.refresh, size: 20),
                       const SizedBox(width: 12),
                       Text(AppStrings.refreshNews),
                     ],
@@ -135,27 +76,50 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
           ),
         ],
       ),
-      body: _isLoading && articles.isEmpty
-          ? const AppLoadingIndicator()
-          : RefreshIndicator(
+      body: BlocBuilder<NewsBloc, news_state.NewsState>(
+        builder: (context, state) {
+          if (state is news_state.NewsLoading) {
+            return const AppLoadingIndicator();
+          } else if (state is news_state.NewsLoaded) {
+            final trendingNews = state.filteredTrendingNews;
+            if (trendingNews.isEmpty) {
+              return Center(child: Text('No trending news available.'));
+            }
+            return RefreshIndicator(
               color: AppColors.primaryColor,
               backgroundColor: AppColors.backgroundColor,
-              onRefresh: _loadNews,
+              onRefresh: () async {
+                context.read<NewsBloc>().add(FetchTrendingNews());
+              },
               child: ListView.builder(
-                itemCount: articles.length,
+                itemCount: trendingNews.length,
                 itemBuilder: (context, index) {
-                  var article = articles[index];
+                  final article = trendingNews[index];
                   return AppPagePadding(
                     child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
+                      onTap: () async {
+                        final result = await Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => NewsScreen(
-                              article: NewsArticle.fromJson(article),
+                              article: article,
                             ),
                           ),
                         );
+                        if (result != null &&
+                            result is Map &&
+                            (result['reported'] == true ||
+                                result['report'] == true)) {
+                          context.read<NewsBloc>().add(RemoveNewsArticle(
+                                result['article'] as NewsArticle,
+                                listType: NewsListType.trending,
+                              ));
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text(
+                                    'News reported and removed from trending.')),
+                          );
+                        }
                       },
                       child: Card(
                         color: AppColors.backgroundColor,
@@ -165,11 +129,11 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (article['urlToImage'] != null)
+                            if (article.urlToImage.isNotEmpty)
                               ClipRRect(
                                 borderRadius: const BorderRadius.vertical(
                                     top: Radius.circular(12)),
-                                child: Image.network(article['urlToImage'],
+                                child: Image.network(article.urlToImage,
                                     width: double.infinity,
                                     height: 200,
                                     fit: BoxFit.cover),
@@ -179,11 +143,11 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("${article['source']['name']}",
+                                  Text(article.source.name,
                                       style: TextStyle(
                                           color: AppColors.subTextColor)),
                                   const SizedBox(height: 4),
-                                  Text(article['title'] ?? '',
+                                  Text(article.title,
                                       style: const TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold)),
@@ -194,10 +158,7 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                                           size: 16,
                                           color: AppColors.subTextColor),
                                       const SizedBox(width: 4),
-                                      Text(
-                                          article['publishedAt']
-                                                  ?.split('T')[0] ??
-                                              '',
+                                      Text(article.publishedAt.split('T')[0],
                                           style: TextStyle(
                                               color: AppColors.subTextColor)),
                                     ],
@@ -212,7 +173,13 @@ class _TrendingNewsPageState extends State<TrendingNewsPage> {
                   );
                 },
               ),
-            ),
+            );
+          } else if (state is news_state.NewsError) {
+            return Center(child: Text('Error: ${state.message}'));
+          }
+          return Center(child: Text('No trending news available.'));
+        },
+      ),
     );
   }
 }

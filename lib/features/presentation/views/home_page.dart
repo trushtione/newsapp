@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/config/routes/routes_name.dart';
 import 'package:news_app/core/app_strings/app_asset_strings.dart';
 import 'package:news_app/core/app_strings/app_strings.dart';
+import 'package:news_app/features/data/model/news_article_model.dart';
 import 'package:news_app/features/domain/entities/colors.dart';
 import 'package:news_app/features/presentation/Widgets/custom_search_bar.dart';
 import 'package:news_app/features/presentation/blocs/news/news_bloc.dart';
@@ -181,7 +182,22 @@ class _HomePageState extends State<Homepage> {
 
                                               if (result != null &&
                                                   result is Map &&
-                                                  result['report'] == true) {}
+                                                  (result['reported'] == true ||
+                                                      result['report'] ==
+                                                          true)) {
+                                                context.read<NewsBloc>().add(
+                                                    RemoveNewsArticle(
+                                                        result['article']
+                                                            as NewsArticle,
+                                                        listType: NewsListType
+                                                            .trending));
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                      content: Text(
+                                                          'News reported and removed.')),
+                                                );
+                                              }
                                             },
                                             child: Container(
                                               margin:
@@ -354,7 +370,21 @@ class _HomePageState extends State<Homepage> {
 
                                           if (result != null &&
                                               result is Map &&
-                                              result['report'] == true) {}
+                                              (result['reported'] == true ||
+                                                  result['report'] == true)) {
+                                            context.read<NewsBloc>().add(
+                                                RemoveNewsArticle(
+                                                    result['article']
+                                                        as NewsArticle,
+                                                    listType: NewsListType
+                                                        .latest));
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              SnackBar(
+                                                  content: Text(
+                                                      'News reported and removed.')),
+                                            );
+                                          }
                                         },
                                         child: Container(
                                           margin:

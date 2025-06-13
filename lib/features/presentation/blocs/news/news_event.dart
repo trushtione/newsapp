@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:news_app/features/data/model/news_article_model.dart';
 
 abstract class NewsEvent extends Equatable {
   const NewsEvent();
@@ -35,4 +36,15 @@ class SearchNews extends NewsEvent {
   final String query;
 
   SearchNews(this.query);
+}
+
+enum NewsListType { trending, latest, both }
+
+class RemoveNewsArticle extends NewsEvent {
+  final NewsArticle article;
+  final NewsListType listType;
+  const RemoveNewsArticle(this.article, {this.listType = NewsListType.both});
+
+  @override
+  List<Object> get props => [article, listType];
 }

@@ -63,9 +63,6 @@ class _NewsScreenState extends State<NewsScreen> {
                     context
                         .read<ExploreBloc>()
                         .add(explore_events.ReportArticle(widget.article));
-                    // context
-                    //     .read<NewsBloc>()
-                    //     .add(news_events.ReportArticle(widget.article));
                     context
                         .read<BookmarkBloc>()
                         .add(bookmark_events.RemoveBookmark(widget.article));
@@ -75,7 +72,7 @@ class _NewsScreenState extends State<NewsScreen> {
                     );
 
                     if (Navigator.canPop(context)) {
-                      Navigator.of(context).pop();
+                      Navigator.of(context).pop({'reported': true, 'article': widget.article});
                     }
                   } else if (value == AppStrings.copyLink) {
                     Clipboard.setData(ClipboardData(text: widget.article.url));
