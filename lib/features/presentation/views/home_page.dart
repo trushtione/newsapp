@@ -12,6 +12,7 @@ import 'package:news_app/features/presentation/widgets/loading_indicator.dart';
 import 'package:news_app/features/presentation/views/bookmark_page.dart';
 import 'package:news_app/features/presentation/views/explore_page.dart';
 import 'package:news_app/features/presentation/views/authorprofile1_page.dart';
+import 'package:news_app/features/presentation/views/detailnews_page.dart';
 
 class Homepage extends StatefulWidget {
   @override
@@ -166,12 +167,21 @@ class _HomePageState extends State<Homepage> {
                                           final article =
                                               state.filteredTrendingNews[index];
                                           return GestureDetector(
-                                            onTap: () {
-                                              Navigator.pushNamed(
+                                            onTap: () async {
+                                              final result =
+                                                  await Navigator.push(
                                                 context,
-                                                RoutesName.newsScreen,
-                                                arguments: article,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      NewsScreen(
+                                                    article: article,
+                                                  ),
+                                                ),
                                               );
+
+                                              if (result != null &&
+                                                  result is Map &&
+                                                  result['report'] == true) {}
                                             },
                                             child: Container(
                                               margin:
@@ -323,12 +333,28 @@ class _HomePageState extends State<Homepage> {
                                           state.filteredLatestNews[index];
 
                                       return GestureDetector(
-                                        onTap: () {
-                                          Navigator.pushNamed(
+                                        onTap: () async {
+                                          final result = await Navigator.push(
                                             context,
-                                            RoutesName.newsScreen,
-                                            arguments: article,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  MultiBlocProvider(
+                                                providers: [
+                                                  BlocProvider<NewsBloc>.value(
+                                                    value: context
+                                                        .read<NewsBloc>(),
+                                                  ),
+                                                ],
+                                                child: NewsScreen(
+                                                  article: article,
+                                                ),
+                                              ),
+                                            ),
                                           );
+
+                                          if (result != null &&
+                                              result is Map &&
+                                              result['report'] == true) {}
                                         },
                                         child: Container(
                                           margin:

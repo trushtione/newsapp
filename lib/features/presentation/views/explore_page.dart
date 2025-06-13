@@ -203,12 +203,15 @@ class _ExplorePageState extends State<ExplorePage> {
           return Padding(
             padding: const EdgeInsets.only(bottom: 16.0),
             child: GestureDetector(
-              onTap: () {
-                Navigator.pushNamed(
+              onTap: () async {
+                final result = await Navigator.pushNamed(
                   context,
                   RoutesName.newsScreen,
                   arguments: news,
                 );
+                if (result != null &&
+                    result is Map &&
+                    result['reported'] == true) {}
               },
               child: Container(
                 height: 130,

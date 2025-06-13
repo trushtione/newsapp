@@ -6,9 +6,8 @@ class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
   DetailsBloc() : super(DetailsInitial()) {
     on<FetchDetails>((event, emit) async {
       emit(DetailsLoading());
-      await Future.delayed(Duration(seconds: 2)); 
-      emit(DetailsLoaded(
-          "Ukraine's President Zelensky to BBC",
+      await Future.delayed(Duration(seconds: 2));
+      emit(DetailsLoaded("Ukraine's President Zelensky to BBC",
           'Ukrainian President Volodymyr Zelensky has accused European countries...'));
     });
   }

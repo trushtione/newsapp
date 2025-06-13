@@ -9,6 +9,14 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
 
   ExploreBloc(this.exploreRepository) : super(ExploreInitial()) {
     on<FetchExploreNews>(_onFetchExploreNews);
+    on<ReportArticle>((event, emit) {
+      if (state is ExploreLoaded) {
+        final currentState = state as ExploreLoaded;
+        final updatedList = List<NewsArticle>.from(currentState.popularTopicNews)
+          ..removeWhere((a) => a.url == event.article.url);
+        emit(currentState.copyWith(popularTopicNews: updatedList));
+      }
+    });
   }
 
   Future<void> _onFetchExploreNews(
