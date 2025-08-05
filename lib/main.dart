@@ -32,7 +32,9 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => RemoteArticleBloc()),
         BlocProvider(
-            create: (context) => BookmarkBloc(repository: BookmarkRepositoryImpl())..add(FetchBookmarkedNews())),
+            create: (context) =>
+                BookmarkBloc(repository: BookmarkRepositoryImpl())
+                  ..add(FetchBookmarkedNews())),
         BlocProvider(
             create: (context) => NewsBloc(newsRepository: newsRepository)),
         BlocProvider(

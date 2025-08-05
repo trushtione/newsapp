@@ -164,6 +164,53 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
     });
   }
 
+  void _applyFontFamily(String fontFamily) {
+    _quillController
+        .formatSelection(quill.Attribute.fromKeyValue('font', fontFamily));
+    setState(() {
+      _showToolbar = false;
+    });
+  }
+
+  void _showFontSelector() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
+      ),
+      builder: (context) => Container(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text('Roboto', style: TextStyle(fontFamily: 'Roboto')),
+              onTap: () {
+                _applyFontFamily('Roboto');
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: Text('Lato', style: TextStyle(fontFamily: 'Lato')),
+              onTap: () {
+                _applyFontFamily('Lato');
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              title: Text('Poppins', style: TextStyle(fontFamily: 'Poppins')),
+              onTap: () {
+                _applyFontFamily('Poppins');
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CreateNewsBloc, CreateNewsState>(
@@ -285,7 +332,8 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                         Stack(
                           children: [
                             Container(
-                              constraints: const BoxConstraints(minHeight: 20, maxHeight: 100),
+                              constraints: const BoxConstraints(
+                                  minHeight: 20, maxHeight: 100),
                               child: quill.QuillEditor(
                                 controller: _titleQuillController,
                                 scrollController: ScrollController(),
@@ -293,15 +341,20 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               ),
                             ),
                             if (_titleQuillController.document.isEmpty() ||
-                                _titleQuillController.document.toPlainText().trim().isEmpty)
+                                _titleQuillController.document
+                                    .toPlainText()
+                                    .trim()
+                                    .isEmpty)
                               Positioned.fill(
                                 child: GestureDetector(
                                   onTap: () {
-                                    FocusScope.of(context).requestFocus(_titleFocusNode);
+                                    FocusScope.of(context)
+                                        .requestFocus(_titleFocusNode);
                                   },
                                   child: Container(
                                     alignment: Alignment.centerLeft,
-                                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 4),
                                     color: Colors.transparent,
                                     child: const Text(
                                       'News Title',
@@ -337,17 +390,22 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                             ),
                           ),
                           if (_quillController.document.isEmpty() ||
-                              _quillController.document.toPlainText().trim().isEmpty)
+                              _quillController.document
+                                  .toPlainText()
+                                  .trim()
+                                  .isEmpty)
                             Positioned(
                               left: 0,
                               top: -2,
                               child: GestureDetector(
                                 onTap: () {
-                                  FocusScope.of(context).requestFocus(_contentFocusNode);
+                                  FocusScope.of(context)
+                                      .requestFocus(_contentFocusNode);
                                 },
                                 child: Container(
                                   color: Colors.transparent,
-                                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 0),
                                   alignment: Alignment.centerLeft,
                                   child: const Text(
                                     'Add News/Article',
@@ -462,9 +520,20 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 children: [
                   AppPagePadding(
                     child: Container(
-                      decoration: const BoxDecoration(
-                        border:
-                            Border(top: BorderSide(color: AppColors.lightGrey)),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border(
+                          top: BorderSide(
+                            color: AppColors.lightGrey.withOpacity(0.5),
+                          ),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.05),
+                            offset: Offset(0, -2),
+                            blurRadius: 4,
+                          ),
+                        ],
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -473,22 +542,15 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                             children: [
                               IconButton(
                                 icon: Image.asset('assets/fonts.png'),
-                                onPressed: () {},
+                                onPressed: _showFontSelector,
                               ),
                               IconButton(
-                                  icon: Image.asset('assets/alignment.png'),
-                                  onPressed: () {
-                                    if (!_showAlignmentToolbar) {
-                                      setState(() {
-                                        _showAlignmentToolbar = true;
-                                        _showToolbar = false;
-                                      });
-                                    } else {
-                                      setState(() {
-                                        _showAlignmentToolbar = false;
-                                      });
-                                    }
-                                  }),
+                                icon: Icon(Icons.format_align_left,
+                                    color: _showAlignmentToolbar
+                                        ? AppColors.primaryColor
+                                        : AppColors.textColor),
+                                onPressed: _toggleAlignmentToolbar,
+                              ),
                               IconButton(
                                 icon: Image.asset('assets/image.png'),
                                 onPressed: _showImageSourceBottomSheet,
@@ -496,16 +558,10 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                               IconButton(
                                 icon: Image.asset('assets/threedots.png'),
                                 onPressed: () {
-                                 if (!_showToolbar) {
-                                    setState(() {
-                                      _showToolbar = true;
-                                      _showAlignmentToolbar = false;
-                                    });
-                                  } else {
-                                    setState(() {
-                                      _showToolbar = false;
-                                    });
-                                  }
+                                  setState(() {
+                                    _showToolbar = !_showToolbar;
+                                    _showAlignmentToolbar = false;
+                                  });
                                 },
                               ),
                             ],
